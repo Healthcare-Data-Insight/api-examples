@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b502648790200f",
+  "id" : "6b0f0a792fbf89c16652b822",
   "objectType" : "CLAIM",
   "patientControlNumber" : "SMI123",
   "chargeAmount" : 75.00,
@@ -230,7 +230,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901fd9",
+    "id" : "6b0f0a792fbf89c16652b7ec",
     "controlNumber" : "112233",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

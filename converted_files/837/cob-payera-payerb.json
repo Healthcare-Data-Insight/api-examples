@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b5026487901e5c",
+  "id" : "6b0f0a792fbf89c16652b66f",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -233,24 +233,9 @@
       "paidAmount" : 40.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "99213",
-        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "fullDesc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "shortDesc" : "OFFICE O/P EST LOW 20 MIN",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "E",
-          "desc" : "E&M"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "EV",
-          "desc" : "Office/Outpatient Services"
-        } ]
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
         "group" : "CONTRACTUAL",
@@ -297,24 +282,9 @@
       "paidAmount" : 15.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "96372",
-        "desc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular",
-        "fullDesc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular",
-        "shortDesc" : "THER/PROPH/DIAG INJ SC/IM",
-        "startDate" : "2009-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "R",
-          "desc" : "Treatment"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "RI",
-          "desc" : "Injections and Infusions (nononcologic)"
-        } ]
+        "desc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular"
       },
       "adjudicationOrPaymentDate" : "2005-10-15"
     } ],
@@ -345,23 +315,9 @@
       "paidAmount" : 21.04,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "HCPCS",
         "code" : "J3301",
-        "desc" : "Injection, triamcinolone acetonide, not otherwise specified, 10 mg",
-        "shortDesc" : "Triamcinolone acet inj nos",
-        "startDate" : "1991-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "R",
-          "desc" : "Treatment"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "RI",
-          "desc" : "Injections and Infusions (nononcologic)"
-        } ]
+        "desc" : "Injection, triamcinolone acetonide, not otherwise specified, 10 mg"
       },
       "adjudicationOrPaymentDate" : "2005-10-15"
     } ],
@@ -379,7 +335,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901e17",
+    "id" : "6b0f0a792fbf89c16652b62a",
     "controlNumber" : "0024",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b50264879021e6",
+  "id" : "6b0f0a792fbf89c16652b9fa",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -185,24 +185,9 @@
       "paidAmount" : 75.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "99213",
-        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "fullDesc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "shortDesc" : "OFFICE O/P EST LOW 20 MIN",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "E",
-          "desc" : "E&M"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "EV",
-          "desc" : "Office/Outpatient Services"
-        } ]
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
         "group" : "CONTRACTUAL",
@@ -218,7 +203,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879021ae",
+    "id" : "6b0f0a792fbf89c16652b9c2",
     "controlNumber" : "0021",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",

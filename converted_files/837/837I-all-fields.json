@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b5026487901de8",
+  "id" : "6b0f0a792fbf89c16652b5fb",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC0002",
   "chargeAmount" : 259.96,
@@ -865,11 +865,11 @@
     "savingsAmount" : 10.00,
     "repricingOrganizationIdentifier" : "36C79119D0004",
     "perDiemOrFlatRateAmount" : 20.00,
-    "approvedDrgCode" : "011",
-    "approvedDrgAmount" : 225.50,
+    "approvedGroupCode" : "011",
+    "approvedGroupAmount" : 225.50,
     "approvedRevenueCode" : "0120",
     "unitType" : "DAYS",
-    "approvedServiceUnitCount" : 2.00,
+    "approvedUnitCount" : 2,
     "rejectReasonCode" : "T1",
     "policyComplianceCode" : "4",
     "exceptionCode" : "1"
@@ -940,15 +940,16 @@
       "savingsAmount" : 10.00,
       "repricingOrganizationIdentifier" : "36C79119D0004",
       "perDiemOrFlatRateAmount" : 20.00,
-      "approvedDrgCode" : "011",
-      "approvedDrgAmount" : 225.50,
+      "approvedGroupCode" : "011",
+      "approvedGroupAmount" : 225.50,
+      "approvedRevenueCode" : "0300",
       "approvedProcedure" : {
         "subType" : "CPT",
         "code" : "81099",
         "desc" : "Unlisted urinalysis procedure"
       },
       "unitType" : "UNIT",
-      "approvedServiceUnitCount" : 1.00,
+      "approvedUnitCount" : 1,
       "rejectReasonCode" : "T1",
       "policyComplianceCode" : "4",
       "exceptionCode" : "1"
@@ -992,41 +993,22 @@
       "unitCount" : 2.00,
       "bundledOrUnbundledLineNumber" : 3,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "81099",
         "desc" : "Unlisted urinalysis procedure",
-        "fullDesc" : "Unlisted urinalysis procedure",
-        "shortDesc" : "UNLISTED URINALYSIS PX",
-        "startDate" : "1993-01-01",
         "descFromClaim" : "UNLISTED URINALYSIS PROCEDURE",
         "modifiers" : [ {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "01"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "02"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "03"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "04"
-        } ],
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TL",
-          "desc" : "General Laboratory"
         } ]
       },
       "adjustments" : [ {
@@ -1200,41 +1182,22 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 5,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "93005",
         "desc" : "Electrocardiogram, routine ECG with at least 12 leads; tracing only, without interpretation and report",
-        "fullDesc" : "Electrocardiogram, routine ECG with at least 12 leads; tracing only, without interpretation and report",
-        "shortDesc" : "ELECTROCARDIOGRAM TRACING",
-        "startDate" : "1993-01-01",
         "descFromClaim" : "ECG ROUTINE ECG W/LEAST 12 LDS TRCG ONLY W/O I&R",
         "modifiers" : [ {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "02"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "05"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "07"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "09"
-        } ],
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TC",
-          "desc" : "Cardiography"
         } ]
       },
       "adjustments" : [ {
@@ -1323,7 +1286,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901d4e",
+    "id" : "6b0f0a792fbf89c16652b561",
     "controlNumber" : "00000024",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -1337,7 +1300,7 @@
     "fileInfo" : {
       "name" : "837I-all-fields.dat",
       "url" : "file:/edi-samples/edi_files/837/837I-all-fields.dat",
-      "lastModifiedDateTime" : "2026-11-23T11:20:44.04-05:00"
+      "lastModifiedDateTime" : "2026-12-01T12:52:28.941-05:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",

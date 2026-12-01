@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b50264879020e4",
+  "id" : "6b0f0a792fbf89c16652b8f7",
   "objectType" : "CLAIM",
   "patientControlNumber" : "CLMNO12345",
   "chargeAmount" : 2232.93,
@@ -306,7 +306,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879020a0",
+    "id" : "6b0f0a792fbf89c16652b8b3",
     "controlNumber" : "0711",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

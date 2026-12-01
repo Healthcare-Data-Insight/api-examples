@@ -1,0 +1,1216 @@
+[
+  {
+    "interchangeControl": {
+      "senderIdQualifier": "ZZ",
+      "senderId": "123",
+      "receiverIdQualifier": "ZZ",
+      "receiverId": "456",
+      "interchangeDate": "2025-08-09",
+      "interchangeTime": "10:06",
+      "controlNumber": 1
+    },
+    "functionalGroup": {
+      "transactionType": "INST",
+      "senderCode": "1",
+      "receiverCode": "2",
+      "date": "2025-08-09",
+      "time": "10:06",
+      "controlNumber": 1
+    },
+    "transaction": {
+      "transactionType": "INST",
+      "originatorApplicationTransactionId": "tran1",
+      "creationDate": "2025-08-09",
+      "creationTime": "10:06",
+      "sender": {
+        "identifier": "TGJ23",
+        "lastNameOrOrgName": "PREMIER BILLING SERVICE",
+        "contacts": [
+          {
+            "contactNumbers": [
+              {
+                "type": "EMAIL",
+                "number": "test@test.com"
+              }
+            ]
+          }
+        ]
+      },
+      "receiver": {
+        "identifier": "66783JJT",
+        "lastNameOrOrgName": "KEY INSURANCE COMPANY"
+      }
+    },
+    "claims": [
+      {
+        "patientControlNumber": "ABC0002",
+        "chargeAmount": 259.96,
+        "facilityCode": {
+          "code": "11"
+        },
+        "frequencyCode": {
+          "code": "1"
+        },
+        "statementDateFrom": "2019-03-10",
+        "statementDateTo": "2019-03-11",
+        "serviceDateFrom": "2019-03-10",
+        "serviceDateTo": "2019-05-11",
+        "subscriber": {
+          "payerResponsibilitySequence": "SECONDARY",
+          "relationshipType": "SELF",
+          "groupOrPolicyNumber": "S2345",
+          "groupName": "Other Insured Group Name",
+          "claimFilingIndicatorCode": "13",
+          "insurancePlanType": "POS",
+          "person": {
+            "identifier": "1008716534V004619",
+            "lastNameOrOrgName": "DOE",
+            "firstName": "JANE",
+            "middleName": "A",
+            "birthDate": "1991-10-10",
+            "gender": "FEMALE",
+            "address": {
+              "line": "444 ORANGE STREET",
+              "line2": "APT 4B",
+              "city": "LAKEVILLE",
+              "stateCode": "TX",
+              "zipCode": "557143298",
+              "countryCode": "USA"
+            }
+          },
+          "payer": {
+            "identifier": "PAYERID1234",
+            "taxId": "123456789",
+            "lastNameOrOrgName": "BEST PLAN SERVICE",
+            "address": {
+              "line": "3394 JACKSON DR",
+              "line2": "SUITE 117",
+              "city": "SPRINGFIELD",
+              "stateCode": "VA",
+              "zipCode": "22309"
+            },
+            "additionalIds": [
+              {
+                "type": "PROVIDER_COMMERCIAL_NUMBER",
+                "identification": "12345"
+              }
+            ]
+          }
+        },
+        "patient": {
+          "relationshipType": "CHILD",
+          "person": {
+            "lastNameOrOrgName": "DOE",
+            "firstName": "FRED",
+            "middleName": "J",
+            "birthDate": "2019-09-10",
+            "gender": "MALE",
+            "address": {
+              "line": "123 MAIN STREET",
+              "city": "KANSAS CITY",
+              "stateCode": "MO",
+              "zipCode": "64108"
+            }
+          }
+        },
+        "otherSubscribers": [
+          {
+            "payerResponsibilitySequence": "PRIMARY",
+            "relationshipType": "SELF",
+            "groupOrPolicyNumber": "GR00786",
+            "groupName": "Other Insured Group Name",
+            "claimFilingIndicatorCode": "CI",
+            "person": {
+              "identifier": "123456789",
+              "lastNameOrOrgName": "DOE",
+              "firstName": "JANE",
+              "middleName": "A",
+              "address": {
+                "line": "444 ORANGE STREET",
+                "line2": "APT 4B",
+                "city": "LAKEVILLE",
+                "stateCode": "TX",
+                "zipCode": "557143298"
+              }
+            },
+            "adjustments": [
+              {
+                "group": "CORRECTION",
+                "reasonCode": "26",
+                "reason": {
+                  "code": "26"
+                },
+                "amount": 55.0,
+                "quantity": 1
+              },
+              {
+                "group": "CORRECTION",
+                "reasonCode": "90",
+                "reason": {
+                  "code": "90"
+                },
+                "amount": 65.55,
+                "quantity": 1
+              },
+              {
+                "group": "CORRECTION",
+                "reasonCode": "70",
+                "reason": {
+                  "code": "70"
+                },
+                "amount": 73.03,
+                "quantity": 2
+              },
+              {
+                "group": "CORRECTION",
+                "reasonCode": "20",
+                "reason": {
+                  "code": "20"
+                },
+                "amount": 85.15,
+                "quantity": 1
+              },
+              {
+                "group": "CORRECTION",
+                "reasonCode": "102",
+                "reason": {
+                  "code": "102"
+                },
+                "amount": 99.99,
+                "quantity": 1
+              },
+              {
+                "group": "CORRECTION",
+                "reasonCode": "4",
+                "reason": {
+                  "code": "4"
+                },
+                "amount": 102.22,
+                "quantity": 1
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "2",
+                "reason": {
+                  "code": "2"
+                },
+                "amount": 25.0,
+                "quantity": 1
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "3",
+                "reason": {
+                  "code": "3"
+                },
+                "amount": 25.55,
+                "quantity": 1
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "2",
+                "reason": {
+                  "code": "2"
+                },
+                "amount": 33.03,
+                "quantity": 2
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "75",
+                "reason": {
+                  "code": "75"
+                },
+                "amount": 45.15,
+                "quantity": 1
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "22",
+                "reason": {
+                  "code": "22"
+                },
+                "amount": 59.99,
+                "quantity": 1
+              },
+              {
+                "group": "PAYOR_INITIATED",
+                "reasonCode": "2",
+                "reason": {
+                  "code": "2"
+                },
+                "amount": 62.22,
+                "quantity": 1
+              }
+            ],
+            "payerPaidAmount": 8852.72,
+            "nonCoveredAmount": 780.0,
+            "remainingPatientLiabilityAmount": 60.0,
+            "assignmentCertificationIndicator": "Y",
+            "releaseOfInformationCode": "Y",
+            "outpatientAdjudication": {
+              "reimbursementRate": 0.4,
+              "hcpcsPayableAmount": 50.0,
+              "esrdPaymentAmount": 30.0,
+              "nonPayableProfessionalComponentAmount": 10.01,
+              "remarks": [
+                {
+                  "code": "MA01"
+                },
+                {
+                  "code": "MA07"
+                }
+              ]
+            },
+            "inpatientAdjudication": {
+              "coveredDaysOrVisitsCount": 0,
+              "lifetimePsychiatricDaysCount": 1,
+              "drgAmount": 40.4,
+              "disproportionateShareAmount": 60.0,
+              "mspPassThroughAmount": 70.0,
+              "ppsCapitalAmount": 80.0,
+              "ppsCapitalFspDrgAmount": 90.0,
+              "ppsCapitalHspDrgAmount": 100.0,
+              "ppsCapitalDshDrgAmount": 110.0,
+              "oldCapitalAmount": 120.0,
+              "ppsCapitalImeAmount": 130.0,
+              "ppsOperatingHospitalSpecificDrgAmount": 140.0,
+              "costReportDayCount": 150,
+              "ppsOperatingFederalSpecificDrgAmount": 160.0,
+              "ppsCapitalOutlierAmount": 170.0,
+              "indirectTeachingAmount": 180.0,
+              "nonPayableProfessionalComponentAmount": 190.0,
+              "ppsCapitalExceptionAmount": 240.0,
+              "remarks": [
+                {
+                  "code": "M01"
+                },
+                {
+                  "code": "M20"
+                },
+                {
+                  "code": "M21"
+                },
+                {
+                  "code": "M22"
+                },
+                {
+                  "code": "M23"
+                }
+              ]
+            },
+            "paymentDate": "2019-03-10",
+            "payerClaimAdjustmentIndicator": "Y",
+            "payerClaimControlNumber": "CLAIM014",
+            "payer": {
+              "identifier": "12345",
+              "taxId": "987654321",
+              "lastNameOrOrgName": "OTHER PAYER",
+              "address": {
+                "line": "PO BOX 7901",
+                "line2": "DEP 2",
+                "city": "MADISON",
+                "stateCode": "MA",
+                "zipCode": "53707"
+              },
+              "additionalIds": [
+                {
+                  "qualifierCode": "FY",
+                  "identification": "98765"
+                }
+              ]
+            },
+            "providers": [
+              {
+                "entityRole": "ATTENDING",
+                "entityType": "INDIVIDUAL",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "OPERATING",
+                "entityType": "INDIVIDUAL",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "OTHER_OPERATING",
+                "entityType": "INDIVIDUAL",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "SERVICE_FACILITY",
+                "entityType": "BUSINESS",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "RENDERING",
+                "entityType": "INDIVIDUAL",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "REFERRING",
+                "entityType": "INDIVIDUAL",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              },
+              {
+                "entityRole": "BILLING_PROVIDER",
+                "entityType": "BUSINESS",
+                "additionalIds": [
+                  {
+                    "type": "PROVIDER_COMMERCIAL_NUMBER",
+                    "identification": "12345"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "assignmentParticipationCode": "A",
+        "assignmentCertificationIndicator": "Y",
+        "releaseOfInformationCode": "Y",
+        "delayReasonCode": "4",
+        "serviceAuthorizationExceptionCode": "1",
+        "referralNumber": "2410628868",
+        "priorAuthorizationNumber": "PA00000024",
+        "originalReferenceNumber": "CLAIM04",
+        "clearinghouseTraceNumber": "CLAIM0004",
+        "accidentState": "DD",
+        "medicalRecordNumber": "44444TH56",
+        "admissionDateAndHour": "2019-03-10T14:02:00",
+        "dischargeTime": "13:00:00",
+        "repricerReceivedDate": "2019-02-15",
+        "admissionTypeCode": "3",
+        "admissionSourceCode": "7",
+        "patientStatusCode": "01",
+        "patientResponsibilityAmount": 123.0,
+        "notes": [
+          {
+            "type": "ALLERGIES",
+            "text": "PATIENT ALLERGIC TO PENICILLIN"
+          },
+          {
+            "type": "ADDITIONAL_INFORMATION",
+            "text": "Billing Note"
+          }
+        ],
+        "billingProvider": {
+          "entityType": "BUSINESS",
+          "identifier": "0123456789",
+          "taxId": "123401234",
+          "lastNameOrOrgName": "BEST MEDICAL ASSOCIATES LLC",
+          "address": {
+            "line": "222 HEALTHY STREET",
+            "line2": "SUITE 200",
+            "city": "HERNDON",
+            "stateCode": "VA",
+            "zipCode": "201714444",
+            "countryCode": "USA"
+          },
+          "providerTaxonomy": {
+            "code": "207L00000X"
+          },
+          "contacts": [
+            {
+              "name": "ATTN ALEX",
+              "contactNumbers": [
+                {
+                  "type": "PHONE",
+                  "number": "7031234567"
+                },
+                {
+                  "type": "EXTENSION",
+                  "number": "123"
+                },
+                {
+                  "type": "EMAIL",
+                  "number": "ALEX@BESTMED.NET"
+                }
+              ]
+            }
+          ]
+        },
+        "providers": [
+          {
+            "entityRole": "ATTENDING",
+            "entityType": "INDIVIDUAL",
+            "identifier": "1699222100",
+            "lastNameOrOrgName": "JONES",
+            "firstName": "ALEX",
+            "middleName": "A",
+            "providerTaxonomy": {
+              "code": "208D00000X"
+            },
+            "additionalIds": [
+              {
+                "type": "LOCATION_NUMBER",
+                "identification": "12345"
+              }
+            ]
+          },
+          {
+            "entityRole": "OPERATING",
+            "entityType": "INDIVIDUAL",
+            "identifier": "OPRDOC1234",
+            "lastNameOrOrgName": "BELL",
+            "firstName": "RITA",
+            "middleName": "H"
+          },
+          {
+            "entityRole": "OTHER_OPERATING",
+            "entityType": "INDIVIDUAL",
+            "identifier": "OTHOPR1234",
+            "lastNameOrOrgName": "JOHNSON",
+            "firstName": "SALLY",
+            "middleName": "M"
+          },
+          {
+            "entityRole": "RENDERING",
+            "entityType": "INDIVIDUAL",
+            "identifier": "9995553336",
+            "lastNameOrOrgName": "DAVIDSON",
+            "firstName": "MICHELLE",
+            "middleName": "S"
+          },
+          {
+            "entityRole": "SERVICE_FACILITY",
+            "entityType": "BUSINESS",
+            "identifier": "1689432123",
+            "lastNameOrOrgName": "BEST HEALTH CENTER",
+            "address": {
+              "line": "123 HEALTHY ST",
+              "line2": "SUITE 2000",
+              "city": "FAIRFAX",
+              "stateCode": "VA",
+              "zipCode": "22042",
+              "countryCode": "USA"
+            }
+          },
+          {
+            "entityRole": "REFERRING",
+            "entityType": "INDIVIDUAL",
+            "identifier": "ORDPRV2468",
+            "lastNameOrOrgName": "SMITH",
+            "firstName": "JOHN",
+            "middleName": "A"
+          }
+        ],
+        "diags": [
+          {
+            "subType": "ICD_10_PRINCIPAL",
+            "code": "M24562",
+            "presentOnAdmissionIndicator": "N"
+          },
+          {
+            "subType": "ICD_10_ADMITTING",
+            "code": "H5988"
+          },
+          {
+            "subType": "ICD_10_REASON_FOR_VISIT",
+            "code": "H59369"
+          },
+          {
+            "subType": "ICD_10_EXTERNAL_CAUSE_OF_INJURY",
+            "code": "V4312XA"
+          },
+          {
+            "subType": "ICD_10_EXTERNAL_CAUSE_OF_INJURY",
+            "code": "Z970"
+          },
+          {
+            "subType": "ICD_10_EXTERNAL_CAUSE_OF_INJURY",
+            "code": "Z9681"
+          },
+          {
+            "subType": "ICD_10",
+            "code": "E8359",
+            "presentOnAdmissionIndicator": "N"
+          },
+          {
+            "subType": "ICD_10",
+            "code": "A0102",
+            "presentOnAdmissionIndicator": "Y"
+          },
+          {
+            "subType": "ICD_10",
+            "code": "A0103",
+            "presentOnAdmissionIndicator": "Y"
+          }
+        ],
+        "drg": {
+          "code": "025"
+        },
+        "procs": [
+          {
+            "subType": "ICD_10_PCS_PRINCIPAL",
+            "code": "009G0ZZ",
+            "occurrenceDate": "2017-10-03"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "F01ZFEZ",
+            "occurrenceDate": "2017-10-04"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "009G0ZZ",
+            "occurrenceDate": "2017-10-13"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "009G0ZZ",
+            "occurrenceDate": "2017-10-23"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "009K0ZZ",
+            "occurrenceDate": "2017-10-30"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "009N0ZX",
+            "occurrenceDate": "2017-11-03"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B82600Z",
+            "occurrenceDate": "2017-11-03"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B806ZZZ",
+            "occurrenceDate": "2017-11-03"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B846ZZZ",
+            "occurrenceDate": "2017-11-03"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B845ZZZ",
+            "occurrenceDate": "2017-11-23"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B908YZZ",
+            "occurrenceDate": "2017-11-23"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B803ZZZ",
+            "occurrenceDate": "2017-11-23"
+          },
+          {
+            "subType": "ICD_10_PCS",
+            "code": "B8001ZZ",
+            "occurrenceDate": "2017-11-23"
+          }
+        ],
+        "occurrenceSpans": [
+          {
+            "code": "71",
+            "occurrenceDate": "2016-01-03",
+            "occurrenceEndDate": "2016-01-08"
+          },
+          {
+            "code": "72",
+            "occurrenceDate": "2018-01-01",
+            "occurrenceEndDate": "2018-01-10"
+          },
+          {
+            "code": "73",
+            "occurrenceDate": "2017-10-10",
+            "occurrenceEndDate": "2017-10-12"
+          },
+          {
+            "code": "74",
+            "occurrenceDate": "2017-08-10",
+            "occurrenceEndDate": "2017-08-16"
+          },
+          {
+            "code": "75",
+            "occurrenceDate": "2015-12-12",
+            "occurrenceEndDate": "2015-12-22"
+          }
+        ],
+        "occurrences": [
+          {
+            "code": "40",
+            "occurrenceDate": "2016-01-03"
+          },
+          {
+            "code": "10",
+            "occurrenceDate": "2018-01-01"
+          },
+          {
+            "code": "11",
+            "occurrenceDate": "2017-10-10"
+          },
+          {
+            "code": "16",
+            "occurrenceDate": "2017-08-10"
+          },
+          {
+            "code": "18",
+            "occurrenceDate": "2015-12-12"
+          },
+          {
+            "code": "17",
+            "occurrenceDate": "2017-12-24"
+          },
+          {
+            "code": "36",
+            "occurrenceDate": "2017-10-03"
+          },
+          {
+            "code": "A3",
+            "occurrenceDate": "2018-04-04"
+          },
+          {
+            "code": "C3",
+            "occurrenceDate": "2018-04-22"
+          },
+          {
+            "code": "25",
+            "occurrenceDate": "2018-04-04"
+          },
+          {
+            "code": "22",
+            "occurrenceDate": "2018-04-30"
+          },
+          {
+            "code": "24",
+            "occurrenceDate": "2018-05-06"
+          }
+        ],
+        "valueInfos": [
+          {
+            "code": "01",
+            "amount": 73.42
+          },
+          {
+            "code": "20",
+            "amount": 76.54
+          },
+          {
+            "code": "17",
+            "amount": 1176.54
+          },
+          {
+            "code": "31",
+            "amount": 2255.85
+          },
+          {
+            "code": "B1",
+            "amount": 150.0
+          },
+          {
+            "code": "23",
+            "amount": 4400.35
+          },
+          {
+            "code": "24",
+            "amount": 1500.25
+          },
+          {
+            "code": "47",
+            "amount": 876.54
+          },
+          {
+            "code": "62",
+            "amount": 76.54
+          },
+          {
+            "code": "70",
+            "amount": 16.54
+          },
+          {
+            "code": "66",
+            "amount": 500.54
+          },
+          {
+            "code": "55",
+            "amount": 6.99
+          }
+        ],
+        "conditions": [
+          {
+            "code": "03"
+          },
+          {
+            "code": "04"
+          },
+          {
+            "code": "12"
+          },
+          {
+            "code": "20"
+          },
+          {
+            "code": "22"
+          },
+          {
+            "code": "26"
+          },
+          {
+            "code": "28"
+          },
+          {
+            "code": "39"
+          },
+          {
+            "code": "41"
+          },
+          {
+            "code": "71"
+          },
+          {
+            "code": "73"
+          },
+          {
+            "code": "A0"
+          }
+        ],
+        "treatments": [
+          {
+            "code": "A01"
+          },
+          {
+            "code": "A02"
+          }
+        ],
+        "attachments": [
+          {
+            "type": "SUPPORT_DATA_FOR_CLAIM",
+            "transmissionType": "BY_MAIL",
+            "controlNumber": "DMN0012"
+          }
+        ],
+        "repricing": {
+          "pricingMethodologyCode": "03",
+          "allowedAmount": 100.0,
+          "savingsAmount": 10.0,
+          "repricingOrganizationIdentifier": "36C79119D0004",
+          "perDiemOrFlatRateAmount": 20.0,
+          "approvedGroupCode": "011",
+          "approvedGroupAmount": 225.5,
+          "approvedRevenueCode": "0120",
+          "unitType": "DAYS",
+          "approvedUnitCount": 2,
+          "rejectReasonCode": "T1",
+          "policyComplianceCode": "4",
+          "exceptionCode": "1"
+        },
+        "serviceLines": [
+          {
+            "sourceLineId": "LX0004-1",
+            "repricedReferenceNumber": "Repriced",
+            "adjustedRepricedReferenceNumber": "AdjRepriced",
+            "chargeAmount": 173.42,
+            "nonCoveredAmount": 11.07,
+            "serviceTaxAmount": 15.0,
+            "facilityTaxAmount": 22.0,
+            "serviceDateFrom": "2019-03-10",
+            "serviceDateTo": "2019-05-11",
+            "unitType": "UNIT",
+            "unitCount": 1,
+            "drug": {
+              "subType": "NDC",
+              "code": "00002143481"
+            },
+            "drugQuantity": 1.01,
+            "drugUnitType": "GRAM",
+            "prescriptionNumber": "123456",
+            "prescriptionNumberType": "PHARMACY_PRESCRIPTION_NUMBER",
+            "notes": [
+              {
+                "type": "THIRD_PARTY_ORGANIZATION_NOTES",
+                "text": "state regulation 123 was applied during the pricing of this claim"
+              }
+            ],
+            "procedure": {
+              "code": "81099",
+              "descFromClaim": "Short description",
+              "modifiers": [
+                {
+                  "code": "A1"
+                },
+                {
+                  "code": "05"
+                },
+                {
+                  "code": "02"
+                },
+                {
+                  "code": "01"
+                }
+              ]
+            },
+            "revenueCode": {
+              "code": "0300"
+            },
+            "attachments": [
+              {
+                "type": "SUPPORT_DATA_FOR_CLAIM",
+                "transmissionType": "FILE_TRANSFER",
+                "controlNumber": "DMN0012"
+              }
+            ],
+            "repricing": {
+              "pricingMethodologyCode": "03",
+              "allowedAmount": 100.0,
+              "savingsAmount": 10.0,
+              "repricingOrganizationIdentifier": "36C79119D0004",
+              "perDiemOrFlatRateAmount": 20.0,
+              "approvedGroupCode": "011",
+              "approvedGroupAmount": 225.5,
+              "approvedRevenueCode": "0300",
+              "approvedProcedure": {
+                "subType": "CPT",
+                "code": "81099"
+              },
+              "unitType": "UNIT",
+              "approvedUnitCount": 1,
+              "rejectReasonCode": "T1",
+              "policyComplianceCode": "4",
+              "exceptionCode": "1"
+            },
+            "providers": [
+              {
+                "entityRole": "OPERATING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "OPRPHY4321",
+                "lastNameOrOrgName": "HAMILTON",
+                "firstName": "ANAYA",
+                "middleName": "H"
+              },
+              {
+                "entityRole": "OTHER_OPERATING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "OTHOPR4321",
+                "lastNameOrOrgName": "BLUE",
+                "firstName": "KELLY",
+                "middleName": "M"
+              },
+              {
+                "entityRole": "RENDERING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "9998887777",
+                "lastNameOrOrgName": "BIG",
+                "firstName": "ANNA",
+                "middleName": "A"
+              },
+              {
+                "entityRole": "REFERRING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "REFPRV8642",
+                "lastNameOrOrgName": "THRONBERRY",
+                "firstName": "JOHN",
+                "middleName": "L"
+              }
+            ],
+            "adjudications": [
+              {
+                "payerIdentifier": "P123",
+                "paidAmount": 173.42,
+                "unitCount": 2.0,
+                "bundledOrUnbundledLineNumber": 3,
+                "procedure": {
+                  "code": "81099",
+                  "descFromClaim": "UNLISTED URINALYSIS PROCEDURE",
+                  "modifiers": [
+                    {
+                      "code": "01"
+                    },
+                    {
+                      "code": "02"
+                    },
+                    {
+                      "code": "03"
+                    },
+                    {
+                      "code": "04"
+                    }
+                  ]
+                },
+                "adjustments": [
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "12"
+                    },
+                    "amount": 18.0,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "2"
+                    },
+                    "amount": 65.55,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "91"
+                    },
+                    "amount": 33.03,
+                    "quantity": 2
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "3"
+                    },
+                    "amount": 55.15,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "161"
+                    },
+                    "amount": 99.99,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "130"
+                    },
+                    "amount": 82.22,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "PAYOR_INITIATED",
+                    "reason": {
+                      "code": "1"
+                    },
+                    "amount": 6600.0,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "PATIENT_RESPONSIBILITY",
+                    "reason": {
+                      "code": "2"
+                    },
+                    "amount": 35.0,
+                    "quantity": 1
+                  }
+                ],
+                "adjudicationOrPaymentDate": "2019-03-10",
+                "remainingPatientLiabilityAmount": 75.0
+              }
+            ]
+          },
+          {
+            "sourceLineId": "LX0004-2",
+            "chargeAmount": 86.54,
+            "nonCoveredAmount": 28.01,
+            "serviceDateFrom": "2019-03-10",
+            "unitType": "UNIT",
+            "unitCount": 1,
+            "drug": {
+              "code": "00093-0051-05"
+            },
+            "drugQuantity": 5,
+            "drugUnitType": "UNIT",
+            "prescriptionNumber": "945632",
+            "prescriptionNumberType": "PHARMACY_PRESCRIPTION_NUMBER",
+            "procedure": {
+              "subType": "CPT",
+              "code": "00842",
+              "descFromClaim": "Sample procedure",
+              "modifiers": [
+                {
+                  "subType": "HCPCS_MODIFIER",
+                  "code": "14"
+                },
+                {
+                  "subType": "HCPCS_MODIFIER",
+                  "code": "28"
+                },
+                {
+                  "subType": "HCPCS_MODIFIER",
+                  "code": "34"
+                },
+                {
+                  "subType": "HCPCS_MODIFIER",
+                  "code": "08"
+                }
+              ]
+            },
+            "revenueCode": {
+              "code": "0730"
+            },
+            "attachments": [
+              {
+                "type": "PLAN_OF_TREATMENT",
+                "transmissionType": "ELECTRONICALLY_ONLY",
+                "controlNumber": "TPM0048"
+              }
+            ],
+            "providers": [
+              {
+                "entityRole": "OPERATING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "OPRPHY4321",
+                "lastNameOrOrgName": "HAMILTON",
+                "firstName": "ANAYA",
+                "middleName": "H"
+              },
+              {
+                "entityRole": "OTHER_OPERATING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "OTHOPR4321",
+                "lastNameOrOrgName": "BLUE",
+                "firstName": "KELLY",
+                "middleName": "M"
+              },
+              {
+                "entityRole": "RENDERING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "9998887777",
+                "lastNameOrOrgName": "BIG",
+                "firstName": "ANNA",
+                "middleName": "A"
+              },
+              {
+                "entityRole": "REFERRING",
+                "entityType": "INDIVIDUAL",
+                "identifier": "REFPRV8642",
+                "lastNameOrOrgName": "THRONBERRY",
+                "firstName": "JOHN",
+                "middleName": "M"
+              }
+            ],
+            "adjudications": [
+              {
+                "payerIdentifier": "P123",
+                "paidAmount": 76.54,
+                "unitCount": 1.0,
+                "bundledOrUnbundledLineNumber": 5,
+                "procedure": {
+                  "code": "93005",
+                  "descFromClaim": "ECG ROUTINE ECG W/LEAST 12 LDS TRCG ONLY W/O I&R",
+                  "modifiers": [
+                    {
+                      "code": "02"
+                    },
+                    {
+                      "code": "05"
+                    },
+                    {
+                      "code": "07"
+                    },
+                    {
+                      "code": "09"
+                    }
+                  ]
+                },
+                "adjustments": [
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "136"
+                    },
+                    "amount": 15.0,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "B4"
+                    },
+                    "amount": 95.55,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "186"
+                    },
+                    "amount": 73.03,
+                    "quantity": 2
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "235"
+                    },
+                    "amount": 15.15,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "P29"
+                    },
+                    "amount": 39.99,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "OTHER",
+                    "reason": {
+                      "code": "A0"
+                    },
+                    "amount": 92.22,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "PAYOR_INITIATED",
+                    "reason": {
+                      "code": "1"
+                    },
+                    "amount": 3600.0,
+                    "quantity": 1
+                  },
+                  {
+                    "group": "PATIENT_RESPONSIBILITY",
+                    "reason": {
+                      "code": "2"
+                    },
+                    "amount": 65.0,
+                    "quantity": 1
+                  }
+                ],
+                "adjudicationOrPaymentDate": "2019-03-10",
+                "remainingPatientLiabilityAmount": 20.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

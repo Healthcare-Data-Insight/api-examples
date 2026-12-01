@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b5026487901f3f",
+  "id" : "6b0f0a792fbf89c16652b752",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26462967",
   "chargeAmount" : 100.00,
@@ -177,7 +177,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901ece",
+    "id" : "6b0f0a792fbf89c16652b6e1",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -222,7 +222,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901f40",
+  "id" : "6b0f0a792fbf89c16652b753",
   "objectType" : "CLAIM",
   "patientControlNumber" : "125WILL",
   "chargeAmount" : 145.50,
@@ -331,7 +331,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901efb",
+    "id" : "6b0f0a792fbf89c16652b70e",
     "controlNumber" : "3701",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -373,7 +373,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901f41",
+  "id" : "6b0f0a792fbf89c16652b754",
   "objectType" : "CLAIM",
   "patientControlNumber" : "153829140",
   "chargeAmount" : 827.00,
@@ -537,7 +537,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901f1c",
+    "id" : "6b0f0a792fbf89c16652b72f",
     "controlNumber" : "0001",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b50264879021ab",
+  "id" : "6b0f0a792fbf89c16652b9bf",
   "objectType" : "CLAIM",
   "patientControlNumber" : "36463774",
   "chargeAmount" : 100.00,
@@ -549,6 +549,18 @@
     "termDiscountPercentage" : 2.20,
     "versionIdentifier" : "V5"
   },
+  "repricing" : {
+    "pricingMethodologyCode" : "07",
+    "allowedAmount" : 90.00,
+    "savingsAmount" : 10.00,
+    "repricingOrganizationIdentifier" : "RPO67890",
+    "perDiemOrFlatRateAmount" : 90.00,
+    "approvedGroupCode" : "011",
+    "approvedGroupAmount" : 85.00,
+    "rejectReasonCode" : "T2",
+    "policyComplianceCode" : "2",
+    "exceptionCode" : "2"
+  },
   "serviceLines" : [ {
     "sourceLineId" : "54321",
     "placeOfServiceType" : "OFFICE",
@@ -646,7 +658,20 @@
       "pricingMethodologyCode" : "03",
       "allowedAmount" : 100.00,
       "savingsAmount" : 10.00,
-      "repricingOrganizationIdentifier" : "RPO12345"
+      "repricingOrganizationIdentifier" : "RPO12345",
+      "perDiemOrFlatRateAmount" : 30.00,
+      "approvedGroupCode" : "012",
+      "approvedGroupAmount" : 28.00,
+      "approvedProcedure" : {
+        "subType" : "CPT",
+        "code" : "99214",
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and moderate level of medical decision making. When using total time on the date of the encounter for code selection, 30 minutes must be met or exceeded."
+      },
+      "unitType" : "UNIT",
+      "approvedUnitCount" : 2,
+      "rejectReasonCode" : "T1",
+      "policyComplianceCode" : "1",
+      "exceptionCode" : "1"
     },
     "measurements" : [ {
       "categoryCode" : "TR",
@@ -777,24 +802,9 @@
       "paidAmount" : 55.00,
       "unitCount" : 3.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "84550",
-        "desc" : "Uric acid; blood",
-        "fullDesc" : "Uric acid; blood",
-        "shortDesc" : "ASSAY OF BLOOD/URIC ACID",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TL",
-          "desc" : "General Laboratory"
-        } ]
+        "desc" : "Uric acid; blood"
       },
       "adjustments" : [ {
         "group" : "CORRECTION",
@@ -846,7 +856,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879020eb",
+    "id" : "6b0f0a792fbf89c16652b8fe",
     "controlNumber" : "0031",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -860,7 +870,7 @@
     "fileInfo" : {
       "name" : "837P-all-fields.dat",
       "url" : "file:/edi-samples/edi_files/837/837P-all-fields.dat",
-      "lastModifiedDateTime" : "2026-11-22T12:56:18.909-05:00"
+      "lastModifiedDateTime" : "2026-12-01T12:51:58.983-05:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",

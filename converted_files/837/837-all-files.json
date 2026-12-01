@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b5026487901023",
+  "id" : "6b0f0a782fbf89c16652a833",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26403774",
   "chargeAmount" : 150.00,
@@ -477,22 +477,9 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 2,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "ADA",
         "code" : "D0330",
-        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE",
-        "fullDesc" : "panoramic radiographic image",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "I",
-          "desc" : "Imaging"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "IS",
-          "desc" : "Standard X-ray"
-        } ]
+        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
         "group" : "PATIENT_RESPONSIBILITY",
@@ -540,22 +527,9 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 1,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "ADA",
         "code" : "D0330",
-        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE",
-        "fullDesc" : "panoramic radiographic image",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "I",
-          "desc" : "Imaging"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "IS",
-          "desc" : "Standard X-ray"
-        } ]
+        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
         "group" : "PATIENT_RESPONSIBILITY",
@@ -609,7 +583,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487900f8b",
+    "id" : "6b0f0a782fbf89c16652a79b",
     "controlNumber" : "3456",
     "transactionType" : "DENTAL",
     "hierarchicalStructureCode" : "0019",
@@ -651,7 +625,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790106d",
+  "id" : "6b0f0a782fbf89c16652a87d",
   "objectType" : "CLAIM",
   "patientControlNumber" : "051068",
   "chargeAmount" : 766.50,
@@ -964,7 +938,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790102a",
+    "id" : "6b0f0a782fbf89c16652a83a",
     "controlNumber" : "000017712",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -1006,7 +980,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790109e",
+  "id" : "6b0f0a782fbf89c16652a8ae",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26462967",
   "chargeAmount" : 100.00,
@@ -1183,7 +1157,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901072",
+    "id" : "6b0f0a782fbf89c16652a882",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -1228,7 +1202,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790113f",
+  "id" : "6b0f0a782fbf89c16652a94f",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC0002",
   "chargeAmount" : 259.96,
@@ -2093,11 +2067,11 @@
     "savingsAmount" : 10.00,
     "repricingOrganizationIdentifier" : "36C79119D0004",
     "perDiemOrFlatRateAmount" : 20.00,
-    "approvedDrgCode" : "011",
-    "approvedDrgAmount" : 225.50,
+    "approvedGroupCode" : "011",
+    "approvedGroupAmount" : 225.50,
     "approvedRevenueCode" : "0120",
     "unitType" : "DAYS",
-    "approvedServiceUnitCount" : 2.00,
+    "approvedUnitCount" : 2,
     "rejectReasonCode" : "T1",
     "policyComplianceCode" : "4",
     "exceptionCode" : "1"
@@ -2168,15 +2142,16 @@
       "savingsAmount" : 10.00,
       "repricingOrganizationIdentifier" : "36C79119D0004",
       "perDiemOrFlatRateAmount" : 20.00,
-      "approvedDrgCode" : "011",
-      "approvedDrgAmount" : 225.50,
+      "approvedGroupCode" : "011",
+      "approvedGroupAmount" : 225.50,
+      "approvedRevenueCode" : "0300",
       "approvedProcedure" : {
         "subType" : "CPT",
         "code" : "81099",
         "desc" : "Unlisted urinalysis procedure"
       },
       "unitType" : "UNIT",
-      "approvedServiceUnitCount" : 1.00,
+      "approvedUnitCount" : 1,
       "rejectReasonCode" : "T1",
       "policyComplianceCode" : "4",
       "exceptionCode" : "1"
@@ -2220,41 +2195,22 @@
       "unitCount" : 2.00,
       "bundledOrUnbundledLineNumber" : 3,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "81099",
         "desc" : "Unlisted urinalysis procedure",
-        "fullDesc" : "Unlisted urinalysis procedure",
-        "shortDesc" : "UNLISTED URINALYSIS PX",
-        "startDate" : "1993-01-01",
         "descFromClaim" : "UNLISTED URINALYSIS PROCEDURE",
         "modifiers" : [ {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "01"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "02"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "03"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "04"
-        } ],
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TL",
-          "desc" : "General Laboratory"
         } ]
       },
       "adjustments" : [ {
@@ -2428,41 +2384,22 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 5,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "93005",
         "desc" : "Electrocardiogram, routine ECG with at least 12 leads; tracing only, without interpretation and report",
-        "fullDesc" : "Electrocardiogram, routine ECG with at least 12 leads; tracing only, without interpretation and report",
-        "shortDesc" : "ELECTROCARDIOGRAM TRACING",
-        "startDate" : "1993-01-01",
         "descFromClaim" : "ECG ROUTINE ECG W/LEAST 12 LDS TRCG ONLY W/O I&R",
         "modifiers" : [ {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "02"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "05"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "07"
         }, {
-          "type" : "MODIFIER",
           "subType" : "HCPCS_MODIFIER",
           "code" : "09"
-        } ],
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TC",
-          "desc" : "Cardiography"
         } ]
       },
       "adjustments" : [ {
@@ -2551,7 +2488,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879010a5",
+    "id" : "6b0f0a782fbf89c16652a8b5",
     "controlNumber" : "00000024",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -2565,7 +2502,7 @@
     "fileInfo" : {
       "name" : "837I-all-fields.dat",
       "url" : "file:/edi-samples/edi_files/837/837I-all-fields.dat",
-      "lastModifiedDateTime" : "2026-11-23T11:20:44.04-05:00"
+      "lastModifiedDateTime" : "2026-12-01T12:52:28.941-05:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",
@@ -2593,7 +2530,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790116b",
+  "id" : "6b0f0a782fbf89c16652a97b",
   "objectType" : "CLAIM",
   "patientControlNumber" : "125WILL",
   "chargeAmount" : 145.50,
@@ -2707,7 +2644,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901146",
+    "id" : "6b0f0a782fbf89c16652a956",
     "controlNumber" : "3701",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -2749,7 +2686,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879011b3",
+  "id" : "6b0f0a782fbf89c16652a9c3",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -2982,24 +2919,9 @@
       "paidAmount" : 40.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "99213",
-        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "fullDesc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "shortDesc" : "OFFICE O/P EST LOW 20 MIN",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "E",
-          "desc" : "E&M"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "EV",
-          "desc" : "Office/Outpatient Services"
-        } ]
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
         "group" : "CONTRACTUAL",
@@ -3046,24 +2968,9 @@
       "paidAmount" : 15.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "96372",
-        "desc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular",
-        "fullDesc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular",
-        "shortDesc" : "THER/PROPH/DIAG INJ SC/IM",
-        "startDate" : "2009-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "R",
-          "desc" : "Treatment"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "RI",
-          "desc" : "Injections and Infusions (nononcologic)"
-        } ]
+        "desc" : "Therapeutic, prophylactic, or diagnostic injection (specify substance or drug); subcutaneous or intramuscular"
       },
       "adjudicationOrPaymentDate" : "2005-10-15"
     } ],
@@ -3094,23 +3001,9 @@
       "paidAmount" : 21.04,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "HCPCS",
         "code" : "J3301",
-        "desc" : "Injection, triamcinolone acetonide, not otherwise specified, 10 mg",
-        "shortDesc" : "Triamcinolone acet inj nos",
-        "startDate" : "1991-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "R",
-          "desc" : "Treatment"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "RI",
-          "desc" : "Injections and Infusions (nononcologic)"
-        } ]
+        "desc" : "Injection, triamcinolone acetonide, not otherwise specified, 10 mg"
       },
       "adjudicationOrPaymentDate" : "2005-10-15"
     } ],
@@ -3128,7 +3021,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790116e",
+    "id" : "6b0f0a782fbf89c16652a97e",
     "controlNumber" : "0024",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3170,7 +3063,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879011ea",
+  "id" : "6b0f0a782fbf89c16652a9fa",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -3341,24 +3234,9 @@
       "paidAmount" : 75.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "99213",
-        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "fullDesc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "shortDesc" : "OFFICE O/P EST LOW 20 MIN",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "E",
-          "desc" : "E&M"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "EV",
-          "desc" : "Office/Outpatient Services"
-        } ]
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
         "group" : "CONTRACTUAL",
@@ -3381,7 +3259,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879011b6",
+    "id" : "6b0f0a782fbf89c16652a9c6",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3426,7 +3304,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901222",
+  "id" : "6b0f0a782fbf89c16652aa32",
   "objectType" : "CLAIM",
   "patientControlNumber" : "756048Q",
   "chargeAmount" : 89.93,
@@ -3631,7 +3509,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879011f1",
+    "id" : "6b0f0a782fbf89c16652aa01",
     "controlNumber" : "0021",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -3673,7 +3551,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901259",
+  "id" : "6b0f0a782fbf89c16652aa69",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -3844,7 +3722,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901229",
+    "id" : "6b0f0a782fbf89c16652aa39",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3889,7 +3767,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879012cd",
+  "id" : "6b0f0a782fbf89c16652aadd",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26462967",
   "chargeAmount" : 100.00,
@@ -4066,7 +3944,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790125c",
+    "id" : "6b0f0a782fbf89c16652aa6c",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4111,7 +3989,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879012ce",
+  "id" : "6b0f0a782fbf89c16652aade",
   "objectType" : "CLAIM",
   "patientControlNumber" : "125WILL",
   "chargeAmount" : 145.50,
@@ -4220,7 +4098,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901289",
+    "id" : "6b0f0a782fbf89c16652aa99",
     "controlNumber" : "3701",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4262,7 +4140,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879012cf",
+  "id" : "6b0f0a782fbf89c16652aadf",
   "objectType" : "CLAIM",
   "patientControlNumber" : "153829140",
   "chargeAmount" : 827.00,
@@ -4426,7 +4304,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879012aa",
+    "id" : "6b0f0a782fbf89c16652aaba",
     "controlNumber" : "0001",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4471,7 +4349,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879012ff",
+  "id" : "6b0f0a782fbf89c16652ab0f",
   "objectType" : "CLAIM",
   "patientControlNumber" : "756048Q",
   "chargeAmount" : 89.93,
@@ -4676,7 +4554,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879012d2",
+    "id" : "6b0f0a782fbf89c16652aae2",
     "controlNumber" : "987654",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -4718,7 +4596,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901331",
+  "id" : "6b0f0a782fbf89c16652ab41",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -4896,7 +4774,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901302",
+    "id" : "6b0f0a782fbf89c16652ab12",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4941,7 +4819,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901360",
+  "id" : "6b0f0a782fbf89c16652ab70",
   "objectType" : "CLAIM",
   "patientControlNumber" : "153829140",
   "chargeAmount" : 1654.00,
@@ -5110,7 +4988,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901338",
+    "id" : "6b0f0a782fbf89c16652ab48",
     "controlNumber" : "0001",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5155,7 +5033,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790139d",
+  "id" : "6b0f0a782fbf89c16652abad",
   "objectType" : "CLAIM",
   "patientControlNumber" : "SMI123",
   "chargeAmount" : 75.00,
@@ -5385,7 +5263,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901367",
+    "id" : "6b0f0a782fbf89c16652ab77",
     "controlNumber" : "112233",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5427,7 +5305,7 @@
   }
 }
 , {
-  "id" : "6b04885592b50264879013cc",
+  "id" : "6b0f0a782fbf89c16652abdc",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC123-RI",
   "chargeAmount" : 28.75,
@@ -5621,7 +5499,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879013a0",
+    "id" : "6b0f0a782fbf89c16652abb0",
     "controlNumber" : "1002",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5663,7 +5541,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901406",
+  "id" : "6b0f0a782fbf89c16652ac16",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -5916,7 +5794,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b50264879013cf",
+    "id" : "6b0f0a782fbf89c16652abdf",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5958,7 +5836,7 @@
   }
 }
 , {
-  "id" : "6b04885592b502648790142b",
+  "id" : "6b0f0a782fbf89c16652ac3b",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -6057,7 +5935,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790140d",
+    "id" : "6b0f0a782fbf89c16652ac1d",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -6102,7 +5980,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901472",
+  "id" : "6b0f0a782fbf89c16652ac82",
   "objectType" : "CLAIM",
   "patientControlNumber" : "CLMNO12345",
   "chargeAmount" : 2232.93,
@@ -6408,7 +6286,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790142e",
+    "id" : "6b0f0a782fbf89c16652ac3e",
     "controlNumber" : "0711",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -6450,7 +6328,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901539",
+  "id" : "6b0f0a782fbf89c16652ad4a",
   "objectType" : "CLAIM",
   "patientControlNumber" : "36463774",
   "chargeAmount" : 100.00,
@@ -6999,6 +6877,18 @@
     "termDiscountPercentage" : 2.20,
     "versionIdentifier" : "V5"
   },
+  "repricing" : {
+    "pricingMethodologyCode" : "07",
+    "allowedAmount" : 90.00,
+    "savingsAmount" : 10.00,
+    "repricingOrganizationIdentifier" : "RPO67890",
+    "perDiemOrFlatRateAmount" : 90.00,
+    "approvedGroupCode" : "011",
+    "approvedGroupAmount" : 85.00,
+    "rejectReasonCode" : "T2",
+    "policyComplianceCode" : "2",
+    "exceptionCode" : "2"
+  },
   "serviceLines" : [ {
     "sourceLineId" : "54321",
     "placeOfServiceType" : "OFFICE",
@@ -7096,7 +6986,20 @@
       "pricingMethodologyCode" : "03",
       "allowedAmount" : 100.00,
       "savingsAmount" : 10.00,
-      "repricingOrganizationIdentifier" : "RPO12345"
+      "repricingOrganizationIdentifier" : "RPO12345",
+      "perDiemOrFlatRateAmount" : 30.00,
+      "approvedGroupCode" : "012",
+      "approvedGroupAmount" : 28.00,
+      "approvedProcedure" : {
+        "subType" : "CPT",
+        "code" : "99214",
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and moderate level of medical decision making. When using total time on the date of the encounter for code selection, 30 minutes must be met or exceeded."
+      },
+      "unitType" : "UNIT",
+      "approvedUnitCount" : 2,
+      "rejectReasonCode" : "T1",
+      "policyComplianceCode" : "1",
+      "exceptionCode" : "1"
     },
     "measurements" : [ {
       "categoryCode" : "TR",
@@ -7227,24 +7130,9 @@
       "paidAmount" : 55.00,
       "unitCount" : 3.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "84550",
-        "desc" : "Uric acid; blood",
-        "fullDesc" : "Uric acid; blood",
-        "shortDesc" : "ASSAY OF BLOOD/URIC ACID",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "T",
-          "desc" : "Test"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "TL",
-          "desc" : "General Laboratory"
-        } ]
+        "desc" : "Uric acid; blood"
       },
       "adjustments" : [ {
         "group" : "CORRECTION",
@@ -7296,7 +7184,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487901479",
+    "id" : "6b0f0a782fbf89c16652ac89",
     "controlNumber" : "0031",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -7310,7 +7198,7 @@
     "fileInfo" : {
       "name" : "837P-all-fields.dat",
       "url" : "file:/edi-samples/edi_files/837/837P-all-fields.dat",
-      "lastModifiedDateTime" : "2026-11-22T12:56:18.909-05:00"
+      "lastModifiedDateTime" : "2026-12-01T12:51:58.983-05:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",
@@ -7341,7 +7229,7 @@
   }
 }
 , {
-  "id" : "6b04885592b5026487901574",
+  "id" : "6b0f0a782fbf89c16652ad85",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -7526,24 +7414,9 @@
       "paidAmount" : 75.00,
       "unitCount" : 1.00,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "CPT",
         "code" : "99213",
-        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "fullDesc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded.",
-        "shortDesc" : "OFFICE O/P EST LOW 20 MIN",
-        "startDate" : "1993-01-01",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "E",
-          "desc" : "E&M"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "EV",
-          "desc" : "Office/Outpatient Services"
-        } ]
+        "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
         "group" : "CONTRACTUAL",
@@ -7559,7 +7432,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b502648790153c",
+    "id" : "6b0f0a782fbf89c16652ad4d",
     "controlNumber" : "0021",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",

@@ -528,6 +528,18 @@
             "controlNumber": "DMN0012"
           }
         ],
+        "repricing": {
+          "pricingMethodologyCode": "07",
+          "allowedAmount": 90,
+          "savingsAmount": 10,
+          "repricingOrganizationIdentifier": "RPO67890",
+          "perDiemOrFlatRateAmount": 90,
+          "approvedGroupCode": "011",
+          "approvedGroupAmount": 85,
+          "rejectReasonCode": "T2",
+          "policyComplianceCode": "2",
+          "exceptionCode": "2"
+        },
         "serviceLines": [
           {
             "sourceLineId": "54321",
@@ -535,7 +547,19 @@
               "pricingMethodologyCode": "03",
               "allowedAmount": 100,
               "savingsAmount": 10,
-              "repricingOrganizationIdentifier": "RPO12345"
+              "repricingOrganizationIdentifier": "RPO12345",
+              "perDiemOrFlatRateAmount": 30,
+              "approvedGroupCode": "012",
+              "approvedGroupAmount": 28,
+              "approvedProcedure": {
+                "subType": "CPT",
+                "code": "99214"
+              },
+              "unitType": "UNIT",
+              "approvedUnitCount": 2,
+              "rejectReasonCode": "T1",
+              "policyComplianceCode": "1",
+              "exceptionCode": "1"
             },
             "contractInfo": {
               "contractTypeCode": "03",

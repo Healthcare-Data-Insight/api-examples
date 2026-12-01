@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b04885592b502648790203e",
+  "id" : "6b0f0a792fbf89c16652b851",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC123-RI",
   "chargeAmount" : 28.75,
@@ -194,7 +194,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b04885592b5026487902012",
+    "id" : "6b0f0a792fbf89c16652b825",
     "controlNumber" : "1002",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
