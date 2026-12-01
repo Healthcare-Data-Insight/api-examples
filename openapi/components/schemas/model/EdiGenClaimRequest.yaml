@@ -1,6 +1,8 @@
 ---
 type: "object"
 description: "Request for EDI generation API to generate 837 transaction with claims."
+required:
+  - claims
 properties:
   interchangeControl:
     description: "Interchange control."

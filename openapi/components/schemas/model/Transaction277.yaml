@@ -47,6 +47,12 @@ properties:
     format: "date-time"
     x-edi-elt-designators:
     - "BHT05"
+  claimOrEncounterIdentifierType:
+    description: "Claim or encounter identifier type. EDI: BHT06."
+    type: "string"
+    x-edi-elt-designators:
+    - "BHT06"
+    x-enum-name: "ClaimOrEncounterIdentifierType"
   traceIdentifier:
     description: "Trace identifier. EDI: TRN02."
     type: "string"

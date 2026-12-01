@@ -232,6 +232,14 @@ properties:
     - "DTP03"
     x-edi-qualifiers:
     - "096"
+  repricerReceivedDate:
+    description: "Repricer received date. EDI: DTP03*050."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "050"
   admissionTypeCode:
     description: "Admission type code. EDI: CL101."
     type: "string"
@@ -368,7 +376,7 @@ properties:
     x-edi-qualifiers:
     - "BG"
   treatments:
-    description: "Treatments. EDI: HI*TC."
+    description: "Treatments. Since: v2.15.5. EDI: HI*TC."
     type: "array"
     items:
       $ref: "./Code.yaml"
@@ -376,6 +384,7 @@ properties:
     - "HI"
     x-edi-qualifiers:
     - "TC"
+    x-since: "2.15.5"
   attachments:
     description: "Attachments. EDI: PWK."
     type: "array"
@@ -388,6 +397,12 @@ properties:
     $ref: "./ContractInfo.yaml"
     x-edi-seg-ids:
     - "CN1"
+  repricing:
+    description: "Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP."
+    $ref: "./ClaimRepricing.yaml"
+    x-edi-seg-ids:
+    - "HCP"
+    x-since: "2.16.1"
   conditionsIndicators:
     description: "Conditions indicators. EDI: CRC."
     type: "array"

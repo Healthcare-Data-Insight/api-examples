@@ -79,6 +79,18 @@ properties:
     format: "float"
     x-edi-elt-designators:
     - "SV205"
+  drugQuantity:
+    description: "Drug quantity. EDI: CTP04."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "CTP04"
+  drugUnitType:
+    description: "Drug unit type. EDI: CTP05-1."
+    type: "string"
+    x-edi-elt-designators:
+    - "CTP05-1"
+    x-enum-name: "UnitType"
   prescriptionNumberType:
     description: "Prescription number type. Since: v2.14.10."
     type: "string"
@@ -132,6 +144,12 @@ properties:
     $ref: "./ContractInfo.yaml"
     x-edi-seg-ids:
     - "CN1"
+  repricing:
+    description: "Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP."
+    $ref: "./LineRepricing.yaml"
+    x-edi-seg-ids:
+    - "HCP"
+    x-since: "2.16.1"
   providers:
     description: "Providers for this service line."
     type: "array"

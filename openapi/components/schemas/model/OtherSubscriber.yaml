@@ -66,11 +66,14 @@ properties:
     - "BCBS"
     - "CHAMPUS"
     - "COMMERCIAL"
+    - "DENTAL_MAINTENANCE_ORGANIZATION"
+    - "DISABILITY"
     - "EPO"
     - "FEDERAL_EMPLOYEE_PROGRAM"
     - "HMO"
     - "HMO_MEDICARE"
     - "INDEMNITY_INSURANCE"
+    - "LIABILITY_MEDICAL"
     - "MEDICAID"
     - "MEDICARE_A"
     - "MEDICARE_B"
@@ -79,6 +82,7 @@ properties:
     - "OTHER_NON_FEDERAL"
     - "POS"
     - "PPO"
+    - "TITLE_V"
     - "VETERAN_AFFAIRS"
     - "WORKERS_COMPENSATION"
     x-edi-elt-designators:
@@ -142,6 +146,15 @@ properties:
     $ref: "./InpatientAdjudication.yaml"
     x-edi-seg-ids:
     - "MIA"
+  paymentDate:
+    description: "Payment date. Since: v2.16.1. EDI: DTP03*573."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "573"
+    x-since: "2.16.1"
   payerPriorAuthorizationNumber:
     description: "Payer prior authorization number. EDI: REF02*G1."
     type: "string"
@@ -156,6 +169,14 @@ properties:
     - "REF02"
     x-edi-qualifiers:
     - "9F"
+  payerClaimAdjustmentIndicator:
+    description: "Payer claim adjustment indicator. Since: v2.16.1. EDI: REF02*T4."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "T4"
+    x-since: "2.16.1"
   payerClaimControlNumber:
     description: "Payer claim control number. EDI: REF02*F8."
     type: "string"

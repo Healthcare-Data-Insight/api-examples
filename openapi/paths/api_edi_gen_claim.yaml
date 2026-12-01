@@ -28,11 +28,11 @@ post:
     content:
       application/json:
         schema:
-          $ref: ../components/schemas/model/EdiGenClaimRequest.yaml
+          $ref: ../components/EdiGenClaimRequestBody.yaml
         examples:
           genRequest:
             summary: Request for 837P
-            externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/edi_gen/request/837p-minimal.json"
+            externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/edi_gen/request/837p-minimal.json"
 
 
   responses:
@@ -48,7 +48,7 @@ post:
           examples:
             generated837:
               summary: Generated 837P response
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/edi_gen/response/837p-minimal.edi"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/edi_gen/response/837p-minimal.edi"
 
     '400':
       description: EDI generation error or invalid parameter.

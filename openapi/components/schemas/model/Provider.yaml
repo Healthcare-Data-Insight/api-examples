@@ -4,7 +4,7 @@ allOf:
 - type: "object"
   properties:
     providerTaxonomy:
-      description: "Provider's specialty information (taxonomy). Populated only for billing, rendering, operating providers. EDI: PRV."
+      description: "Provider's specialty information (taxonomy). EDI: PRV."
       $ref: "./Code.yaml"
       x-edi-seg-ids:
       - "PRV"

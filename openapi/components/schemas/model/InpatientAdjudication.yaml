@@ -4,7 +4,8 @@ description: "Contains Remittance Advice Remark Codes at the claim level and/or 
 properties:
   coveredDaysOrVisitsCount:
     description: "Covered days or visits count. EDI: MIA01."
-    type: "integer"
+    type: "number"
+    format: "float"
     x-edi-elt-designators:
     - "MIA01"
   ppsOperatingOutlierAmount:
@@ -15,7 +16,8 @@ properties:
     - "MIA02"
   lifetimePsychiatricDaysCount:
     description: "Lifetime psychiatric days count. EDI: MIA03."
-    type: "integer"
+    type: "number"
+    format: "float"
     x-edi-elt-designators:
     - "MIA03"
   drgAmount:
@@ -80,7 +82,8 @@ properties:
     - "MIA14"
   costReportDayCount:
     description: "Cost report day count. EDI: MIA15."
-    type: "integer"
+    type: "number"
+    format: "float"
     x-edi-elt-designators:
     - "MIA15"
   ppsOperatingFederalSpecificDrgAmount:

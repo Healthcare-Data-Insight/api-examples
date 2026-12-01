@@ -1,0 +1,14 @@
+---
+allOf:
+- $ref: "./ClaimRepricing.yaml"
+- type: "object"
+  description: "Service line pricing or repricing information supplied by the repricer. Segment: HCP."
+  properties:
+    approvedProcedure:
+      description: "Approved procedure identified by HCP09 and HCP10. EDI: HCP09, HCP10."
+      $ref: "./Procedure.yaml"
+      x-edi-elt-designators:
+      - "HCP09"
+      - "HCP10"
+  x-edi-seg-ids:
+  - "HCP"

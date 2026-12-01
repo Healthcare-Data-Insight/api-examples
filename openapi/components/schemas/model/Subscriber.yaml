@@ -48,6 +48,12 @@ properties:
     type: "string"
     x-edi-elt-designators:
     - "SBR04"
+  insuranceTypeCode:
+    description: "Insurance type code. Since: v2.16.1. EDI: SBR05."
+    type: "string"
+    x-edi-elt-designators:
+    - "SBR05"
+    x-since: "2.16.1"
   claimFilingIndicatorCode:
     description: "Claim filing indicator code. EDI: SBR09."
     type: "string"
@@ -61,11 +67,14 @@ properties:
     - "BCBS"
     - "CHAMPUS"
     - "COMMERCIAL"
+    - "DENTAL_MAINTENANCE_ORGANIZATION"
+    - "DISABILITY"
     - "EPO"
     - "FEDERAL_EMPLOYEE_PROGRAM"
     - "HMO"
     - "HMO_MEDICARE"
     - "INDEMNITY_INSURANCE"
+    - "LIABILITY_MEDICAL"
     - "MEDICAID"
     - "MEDICARE_A"
     - "MEDICARE_B"
@@ -74,6 +83,7 @@ properties:
     - "OTHER_NON_FEDERAL"
     - "POS"
     - "PPO"
+    - "TITLE_V"
     - "VETERAN_AFFAIRS"
     - "WORKERS_COMPENSATION"
     x-edi-elt-designators:

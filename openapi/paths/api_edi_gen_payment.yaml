@@ -28,11 +28,11 @@ post:
     content:
       application/json:
         schema:
-          $ref: ../components/schemas/model/EdiGenPaymentRequest.yaml
+          $ref: ../components/EdiGenPaymentRequestBody.yaml
         examples:
           genRequest:
             summary: Request for 835
-            externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/edi_gen/request/835-minimal.json"
+            externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/edi_gen/request/835-minimal.json"
 
 
   responses:
@@ -48,7 +48,7 @@ post:
           examples:
             generated835:
               summary: Generated 835 response
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/edi_gen/response/835-minimal.edi"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/edi_gen/response/835-minimal.edi"
 
     '400':
       description: EDI generation error or invalid parameter.

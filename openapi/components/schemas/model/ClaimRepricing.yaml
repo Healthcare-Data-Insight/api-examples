@@ -1,0 +1,80 @@
+---
+type: "object"
+description: "Claim pricing or repricing information supplied by the repricer. Segment: HCP."
+properties:
+  pricingMethodologyCode:
+    description: "Pricing methodology code. EDI: HCP01."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP01"
+  allowedAmount:
+    description: "Allowed amount. EDI: HCP02."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HCP02"
+  savingsAmount:
+    description: "Savings amount. EDI: HCP03."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HCP03"
+  repricingOrganizationIdentifier:
+    description: "Repricing organization identifier. EDI: HCP04."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP04"
+  perDiemOrFlatRateAmount:
+    description: "Per diem or flat rate amount. EDI: HCP05."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HCP05"
+  approvedGroupCode:
+    description: "Approved ambulatory patient group code or approved DRG code. EDI: HCP06."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP06"
+  approvedGroupAmount:
+    description: "Approved ambulatory patient group amount or approved DRG amount. EDI: HCP07."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HCP07"
+  approvedRevenueCode:
+    description: "Repriced approved revenue code (837I). EDI: HCP08."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP08"
+  unitType:
+    description: "Unit type. EDI: HCP11."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP11"
+    x-enum-name: "UnitType"
+  approvedUnitCount:
+    description: "Approved unit count. EDI: HCP12."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HCP12"
+  rejectReasonCode:
+    description: "Reject reason code. EDI: HCP13."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP13"
+  policyComplianceCode:
+    description: "Policy compliance code. EDI: HCP14."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP14"
+  exceptionCode:
+    description: "Exception code. EDI: HCP15."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCP15"
+required:
+- "pricingMethodologyCode"
+- "allowedAmount"
+x-edi-seg-ids:
+- "HCP"

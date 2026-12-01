@@ -340,7 +340,7 @@ properties:
     x-edi-qualifiers:
     - "BE"
   treatments:
-    description: "Treatments. EDI: HI*TC."
+    description: "Treatments. Since: v2.15.5. EDI: HI*TC."
     type: "array"
     items:
       $ref: "./Code.yaml"
@@ -348,6 +348,7 @@ properties:
     - "HI"
     x-edi-qualifiers:
     - "TC"
+    x-since: "2.15.5"
   attachments:
     description: "Attachments. EDI: PWK."
     type: "array"

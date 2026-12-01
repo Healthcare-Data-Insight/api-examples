@@ -356,6 +356,12 @@ properties:
     $ref: "./ContractInfo.yaml"
     x-edi-seg-ids:
     - "CN1"
+  repricing:
+    description: "Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP."
+    $ref: "./LineRepricing.yaml"
+    x-edi-seg-ids:
+    - "HCP"
+    x-since: "2.16.1"
   ambulanceTransportInfo:
     description: "Ambulance transport info. EDI: CR1."
     $ref: "./AmbulanceTransportInfo.yaml"

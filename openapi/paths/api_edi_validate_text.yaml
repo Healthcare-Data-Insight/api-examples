@@ -50,13 +50,13 @@ post:
           examples:
             validation835:
               summary: Response for 835
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/converted_files/835/835-validation-issues.txt"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/835/835-validation-issues.txt"
             validation837P:
               summary: Response for 837P
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/converted_files/837/837P-validation-issues.txt"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/837/837P-validation-issues.txt"
             validation834:
               summary: Response for 834
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/converted_files/834/834-validation-issues.txt"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/834/834-validation-issues.txt"
 
     '400':
       description: Input/output error or invalid parameter.

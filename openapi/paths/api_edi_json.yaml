@@ -208,13 +208,13 @@ post:
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/main/converted_files/835/835-all-fields.json"
             output835Validations:
               summary: Response for 835 with validation issues
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/converted_files/835/835-validation-issues.json"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/835/835-validation-issues.json"
             output837P:
               summary: Response for 837P
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/main/converted_files/837/837P-all-fields.json"
             output837PValidations:
               summary: Response for 837P with validation issues
-              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.15.0/converted_files/837/837P-validation-issues.json"
+              externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/837/837P-validation-issues.json"
             output837I:
               summary: Response for 837I
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/main/converted_files/837/837I-all-fields.json"

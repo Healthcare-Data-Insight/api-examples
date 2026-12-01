@@ -12,7 +12,7 @@ info:
     - [Python examples](https://github.com/Healthcare-Data-Insight/api-examples/blob/main/python/api/README.md)
     - [curl examples](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/curl)
 
-  version: 2.15.5
+  version: 2.16.1
   contact:
     email: ediconvert@datainsight.health
     url: https://datainsight.health/products/edi-convert/
@@ -31,14 +31,14 @@ tags:
       Converts (parses) X12 EDI input to JSON. You can post EDI content as text
       or upload files with a `multipart/form-data` request.
       
-      See [Python](https://github.com/Healthcare-Data-Insight/api-examples/tree/release/2.15.0/python/api) and [curl](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/curl) examples in our [GitHub repo](https://github.com/Healthcare-Data-Insight/api-examples).
+      See [Python](https://github.com/Healthcare-Data-Insight/api-examples/tree/release/2.16.1/python/api) and [curl](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/curl) examples in our [GitHub repo](https://github.com/Healthcare-Data-Insight/api-examples).
       
       Introduction to the JSON response schema:
       
       * [837](https://datainsight.health/posts/edi-json/)
       * [835](https://datainsight.health/posts/edi-payment-api/)
       
-      Output examples for all formats are available in the [api-examples repository](https://github.com/Healthcare-Data-Insight/api-examples/tree/release/2.15.0/converted_files).
+      Output examples for all formats are available in the [api-examples repository](https://github.com/Healthcare-Data-Insight/api-examples/tree/release/2.16.1/converted_files).
 
   - name: NCPDP-to-JSON
     description: |-
@@ -63,7 +63,9 @@ tags:
 
   - name: Generate EDI
     description: |-
-      Generates EDI from JSON claim and payment objects.
+      Generates EDI from JSON claim and payment objects.  
+      [User Guide](https://datainsight.health/docs/ediconvert-api/edi-generation/)  
+      
 
 paths:
   /api/ncpdp/parse:
