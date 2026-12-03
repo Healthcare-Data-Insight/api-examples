@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ediconvert-sdk"
-version = "2.15.5"
+version = "2.16.1"
 description = "Python SDK for the Healthcare Data Insight EDI Converter and EDI Generator API"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ license = "LicenseRef-Healthcare-Data-Insight-Commercial"
 authors = [
     { name = "Healthcare Data Insight", email = "ediconvert@datainsight.health" },
 ]
-keywords = ["edi", "x12", "healthcare", "835", "837", "api", "sdk"]
+keywords = ["edi", "x12", "healthcare", "835", "837", "834", "278", "277","api", "sdk"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
