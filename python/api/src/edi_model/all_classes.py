@@ -5,13 +5,8 @@ import datetime as dt
 from pydantic import Field
 
 from .base import EdiConverterModel, to_camel
-from .enums import AdjudicatedClaimStatus, AdjustmentGroup, AmbulanceTransportReason, AmountType, \
-    AttachmentTransmissionType, AttachmentType, ClaimOrEncounterIdentifierType, ConditionsIndicatorCategory, \
-    ContactType, DataType, DateType, DelayReasonType, DmeBillingFrequency, EdiDataType, EntityRole, EntityType, \
-    GenderType, IdentificationType, InsurancePlanType, IssueType, MeasurementType, NoteType, ObjectType, \
-    PayerRespSequenceType, PaymentMethodType, PlaceOfServiceType, QuantityType, ReferenceType, RelatedCauseType, \
-    RelationshipType, RemittanceTransmissionType, SpecialProgramType, StatusActionType, TransactionHandlingType, \
-    TransactionType, UnitType
+
+from .enums import AdjudicatedClaimStatus, AdjustmentGroup, AmbulanceTransportReason, AmountType, AttachmentTransmissionType, AttachmentType, ClaimOrEncounterIdentifierType, ConditionsIndicatorCategory, ContactType, DataType, DateType, DelayReasonType, DmeBillingFrequency, EdiDataType, EntityRole, EntityType, GenderType, IdentificationType, InsurancePlanType, IssueType, MeasurementType, NoteType, ObjectType, PayerRespSequenceType, PaymentMethodType, PlaceOfServiceType, QuantityType, ReferenceType, RelatedCauseType, RelationshipType, RemittanceTransmissionType, SpecialProgramType, StatusActionType, TransactionHandlingType, TransactionType, UnitType
 
 
 class Address(EdiConverterModel):
@@ -68,6 +63,8 @@ class AmbulanceTransportInfo(EdiConverterModel):
     'Information related to the ambulance service rendered to a patient. Required on all claims involving ambulance transport services. Segment: CR1.'
     patient_weight: float | None = Field(default=None, description='Patient weight. EDI: CR102.')
     'Patient weight. EDI: CR102.'
+    transport_code: str | None = Field(default=None, description='Transport code; only used for 278 transactions. Since: v2.16.1. EDI: CR103.')
+    'Transport code; only used for 278 transactions. Since: v2.16.1. EDI: CR103.'
     reason_code: str | None = Field(default=None, description='Reason code. EDI: CR104.')
     'Reason code. EDI: CR104.'
     reason: AmbulanceTransportReason | None = Field(default=None, description='Ambulance transport reason code as a string constant. EDI: CR104.')
@@ -106,6 +103,8 @@ class Attachment(EdiConverterModel):
     'Transmission method; transmission code expressed as enum (string constant). Since: v2.15.0. EDI: PWK02.'
     control_number: str | None = Field(default=None, description='Control number. EDI: PWK06.')
     'Control number. EDI: PWK06.'
+    description: str | None = Field(default=None, description='Attachment description; only used for 278 transactions. Since: v2.16.1. EDI: PWK07.')
+    'Attachment description; only used for 278 transactions. Since: v2.16.1. EDI: PWK07.'
 class AwsInOutKey(EdiConverterModel):
     'OpenAPI schema for AwsInOutKey.'
     in_key: str | None = Field(default=None, description='Name of the EDI file in the input bucket.')
@@ -128,8 +127,8 @@ class AwsRequest(EdiConverterModel):
     "The format to convert EDI files to. The function defaults to JSON. You can also define the 'OUT_FORMAT' environment variable to override the default."
     is_validate: bool | None = Field(default=None, description="Perform full EDI validation. Validation messages are written to the output as 'VALIDATION' objects. You can also set the 'EDI_VALIDATE' environment variable and set its value to 'true'. Since: v2.15.0.")
     "Perform full EDI validation. Validation messages are written to the output as 'VALIDATION' objects. You can also set the 'EDI_VALIDATE' environment variable and set its value to 'true'. Since: v2.15.0."
-    is_transaction_top_level: bool | None = Field(default=None, description="Write EDI transactions to the root level of the output as `TRANSACTION` objects. If not set, the EDI transaction is repeated in each claim, payment, or member object. Setting this option will reduce the size of the output. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0.")
-    "Write EDI transactions to the root level of the output as `TRANSACTION` objects. If not set, the EDI transaction is repeated in each claim, payment, or member object. Setting this option will reduce the size of the output. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0."
+    is_transaction_top_level: bool | None = Field(default=None, description="Write EDI transactions to the root level of the output as 'TRANSACTION' objects. If not set, the EDI transaction is repeated in each claim, payment, or member object. Setting this option will reduce the size of the output. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0.")
+    "Write EDI transactions to the root level of the output as 'TRANSACTION' objects. If not set, the EDI transaction is repeated in each claim, payment, or member object. Setting this option will reduce the size of the output. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0."
     is_serialize_control_segments: bool | None = Field(default=None, description="Write control segments (ISA/GS) to the output file as JSON objects. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0.")
     "Write control segments (ISA/GS) to the output file as JSON objects. Defaults to 'false' or to the value of the 'EDI_CONVERT_CONTROL_SEGMENTS' environment variable. JSON/JSONL format only. Since: v2.15.0."
     csv_schema_name: str | None = Field(default=None, description="Name of the <a href='/docs/csv/schemas/#built-in-conversion-schemas'>CSV conversion schema</a>. Defaults to 'lines-with-header-repeat-first-row' (single file schema). You can also define the 'CSV_SCHEMA_NAME' environment variable to override the default.")
@@ -162,6 +161,34 @@ class ChangeReason(EdiConverterModel):
     'Effective date. EDI: PLA03.'
     reason_code: str | None = Field(default=None, description='Reason code. EDI: PLA05.')
     'Reason code. EDI: PLA05.'
+class ClaimRepricing(EdiConverterModel):
+    'Claim pricing or repricing information supplied by the repricer. Segment: HCP.'
+    pricing_methodology_code: str | None = Field(default=None, description='Pricing methodology code. EDI: HCP01.')
+    'Pricing methodology code. EDI: HCP01.'
+    allowed_amount: float | None = Field(default=None, description='Allowed amount. EDI: HCP02.')
+    'Allowed amount. EDI: HCP02.'
+    savings_amount: float | None = Field(default=None, description='Savings amount. EDI: HCP03.')
+    'Savings amount. EDI: HCP03.'
+    repricing_organization_identifier: str | None = Field(default=None, description='Repricing organization identifier. EDI: HCP04.')
+    'Repricing organization identifier. EDI: HCP04.'
+    per_diem_or_flat_rate_amount: float | None = Field(default=None, description='Per diem or flat rate amount. EDI: HCP05.')
+    'Per diem or flat rate amount. EDI: HCP05.'
+    approved_group_code: str | None = Field(default=None, description='Approved ambulatory patient group code or approved DRG code. EDI: HCP06.')
+    'Approved ambulatory patient group code or approved DRG code. EDI: HCP06.'
+    approved_group_amount: float | None = Field(default=None, description='Approved ambulatory patient group amount or approved DRG amount. EDI: HCP07.')
+    'Approved ambulatory patient group amount or approved DRG amount. EDI: HCP07.'
+    approved_revenue_code: str | None = Field(default=None, description='Repriced approved revenue code (837I). EDI: HCP08.')
+    'Repriced approved revenue code (837I). EDI: HCP08.'
+    unit_type: UnitType | None = Field(default=None, description='Unit type. EDI: HCP11.')
+    'Unit type. EDI: HCP11.'
+    approved_unit_count: float | None = Field(default=None, description='Approved unit count. EDI: HCP12.')
+    'Approved unit count. EDI: HCP12.'
+    reject_reason_code: str | None = Field(default=None, description='Reject reason code. EDI: HCP13.')
+    'Reject reason code. EDI: HCP13.'
+    policy_compliance_code: str | None = Field(default=None, description='Policy compliance code. EDI: HCP14.')
+    'Policy compliance code. EDI: HCP14.'
+    exception_code: str | None = Field(default=None, description='Exception code. EDI: HCP15.')
+    'Exception code. EDI: HCP15.'
 class ClaimStatus(EdiConverterModel):
     'Status of a single claim. Also contains patient, provider and receiver information. Loop: 2200D.'
     id: str | None = Field(default=None, description='Unique payment identifier assigned by the converter.')
@@ -380,6 +407,8 @@ class DentClaim(EdiConverterModel):
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: ClaimRepricing | None = Field(default=None, description='Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
 class DentLine(EdiConverterModel):
     'Loop: 2400; Segment: SV3.'
     source_line_id: str | None = Field(default=None, description='Line item control number. EDI: REF02*6R.')
@@ -430,6 +459,8 @@ class DentLine(EdiConverterModel):
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: LineRepricing | None = Field(default=None, description='Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
     providers: list[Provider] = Field(default_factory=list, description='Providers for this service line.')
     'Providers for this service line.'
     adjudications: list[Adjudication] = Field(default_factory=list, description='Adjudications. EDI: Loop: 2430, SVD.')
@@ -517,6 +548,16 @@ class ErrorInfo(EdiConverterModel):
     'Detailed error message.'
     file_name: str | None = Field(default=None, description='File name where the error or warning occurred.')
     'File name where the error or warning occurred.'
+class EventTrackingNumber(EdiConverterModel):
+    'OpenAPI schema for EventTrackingNumber.'
+    trace_type_code: str | None = Field(default=None, description='Trace type code. EDI: TRN01.')
+    'Trace type code. EDI: TRN01.'
+    trace_number: str | None = Field(default=None, description='Trace number. EDI: TRN02.')
+    'Trace number. EDI: TRN02.'
+    originating_company_id: str | None = Field(default=None, description='Originating company id. EDI: TRN03.')
+    'Originating company id. EDI: TRN03.'
+    originating_company_additional_id: str | None = Field(default=None, description='Originating company additional id. EDI: TRN04.')
+    'Originating company additional id. EDI: TRN04.'
 class FileInfo(EdiConverterModel):
     'OpenAPI schema for FileInfo.'
     name: str | None = Field(default=None, description='File name.')
@@ -595,6 +636,42 @@ class HealthCoverage(EdiConverterModel):
     'Providers. EDI: Loop: 2310.'
     cobs: list[CoordinationOfBenefits] = Field(default_factory=list, description='Coordination of Benefits.')
     'Coordination of Benefits.'
+class HealthcareReview(EdiConverterModel):
+    'OpenAPI schema for HealthcareReview.'
+    id: str | None = Field(default=None, description='Unique object identifier assigned by the converter.')
+    'Unique object identifier assigned by the converter.'
+    object_type: ObjectType | None = Field(default=None, description="Type of this object, always set to 'HEALTHCARE_REVIEW'.")
+    "Type of this object, always set to 'HEALTHCARE_REVIEW'."
+    transaction_id: str | None = Field(default=None, description="ID of the parent transaction. Populated only if the transaction is converted into a top-level object ('transactionTopLevel=true').")
+    "ID of the parent transaction. Populated only if the transaction is converted into a top-level object ('transactionTopLevel=true')."
+    request_validations: list[RequestValidation] = Field(default_factory=list, description='Request validations.')
+    'Request validations.'
+    reviewer: ReviewParty | None = Field(default=None, description='Reviewer.')
+    'Reviewer.'
+    requester: ReviewParty | None = Field(default=None, description='Requester.')
+    'Requester.'
+    patient_reviews: list[PatientReview] = Field(default_factory=list, description='Patient reviews.')
+    'Patient reviews.'
+    transaction: Transaction278 | None = Field(default=None, description='Parent EDI transaction for this object. EDI: ST.')
+    'Parent EDI transaction for this object. EDI: ST.'
+class HealthcareServiceDelivery(EdiConverterModel):
+    'OpenAPI schema for HealthcareServiceDelivery.'
+    quantity_type: QuantityType | None = Field(default=None, description='Quantity type. EDI: HSD01.')
+    'Quantity type. EDI: HSD01.'
+    quantity: float | None = Field(default=None, description='Quantity. EDI: HSD02.')
+    'Quantity. EDI: HSD02.'
+    unit_type: UnitType | None = Field(default=None, description='Unit type. EDI: HSD03.')
+    'Unit type. EDI: HSD03.'
+    sample_selection_modulus: float | None = Field(default=None, description='Sample selection modulus. EDI: HSD04.')
+    'Sample selection modulus. EDI: HSD04.'
+    time_period_qualifier: str | None = Field(default=None, description='Time period qualifier. EDI: HSD05.')
+    'Time period qualifier. EDI: HSD05.'
+    period_count: int | None = Field(default=None, description='Period count. EDI: HSD06.')
+    'Period count. EDI: HSD06.'
+    delivery_frequency_code: str | None = Field(default=None, description='Delivery frequency code. EDI: HSD07.')
+    'Delivery frequency code. EDI: HSD07.'
+    delivery_pattern_time_code: str | None = Field(default=None, description='Delivery pattern time code. EDI: HSD08.')
+    'Delivery pattern time code. EDI: HSD08.'
 class IdCard(EdiConverterModel):
     'Segment: IDC.'
     plan_desc: str | None = Field(default=None, description='Plan desc. EDI: IDC01.')
@@ -607,11 +684,11 @@ class IdCard(EdiConverterModel):
     'Action code. EDI: IDC04.'
 class InpatientAdjudication(EdiConverterModel):
     'Contains Remittance Advice Remark Codes at the claim level and/or Medicare or Medicaid-specific amounts for inpatient institutional claims. Segment: MIA.'
-    covered_days_or_visits_count: int | None = Field(default=None, description='Covered days or visits count. EDI: MIA01.')
+    covered_days_or_visits_count: float | None = Field(default=None, description='Covered days or visits count. EDI: MIA01.')
     'Covered days or visits count. EDI: MIA01.'
     pps_operating_outlier_amount: float | None = Field(default=None, description='Pps operating outlier amount. EDI: MIA02.')
     'Pps operating outlier amount. EDI: MIA02.'
-    lifetime_psychiatric_days_count: int | None = Field(default=None, description='Lifetime psychiatric days count. EDI: MIA03.')
+    lifetime_psychiatric_days_count: float | None = Field(default=None, description='Lifetime psychiatric days count. EDI: MIA03.')
     'Lifetime psychiatric days count. EDI: MIA03.'
     drg_amount: float | None = Field(default=None, description='Drg amount. EDI: MIA04.')
     'Drg amount. EDI: MIA04.'
@@ -633,7 +710,7 @@ class InpatientAdjudication(EdiConverterModel):
     'Pps capital ime amount. EDI: MIA13.'
     pps_operating_hospital_specific_drg_amount: float | None = Field(default=None, description='Pps operating hospital specific drg amount. EDI: MIA14.')
     'Pps operating hospital specific drg amount. EDI: MIA14.'
-    cost_report_day_count: int | None = Field(default=None, description='Cost report day count. EDI: MIA15.')
+    cost_report_day_count: float | None = Field(default=None, description='Cost report day count. EDI: MIA15.')
     'Cost report day count. EDI: MIA15.'
     pps_operating_federal_specific_drg_amount: float | None = Field(default=None, description='Pps operating federal specific drg amount. EDI: MIA16.')
     'Pps operating federal specific drg amount. EDI: MIA16.'
@@ -721,6 +798,8 @@ class InstClaim(EdiConverterModel):
     'Admission date and hour. EDI: DTP03*435.'
     discharge_time: str | None = Field(default=None, description='Discharge time. EDI: DTP03*096.')
     'Discharge time. EDI: DTP03*096.'
+    repricer_received_date: dt.date | None = Field(default=None, description='Repricer received date. EDI: DTP03*050.')
+    'Repricer received date. EDI: DTP03*050.'
     admission_type_code: str | None = Field(default=None, description='Admission type code. EDI: CL101.')
     'Admission type code. EDI: CL101.'
     admission_source_code: str | None = Field(default=None, description='Admission source code. EDI: CL102.')
@@ -759,12 +838,14 @@ class InstClaim(EdiConverterModel):
     'Value infos. EDI: HI*BE.'
     conditions: list[Code] = Field(default_factory=list, description='Conditions. EDI: HI*BG.')
     'Conditions. EDI: HI*BG.'
-    treatments: list[Code] = Field(default_factory=list, description='Treatment codes. EDI: HI*TC.')
-    'Treatment codes. EDI: HI*TC.'
+    treatments: list[Code] = Field(default_factory=list, description='Treatments. Since: v2.15.5. EDI: HI*TC.')
+    'Treatments. Since: v2.15.5. EDI: HI*TC.'
     attachments: list[Attachment] = Field(default_factory=list, description='Attachments. EDI: PWK.')
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: ClaimRepricing | None = Field(default=None, description='Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
     conditions_indicators: list[ConditionsIndicator] = Field(default_factory=list, description='Conditions indicators. EDI: CRC.')
     'Conditions indicators. EDI: CRC.'
 class InstClaimCsv(EdiConverterModel):
@@ -871,6 +952,8 @@ class InstClaimCsv(EdiConverterModel):
     'Conditions. EDI: HI*BG.'
     value_infos: list[CodeAndAmount] = Field(default_factory=list, description='Value infos. EDI: HI*BE.')
     'Value infos. EDI: HI*BE.'
+    treatments: list[Code] = Field(default_factory=list, description='Treatments. Since: v2.15.5. EDI: HI*TC.')
+    'Treatments. Since: v2.15.5. EDI: HI*TC.'
     attachments: list[Attachment] = Field(default_factory=list, description='Attachments. EDI: PWK.')
     'Attachments. EDI: PWK.'
     attending_provider: Party | None = Field(default=None, description='Attending provider. EDI: NM1*71.')
@@ -917,6 +1000,10 @@ class InstLine(EdiConverterModel):
     'Unit type. EDI: SV204.'
     unit_count: float | None = Field(default=None, description='Unit count. EDI: SV205.')
     'Unit count. EDI: SV205.'
+    drug_quantity: float | None = Field(default=None, description='Drug quantity. EDI: CTP04.')
+    'Drug quantity. EDI: CTP04.'
+    drug_unit_type: UnitType | None = Field(default=None, description='Drug unit type. EDI: CTP05-1.')
+    'Drug unit type. EDI: CTP05-1.'
     prescription_number_type: ReferenceType | None = Field(default=None, description='Prescription number type. Since: v2.14.10.')
     'Prescription number type. Since: v2.14.10.'
     third_party_note: str | None = Field(default=None, description='Third party note. Deprecated: Use list of note objects instead. EDI: NTE02*TPO.')
@@ -931,6 +1018,8 @@ class InstLine(EdiConverterModel):
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: LineRepricing | None = Field(default=None, description='Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
     providers: list[Provider] = Field(default_factory=list, description='Providers for this service line.')
     'Providers for this service line.'
     adjudications: list[Adjudication] = Field(default_factory=list, description='Adjudications. EDI: Loop: 2430, SVD.')
@@ -1055,6 +1144,10 @@ class LicenseInfo(EdiConverterModel):
     'licenseKey.'
     expired: bool | None = Field(default=None, description='expired.')
     'expired.'
+class LineRepricing(ClaimRepricing):
+    'Service line pricing or repricing information supplied by the repricer. Segment: HCP.'
+    approved_procedure: Procedure | None = Field(default=None, description='Approved procedure identified by HCP09 and HCP10. EDI: HCP09, HCP10.')
+    'Approved procedure identified by HCP09 and HCP10. EDI: HCP09, HCP10.'
 class Measurement(EdiConverterModel):
     "Measurement, such as a test result for dialysis service lines or a patient's height for DMERC. Segment: MEA."
     category_code: str | None = Field(default=None, description='Code identifying the broad category to which a measurement applies. EDI: MEA01.')
@@ -1285,10 +1378,14 @@ class OtherSubscriber(EdiConverterModel):
     'Outpatient adjudication. EDI: MOA.'
     inpatient_adjudication: InpatientAdjudication | None = Field(default=None, description='Inpatient adjudication. EDI: MIA.')
     'Inpatient adjudication. EDI: MIA.'
+    payment_date: dt.date | None = Field(default=None, description='Payment date. Since: v2.16.1. EDI: DTP03*573.')
+    'Payment date. Since: v2.16.1. EDI: DTP03*573.'
     payer_prior_authorization_number: str | None = Field(default=None, description='Payer prior authorization number. EDI: REF02*G1.')
     'Payer prior authorization number. EDI: REF02*G1.'
     payer_referral_number: str | None = Field(default=None, description='Payer referral number. EDI: REF02*9F.')
     'Payer referral number. EDI: REF02*9F.'
+    payer_claim_adjustment_indicator: str | None = Field(default=None, description='Payer claim adjustment indicator. Since: v2.16.1. EDI: REF02*T4.')
+    'Payer claim adjustment indicator. Since: v2.16.1. EDI: REF02*T4.'
     payer_claim_control_number: str | None = Field(default=None, description='Payer claim control number. EDI: REF02*F8.')
     'Payer claim control number. EDI: REF02*F8.'
     payer_adjudicated_drg: str | None = Field(default=None, description='Adjudicated DRG code; post-adjudicated claims only. EDI: REF02*1N.')
@@ -1345,6 +1442,84 @@ class Patient(EdiConverterModel):
     'Patient weight in pounds. EDI: PAT08.'
     pregnancy_indicator: str | None = Field(default=None, description='Pregnancy indicator. EDI: PAT09.')
     'Pregnancy indicator. EDI: PAT09.'
+class PatientEvent(EdiConverterModel):
+    'OpenAPI schema for PatientEvent.'
+    tracking_numbers: list[EventTrackingNumber] = Field(default_factory=list, description='Tracking numbers.')
+    'Tracking numbers.'
+    request_validations: list[RequestValidation] = Field(default_factory=list, description='Request validations.')
+    'Request validations.'
+    service_review_information: ServiceReviewInformation | None = Field(default=None, description='Service review information.')
+    'Service review information.'
+    review_determination: ReviewDetermination | None = Field(default=None, description='Review determination.')
+    'Review determination.'
+    administrative_reference_number: str | None = Field(default=None, description='Administrative reference number. EDI: REF02*NT.')
+    'Administrative reference number. EDI: REF02*NT.'
+    previous_review_authorization_number: str | None = Field(default=None, description='Previous review authorization number. EDI: REF02*BB.')
+    'Previous review authorization number. EDI: REF02*BB.'
+    accident_date: dt.date | None = Field(default=None, description='Accident date. EDI: DTP03*439.')
+    'Accident date. EDI: DTP03*439.'
+    last_menstrual_period_date: dt.date | None = Field(default=None, description='Last menstrual period date. EDI: DTP03*484.')
+    'Last menstrual period date. EDI: DTP03*484.'
+    estimated_birth_date: dt.date | None = Field(default=None, description='Estimated birth date. EDI: DTP03*ABC.')
+    'Estimated birth date. EDI: DTP03*ABC.'
+    onset_of_current_illness_or_injury_date: dt.date | None = Field(default=None, description='Onset of current illness or injury date. EDI: DTP03*431.')
+    'Onset of current illness or injury date. EDI: DTP03*431.'
+    event_date_from: dt.date | None = Field(default=None, description='Event date from. EDI: DTP03*AAH.')
+    'Event date from. EDI: DTP03*AAH.'
+    event_date_to: dt.date | None = Field(default=None, description='Event date to. EDI: DTP03*AAH.')
+    'Event date to. EDI: DTP03*AAH.'
+    admission_date_from: dt.date | None = Field(default=None, description='Admission date from. EDI: DTP03*435.')
+    'Admission date from. EDI: DTP03*435.'
+    admission_date_to: dt.date | None = Field(default=None, description='Admission date to. EDI: DTP03*435.')
+    'Admission date to. EDI: DTP03*435.'
+    discharge_date: dt.date | None = Field(default=None, description='Discharge date. EDI: DTP03*096.')
+    'Discharge date. EDI: DTP03*096.'
+    certification_issue_date: dt.date | None = Field(default=None, description='Certification issue date. EDI: DTP03*102.')
+    'Certification issue date. EDI: DTP03*102.'
+    certification_expiration_date: dt.date | None = Field(default=None, description='Certification expiration date. EDI: DTP03*036.')
+    'Certification expiration date. EDI: DTP03*036.'
+    certification_effective_date_from: dt.date | None = Field(default=None, description='Certification effective date from. EDI: DTP03*007.')
+    'Certification effective date from. EDI: DTP03*007.'
+    certification_effective_date_to: dt.date | None = Field(default=None, description='Certification effective date to. EDI: DTP03*007.')
+    'Certification effective date to. EDI: DTP03*007.'
+    ambulance_transport_info: AmbulanceTransportInfo | None = Field(default=None, description='Ambulance transport info.')
+    'Ambulance transport info.'
+    spinal_manipulation_info: SpinalManipulationInfo | None = Field(default=None, description='Spinal manipulation info.')
+    'Spinal manipulation info.'
+    diags: list[Code] = Field(default_factory=list, description='Diags.')
+    'Diags.'
+    service_delivery: HealthcareServiceDelivery | None = Field(default=None, description='Service delivery.')
+    'Service delivery.'
+    admission_type_code: str | None = Field(default=None, description='Admission type code. EDI: CL101.')
+    'Admission type code. EDI: CL101.'
+    admission_source_code: str | None = Field(default=None, description='Admission source code. EDI: CL102.')
+    'Admission source code. EDI: CL102.'
+    patient_status_code: str | None = Field(default=None, description='Patient status code. EDI: CL103.')
+    'Patient status code. EDI: CL103.'
+    conditions_indicators: list[ConditionsIndicator] = Field(default_factory=list, description='Conditions indicators.')
+    'Conditions indicators.'
+    other_review_organizations: list[OtherReviewOrganization] = Field(default_factory=list, description='Other review organizations.')
+    'Other review organizations.'
+    service_reviews: list[ServiceReview] = Field(default_factory=list, description='Service reviews.')
+    'Service reviews.'
+    attachments: list[Attachment] = Field(default_factory=list, description='Attachments.')
+    'Attachments.'
+    message: str | None = Field(default=None, description='Message. EDI: MSG01.')
+    'Message. EDI: MSG01.'
+    providers: list[ReviewParty] = Field(default_factory=list, description='Providers.')
+    'Providers.'
+    additional_information_contact: Party | None = Field(default=None, description='Additional information contact.')
+    'Additional information contact.'
+    transport_locations: list[ReviewParty] = Field(default_factory=list, description='Transport locations.')
+    'Transport locations.'
+class PatientReview(EdiConverterModel):
+    'OpenAPI schema for PatientReview.'
+    subscriber: ReviewMember | None = Field(default=None, description='Subscriber.')
+    'Subscriber.'
+    dependent: ReviewMember | None = Field(default=None, description='Dependent.')
+    'Dependent.'
+    patient_events: list[PatientEvent] = Field(default_factory=list, description='Patient events.')
+    'Patient events.'
 class PatientSubscriber835(EdiConverterModel):
     'Insured subscriber of patient for 835.'
     person: Party | None = Field(default=None, description='Person. EDI: NM1.')
@@ -1773,6 +1948,8 @@ class ProfClaim(EdiConverterModel):
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: ClaimRepricing | None = Field(default=None, description='Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Claim pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
     ambulance_transport_info: AmbulanceTransportInfo | None = Field(default=None, description='Ambulance transport info. EDI: CR1.')
     'Ambulance transport info. EDI: CR1.'
     spinal_manipulation_info: SpinalManipulationInfo | None = Field(default=None, description='Spinal manipulation info. EDI: CR2.')
@@ -1995,6 +2172,8 @@ class ProfLine(EdiConverterModel):
     'Attachments. EDI: PWK.'
     contract_info: ContractInfo | None = Field(default=None, description='Contract info. EDI: CN1.')
     'Contract info. EDI: CN1.'
+    repricing: LineRepricing | None = Field(default=None, description='Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.')
+    'Service line pricing or repricing information supplied by the repricer. Since: v2.16.1. EDI: HCP.'
     ambulance_transport_info: AmbulanceTransportInfo | None = Field(default=None, description='Ambulance transport info. EDI: CR1.')
     'Ambulance transport info. EDI: CR1.'
     dme_certification: DmeCertification | None = Field(default=None, description='Dme certification. EDI: CR3.')
@@ -2117,6 +2296,44 @@ class ProviderAdjustment(EdiConverterModel):
     'Payee. EDI: N1*PE.'
     transaction: Transaction835 | None = Field(default=None, description='Parent EDI transaction for this adjustment.')
     'Parent EDI transaction for this adjustment.'
+class ProviderAdjustmentCsv(EdiConverterModel):
+    'Provider level adjustment information for debit or credit transactions such as, accelerated payments, cost report settlements for a fiscal year and timeliness report penalties unrelated to a specific claim or service. Segment: PLB.'
+    id: str | None = Field(default=None, description='Unique payment identifier assigned by the converter.')
+    'Unique payment identifier assigned by the converter.'
+    transaction_type: str | None = Field(default=None, description='Transaction set identifier code. EDI: ST01.')
+    'Transaction set identifier code. EDI: ST01.'
+    file_name: str | None = Field(default=None, description='Converted X12 EDI file name.')
+    'Converted X12 EDI file name.'
+    transaction_control_number: str | None = Field(default=None, description='Transaction set control number. EDI: ST02.')
+    'Transaction set control number. EDI: ST02.'
+    total_payment_amount: float | None = Field(default=None, description='Total payment amount. EDI: BPR02.')
+    'Total payment amount. EDI: BPR02.'
+    credit_or_debit_flag_code: str | None = Field(default=None, description='Credit or debit flag code. EDI: BPR03.')
+    'Credit or debit flag code. EDI: BPR03.'
+    payment_method_type: PaymentMethodType | None = Field(default=None, description='Payment method type. EDI: BPR04.')
+    'Payment method type. EDI: BPR04.'
+    receiver_account_number: str | None = Field(default=None, description='Receiver account number. EDI: BPR15.')
+    'Receiver account number. EDI: BPR15.'
+    payment_date: dt.date | None = Field(default=None, description='Payment date. EDI: BPR16.')
+    'Payment date. EDI: BPR16.'
+    check_or_eft_trace_number: str | None = Field(default=None, description='Check or eft trace number. EDI: TRN02.')
+    'Check or eft trace number. EDI: TRN02.'
+    payer_ein: str | None = Field(default=None, description="Payer identifier. This must be a '1' followed by the payer EIN. This field is also copied to the payerIdentifier field if it wasn't provided in N104. EDI: TRN03.")
+    "Payer identifier. This must be a '1' followed by the payer EIN. This field is also copied to the payerIdentifier field if it wasn't provided in N104. EDI: TRN03."
+    production_date: dt.date | None = Field(default=None, description='Production date. EDI: DTP03*405.')
+    'Production date. EDI: DTP03*405.'
+    payer: Party | None = Field(default=None, description='Payer. EDI: N1*PR.')
+    'Payer. EDI: N1*PR.'
+    payee: Party | None = Field(default=None, description='Payee. EDI: N1*PE.')
+    'Payee. EDI: N1*PE.'
+    remittance_delivery_method: RemittanceDeliveryMethod | None = Field(default=None, description='Remittance delivery method. Since: v2.15.0. EDI: RDM.')
+    'Remittance delivery method. Since: v2.15.0. EDI: RDM.'
+    provider_identifier: str | None = Field(default=None, description='Provider identifier. EDI: PLB01.')
+    'Provider identifier. EDI: PLB01.'
+    fiscal_period_date: dt.date | None = Field(default=None, description='Fiscal period date. EDI: PLB02.')
+    'Fiscal period date. EDI: PLB02.'
+    provider_adjustments: list[ProviderAdjustmentReasonAmount] = Field(default_factory=list, description='Provider adjustments.')
+    'Provider adjustments.'
 class ProviderAdjustmentReasonAmount(EdiConverterModel):
     'Provider-level payment adjustment containing the reason code and the amount.'
     reason: Code | None = Field(default=None, description='Provider adjustment reason code. EDI: PLB03-1.')
@@ -2173,18 +2390,20 @@ class Reference(EdiConverterModel):
     'Reference identification. EDI: REF02.'
 class RelatedCauseInfo(EdiConverterModel):
     'OpenAPI schema for RelatedCauseInfo.'
-    related_cause_code: str | None = Field(default=None, description='Related cause code. EDI: CLM11-1.')
-    'Related cause code. EDI: CLM11-1.'
-    related_cause_type: RelatedCauseType | None = Field(default=None, description='Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-1.')
-    'Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-1.'
-    related_cause_code2: str | None = Field(default=None, description='Related cause code2. EDI: CLM11-2.')
-    'Related cause code2. EDI: CLM11-2.'
-    related_cause_type2: RelatedCauseType | None = Field(default=None, description='Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-2.')
-    'Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-2.'
-    state_code: str | None = Field(default=None, description='State code. EDI: CLM11-4.')
-    'State code. EDI: CLM11-4.'
-    country_code: str | None = Field(default=None, description='Country code. EDI: CLM11-5.')
-    'Country code. EDI: CLM11-5.'
+    related_cause_code: str | None = Field(default=None, description='Related cause code. EDI: CLM11-1, UM05-1.')
+    'Related cause code. EDI: CLM11-1, UM05-1.'
+    related_cause_type: RelatedCauseType | None = Field(default=None, description='Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-1, UM05-1.')
+    'Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-1, UM05-1.'
+    related_cause_code2: str | None = Field(default=None, description='Related cause code2. EDI: CLM11-2, UM05-2.')
+    'Related cause code2. EDI: CLM11-2, UM05-2.'
+    related_cause_type2: RelatedCauseType | None = Field(default=None, description='Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-2, UM05-2.')
+    'Related cause code expressed as enum (string constant). Since: v2.15.0. EDI: CLM11-2, UM05-2.'
+    related_cause_code3: str | None = Field(default=None, description='Related cause code 3; only used for 278 transactions. Since: v2.16.1. EDI: UM05-3.')
+    'Related cause code 3; only used for 278 transactions. Since: v2.16.1. EDI: UM05-3.'
+    state_code: str | None = Field(default=None, description='State code. EDI: CLM11-4, UM05-4.')
+    'State code. EDI: CLM11-4, UM05-4.'
+    country_code: str | None = Field(default=None, description='Country code. EDI: CLM11-5, UM05-5.')
+    'Country code. EDI: CLM11-5, UM05-5.'
 class RemittanceDeliveryMethod(EdiConverterModel):
     'To identify remittance delivery when remittance is separate from payment. Segment: RDM.'
     report_transmission_code: str | None = Field(default=None, description='Code defining timing, transmission method or format by which reports are to be sent. EDI: RDM01.')
@@ -2209,6 +2428,48 @@ class ReportingCategory(EdiConverterModel):
     'Effective date. EDI: DTP03*007.'
     date_to: dt.date | None = Field(default=None, description='End date. EDI: DTP03.')
     'End date. EDI: DTP03.'
+class RequestValidation(EdiConverterModel):
+    'OpenAPI schema for RequestValidation.'
+    valid_request_indicator: str | None = Field(default=None, description='Valid request indicator. EDI: AAA01.')
+    'Valid request indicator. EDI: AAA01.'
+    reject_reason_code: str | None = Field(default=None, description='Reject reason code. EDI: AAA03.')
+    'Reject reason code. EDI: AAA03.'
+    follow_up_action_code: str | None = Field(default=None, description='Follow up action code. EDI: AAA04.')
+    'Follow up action code. EDI: AAA04.'
+class ReviewDetermination(EdiConverterModel):
+    'OpenAPI schema for ReviewDetermination.'
+    action_code: str | None = Field(default=None, description='Action code. EDI: HCR01.')
+    'Action code. EDI: HCR01.'
+    review_identification_number: str | None = Field(default=None, description='Review identification number. EDI: HCR02.')
+    'Review identification number. EDI: HCR02.'
+    decision_reason_codes: list[str] = Field(default_factory=list, description='Decision reason codes. EDI: HCR03.')
+    'Decision reason codes. EDI: HCR03.'
+    second_surgical_opinion_indicator: str | None = Field(default=None, description='Second surgical opinion indicator. EDI: HCR04.')
+    'Second surgical opinion indicator. EDI: HCR04.'
+class ReviewMember(EdiConverterModel):
+    'OpenAPI schema for ReviewMember.'
+    person: ReviewParty | None = Field(default=None, description='Person.')
+    'Person.'
+    member_indicator: str | None = Field(default=None, description='Member indicator. EDI: INS01.')
+    'Member indicator. EDI: INS01.'
+    relationship_code: str | None = Field(default=None, description='Relationship code. EDI: INS02.')
+    'Relationship code. EDI: INS02.'
+    relationship_type: RelationshipType | None = Field(default=None, description='Relationship type. EDI: INS02.')
+    'Relationship type. EDI: INS02.'
+    employment_status_code: str | None = Field(default=None, description='Employment status code. EDI: INS08.')
+    'Employment status code. EDI: INS08.'
+    birth_sequence_number: int | None = Field(default=None, description='Birth sequence number. EDI: INS17.')
+    'Birth sequence number. EDI: INS17.'
+class ReviewProviderReference(EdiConverterModel):
+    'OpenAPI schema for ReviewProviderReference.'
+    qualifier_code: str | None = Field(default=None, description='Code qualifying the reference identification. EDI: REF01.')
+    'Code qualifying the reference identification. EDI: REF01.'
+    type: ReferenceType | None = Field(default=None, description='Type of reference; qualifier code as a string constant (enum). EDI: REF01.')
+    'Type of reference; qualifier code as a string constant (enum). EDI: REF01.'
+    identification: str | None = Field(default=None, description='Reference identification. EDI: REF02.')
+    'Reference identification. EDI: REF02.'
+    license_state_code: str | None = Field(default=None, description='License state code. EDI: REF03.')
+    'License state code. EDI: REF03.'
 class ServiceLineStatus(EdiConverterModel):
     'Service line information and its status. Loop: 2220D.'
     control_number: str | None = Field(default=None, description='Line item control number from 837. EDI: REF02*6R.')
@@ -2229,6 +2490,100 @@ class ServiceLineStatus(EdiConverterModel):
     "Service period end date. If not provided in EDI (single day), it is set to 'serviceDateFrom'. EDI: DTP03*151."
     status_infos: list[StatusInfo] = Field(default_factory=list, description='Status infos.')
     'Status infos.'
+class ServiceReview(EdiConverterModel):
+    'OpenAPI schema for ServiceReview.'
+    source_line_id: str | None = Field(default=None, description='Line item control number. EDI: REF02*6R.')
+    'Line item control number. EDI: REF02*6R.'
+    epsdt_indicator: str | None = Field(default=None, description='Epsdt indicator. EDI: SV111.')
+    'Epsdt indicator. EDI: SV111.'
+    oral_cavity_designation_codes: list[str] = Field(default_factory=list, description='Oral cavity designation codes. EDI: SV304.')
+    'Oral cavity designation codes. EDI: SV304.'
+    prosthesis_crown_or_inlay_code: str | None = Field(default=None, description='Prosthesis crown or inlay code. EDI: SV305.')
+    'Prosthesis crown or inlay code. EDI: SV305.'
+    repriced_reference_number: str | None = Field(default=None, description='Repriced reference number. EDI: REF02*9B.')
+    'Repriced reference number. EDI: REF02*9B.'
+    adjusted_repriced_reference_number: str | None = Field(default=None, description='Adjusted repriced reference number. EDI: REF02*9D.')
+    'Adjusted repriced reference number. EDI: REF02*9D.'
+    charge_amount: float | None = Field(default=None, description='Charge amount.')
+    'Charge amount.'
+    service_date_from: dt.date | None = Field(default=None, description='Service date from. EDI: DTP03*472.')
+    'Service date from. EDI: DTP03*472.'
+    service_date_to: dt.date | None = Field(default=None, description='Service date to. EDI: DTP03*472, DTP03*472, DTP03*472, DTP03*151.')
+    'Service date to. EDI: DTP03*472, DTP03*472, DTP03*472, DTP03*151.'
+    unit_type: UnitType | None = Field(default=None, description='Unit type. EDI: SV103, SV204.')
+    'Unit type. EDI: SV103, SV204.'
+    unit_count: float | None = Field(default=None, description='Unit count.')
+    'Unit count.'
+    drug: Code | None = Field(default=None, description='Drug code (NDC). EDI: SV101, SV202.')
+    'Drug code (NDC). EDI: SV101, SV202.'
+    prescription_number_type: ReferenceType | None = Field(default=None, description='Prescription number type. Since: v2.14.10.')
+    'Prescription number type. Since: v2.14.10.'
+    procedure: Procedure | None = Field(default=None, description='Procedure.')
+    'Procedure.'
+    revenue_code: Code | None = Field(default=None, description='Revenue code. EDI: SV201*NU.')
+    'Revenue code. EDI: SV201*NU.'
+    attachments: list[Attachment] = Field(default_factory=list, description='Attachments. EDI: PWK.')
+    'Attachments. EDI: PWK.'
+    adjustments: list[Adjustment] = Field(default_factory=list, description='Adjustments. EDI: CAS.')
+    'Adjustments. EDI: CAS.'
+    tooth_infos: list[ToothInfo] = Field(default_factory=list, description='Tooth infos.')
+    'Tooth infos.'
+    service_review_information: ServiceReviewInformation | None = Field(default=None, description='Service review information.')
+    'Service review information.'
+    review_determination: ReviewDetermination | None = Field(default=None, description='Review determination.')
+    'Review determination.'
+    service_delivery: HealthcareServiceDelivery | None = Field(default=None, description='Service delivery.')
+    'Service delivery.'
+    tracking_numbers: list[EventTrackingNumber] = Field(default_factory=list, description='Tracking numbers.')
+    'Tracking numbers.'
+    request_validations: list[RequestValidation] = Field(default_factory=list, description='Request validations.')
+    'Request validations.'
+    message: str | None = Field(default=None, description='Message. EDI: MSG01.')
+    'Message. EDI: MSG01.'
+    administrative_reference_number: str | None = Field(default=None, description='Administrative reference number. EDI: REF02*NT.')
+    'Administrative reference number. EDI: REF02*NT.'
+    previous_review_authorization_number: str | None = Field(default=None, description='Previous review authorization number. EDI: REF02*BB.')
+    'Previous review authorization number. EDI: REF02*BB.'
+    certification_issue_date: dt.date | None = Field(default=None, description='Certification issue date. EDI: DTP03*102.')
+    'Certification issue date. EDI: DTP03*102.'
+    certification_expiration_date: dt.date | None = Field(default=None, description='Certification expiration date. EDI: DTP03*036.')
+    'Certification expiration date. EDI: DTP03*036.'
+    certification_effective_date_from: dt.date | None = Field(default=None, description='Certification effective date from. EDI: DTP03*007.')
+    'Certification effective date from. EDI: DTP03*007.'
+    certification_effective_date_to: dt.date | None = Field(default=None, description='Certification effective date to. EDI: DTP03*007.')
+    'Certification effective date to. EDI: DTP03*007.'
+    providers: list[ReviewParty] = Field(default_factory=list, description='Providers.')
+    'Providers.'
+    additional_information_contact: Party | None = Field(default=None, description='Additional information contact.')
+    'Additional information contact.'
+    procedure_code_end: str | None = Field(default=None, description='Procedure code end. EDI: SV101-8, SV202-8, SV301-8.')
+    'Procedure code end. EDI: SV101-8, SV202-8, SV301-8.'
+    nursing_home_level_of_care_code: str | None = Field(default=None, description='Nursing home level of care code. EDI: SV120, SV210.')
+    'Nursing home level of care code. EDI: SV120, SV210.'
+    service_line_rate: float | None = Field(default=None, description='Service line rate. EDI: SV206.')
+    'Service line rate. EDI: SV206.'
+class ServiceReviewInformation(EdiConverterModel):
+    'OpenAPI schema for ServiceReviewInformation.'
+    request_category_code: str | None = Field(default=None, description='Request category code. EDI: UM01.')
+    'Request category code. EDI: UM01.'
+    certification_type_code: str | None = Field(default=None, description='Certification type code. EDI: UM02.')
+    'Certification type code. EDI: UM02.'
+    service_type_code: str | None = Field(default=None, description='Service type code. EDI: UM03.')
+    'Service type code. EDI: UM03.'
+    level_of_service_code: str | None = Field(default=None, description='Level of service code. EDI: UM06.')
+    'Level of service code. EDI: UM06.'
+    related_cause_info: RelatedCauseInfo | None = Field(default=None, description='Related cause info.')
+    'Related cause info.'
+    current_health_condition_code: str | None = Field(default=None, description='Current health condition code. EDI: UM07.')
+    'Current health condition code. EDI: UM07.'
+    prognosis_code: str | None = Field(default=None, description='Prognosis code. EDI: UM08.')
+    'Prognosis code. EDI: UM08.'
+    release_of_information_code: str | None = Field(default=None, description='Release of information code. EDI: UM09.')
+    'Release of information code. EDI: UM09.'
+    delay_reason_code: str | None = Field(default=None, description='Delay reason code. EDI: UM10.')
+    'Delay reason code. EDI: UM10.'
+    service_location: Code | None = Field(default=None, description='Service location.')
+    'Service location.'
 class SourceLocation(EdiConverterModel):
     'Location of the validation issue.'
     file_name: str | None = Field(default=None, description='File name.')
@@ -2239,8 +2594,18 @@ class SourceLocation(EdiConverterModel):
     'Global segment number in the file, starting from 1.'
 class SpinalManipulationInfo(EdiConverterModel):
     'Spinal manipulation service info. Required on chiropractic claims involving spinal manipulation when the information is known to impact the payer’s adjudication process. Segment: CR2.'
+    treatment_series_number: int | None = Field(default=None, description='Treatment series number; only used for 278 transactions. Since: v2.16.1. EDI: CR201.')
+    'Treatment series number; only used for 278 transactions. Since: v2.16.1. EDI: CR201.'
+    treatment_count: float | None = Field(default=None, description='Treatment count; only used for 278 transactions. Since: v2.16.1. EDI: CR202.')
+    'Treatment count; only used for 278 transactions. Since: v2.16.1. EDI: CR202.'
+    subluxation_level_code: str | None = Field(default=None, description='Subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR203.')
+    'Subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR203.'
+    ending_subluxation_level_code: str | None = Field(default=None, description='Ending subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR204.')
+    'Ending subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR204.'
     condition_code: str | None = Field(default=None, description='Condition code. EDI: CR208.')
     'Condition code. EDI: CR208.'
+    patient_condition_indicator: str | None = Field(default=None, description='Patient condition indicator; only used for 278 transactions. Since: v2.16.1. EDI: CR209.')
+    'Patient condition indicator; only used for 278 transactions. Since: v2.16.1. EDI: CR209.'
     description: str | None = Field(default=None, description='Description of the patient’s condition. EDI: CR210.')
     'Description of the patient’s condition. EDI: CR210.'
     additional_description: str | None = Field(default=None, description='Additional description of the patient’s condition. EDI: CR211.')
@@ -2277,6 +2642,8 @@ class Subscriber(EdiConverterModel):
     'Group or policy number. EDI: SBR03.'
     group_name: str | None = Field(default=None, description='Group name. EDI: SBR04.')
     'Group name. EDI: SBR04.'
+    insurance_type_code: str | None = Field(default=None, description='Insurance type code. Since: v2.16.1. EDI: SBR05.')
+    'Insurance type code. Since: v2.16.1. EDI: SBR05.'
     claim_filing_indicator_code: str | None = Field(default=None, description='Claim filing indicator code. EDI: SBR09.')
     'Claim filing indicator code. EDI: SBR09.'
     insurance_plan_type: InsurancePlanType | None = Field(default=None, description='Insurance plan type. EDI: SBR09.')
@@ -2325,6 +2692,8 @@ class Transaction277(EdiConverterModel):
     'Creation date. EDI: BHT04.'
     creation_time: str | None = Field(default=None, description='Creation time. EDI: BHT05.')
     'Creation time. EDI: BHT05.'
+    claim_or_encounter_identifier_type: ClaimOrEncounterIdentifierType | None = Field(default=None, description='Claim or encounter identifier type. EDI: BHT06.')
+    'Claim or encounter identifier type. EDI: BHT06.'
     trace_identifier: str | None = Field(default=None, description='Trace identifier. EDI: TRN02.')
     'Trace identifier. EDI: TRN02.'
     transaction_set_identifier_code: str | None = Field(default=None, description='Transaction set identifier code. EDI: ST01.')
@@ -2339,6 +2708,34 @@ class Transaction277(EdiConverterModel):
     'File info.'
     sender: PartyIdName | None = Field(default=None, description='Information source name.')
     'Information source name.'
+class Transaction278(EdiConverterModel):
+    'OpenAPI schema for Transaction278.'
+    object_type: ObjectType | None = Field(default=None, description="Type of this object, always set to 'TRANSACTION' when the transaction is a top-level object.")
+    "Type of this object, always set to 'TRANSACTION' when the transaction is a top-level object."
+    functional_group_id: str | None = Field(default=None, description="ID of the functional group (GS) for this transaction. Populated only if the conversion of control segments is enabled ('convertControlSegments=true').")
+    "ID of the functional group (GS) for this transaction. Populated only if the conversion of control segments is enabled ('convertControlSegments=true')."
+    control_number: str | None = Field(default=None, description='Control number. EDI: ST02.')
+    'Control number. EDI: ST02.'
+    transaction_type: TransactionType | None = Field(default=None, description='Transaction type translated to string constant, PROF for 837P, INST for 837I, etc. Required in order for EDI generator to populate defaults. EDI: ST01, ST03.')
+    'Transaction type translated to string constant, PROF for 837P, INST for 837I, etc. Required in order for EDI generator to populate defaults. EDI: ST01, ST03.'
+    hierarchical_structure_code: str | None = Field(default=None, description='Hierarchical structure code. EDI: BHT01.')
+    'Hierarchical structure code. EDI: BHT01.'
+    purpose_code: str | None = Field(default=None, description='Purpose code. EDI: BHT02.')
+    'Purpose code. EDI: BHT02.'
+    originator_application_transaction_id: str | None = Field(default=None, description='Originator application transaction id. EDI: BHT03.')
+    'Originator application transaction id. EDI: BHT03.'
+    creation_date: dt.date | None = Field(default=None, description='Creation date. EDI: BHT04.')
+    'Creation date. EDI: BHT04.'
+    creation_time: str | None = Field(default=None, description='Creation time. EDI: BHT05.')
+    'Creation time. EDI: BHT05.'
+    type_code: str | None = Field(default=None, description='Type code. EDI: BHT06.')
+    'Type code. EDI: BHT06.'
+    transaction_set_identifier_code: str | None = Field(default=None, description='Transaction set identifier code. EDI: ST01.')
+    'Transaction set identifier code. EDI: ST01.'
+    implementation_convention_reference: str | None = Field(default=None, description='Implementation convention reference. EDI: ST03.')
+    'Implementation convention reference. EDI: ST03.'
+    file_info: FileInfo | None = Field(default=None, description='File info.')
+    'File info.'
 class Transaction834(EdiConverterModel):
     'OpenAPI schema for Transaction834.'
     object_type: ObjectType | None = Field(default=None, description="Type of this object, always set to 'TRANSACTION' when the transaction is a top-level object.")
@@ -2425,6 +2822,38 @@ class Transaction835(EdiConverterModel):
     "Payer. This field is populated only when 'transactionTopLevel' is set to true."
     receiver: Party | None = Field(default=None, description="Payee. This field is populated only when 'transactionTopLevel' is set to true.")
     "Payee. This field is populated only when 'transactionTopLevel' is set to true."
+class Transaction835Csv(EdiConverterModel):
+    'Loop: 0000; Segment: BPR.'
+    id: str | None = Field(default=None, description='Unique payment identifier assigned by the converter.')
+    'Unique payment identifier assigned by the converter.'
+    transaction_type: str | None = Field(default=None, description='Transaction set identifier code. EDI: ST01.')
+    'Transaction set identifier code. EDI: ST01.'
+    file_name: str | None = Field(default=None, description='Converted X12 EDI file name.')
+    'Converted X12 EDI file name.'
+    transaction_control_number: str | None = Field(default=None, description='Transaction set control number. EDI: ST02.')
+    'Transaction set control number. EDI: ST02.'
+    total_payment_amount: float | None = Field(default=None, description='Total payment amount. EDI: BPR02.')
+    'Total payment amount. EDI: BPR02.'
+    credit_or_debit_flag_code: str | None = Field(default=None, description='Credit or debit flag code. EDI: BPR03.')
+    'Credit or debit flag code. EDI: BPR03.'
+    payment_method_type: PaymentMethodType | None = Field(default=None, description='Payment method type. EDI: BPR04.')
+    'Payment method type. EDI: BPR04.'
+    receiver_account_number: str | None = Field(default=None, description='Receiver account number. EDI: BPR15.')
+    'Receiver account number. EDI: BPR15.'
+    payment_date: dt.date | None = Field(default=None, description='Payment date. EDI: BPR16.')
+    'Payment date. EDI: BPR16.'
+    check_or_eft_trace_number: str | None = Field(default=None, description='Check or eft trace number. EDI: TRN02.')
+    'Check or eft trace number. EDI: TRN02.'
+    payer_ein: str | None = Field(default=None, description="Payer identifier. This must be a '1' followed by the payer EIN. This field is also copied to the payerIdentifier field if it wasn't provided in N104. EDI: TRN03.")
+    "Payer identifier. This must be a '1' followed by the payer EIN. This field is also copied to the payerIdentifier field if it wasn't provided in N104. EDI: TRN03."
+    production_date: dt.date | None = Field(default=None, description='Production date. EDI: DTP03*405.')
+    'Production date. EDI: DTP03*405.'
+    payer: Party | None = Field(default=None, description='Payer. EDI: N1*PR.')
+    'Payer. EDI: N1*PR.'
+    payee: Party | None = Field(default=None, description='Payee. EDI: N1*PE.')
+    'Payee. EDI: N1*PE.'
+    remittance_delivery_method: RemittanceDeliveryMethod | None = Field(default=None, description='Remittance delivery method. Since: v2.15.0. EDI: RDM.')
+    'Remittance delivery method. Since: v2.15.0. EDI: RDM.'
 class Transaction837(EdiConverterModel):
     'OpenAPI schema for Transaction837.'
     object_type: ObjectType | None = Field(default=None, description="Type of this object, always set to 'TRANSACTION' when the transaction is a top-level object.")
@@ -2517,12 +2946,26 @@ class PersonWithDemographic(Party):
     'Gender. EDI: DMG03.'
 class Provider(Party):
     'OpenAPI schema for Provider.'
-    provider_taxonomy: Code | None = Field(default=None, description="Provider's specialty information (taxonomy). Populated only for billing, rendering, operating providers. EDI: PRV.")
-    "Provider's specialty information (taxonomy). Populated only for billing, rendering, operating providers. EDI: PRV."
+    provider_taxonomy: Code | None = Field(default=None, description="Provider's specialty information (taxonomy). EDI: PRV.")
+    "Provider's specialty information (taxonomy). EDI: PRV."
 class ProviderWithChangeReason(Party):
     'OpenAPI schema for ProviderWithChangeReason.'
     change_reason: ChangeReason | None = Field(default=None, description='Change reason.')
     'Change reason.'
+class ReviewParty(Party):
+    'OpenAPI schema for ReviewParty.'
+    name_prefix: str | None = Field(default=None, description='Name prefix. Since: v2.14.10. EDI: NM106.')
+    'Name prefix. Since: v2.14.10. EDI: NM106.'
+    birth_date: dt.date | None = Field(default=None, description='Birth date. EDI: DMG02.')
+    'Birth date. EDI: DMG02.'
+    gender: GenderType | None = Field(default=None, description='Gender. EDI: DMG03.')
+    'Gender. EDI: DMG03.'
+    provider_taxonomy: Code | None = Field(default=None, description="Provider's specialty information (taxonomy). EDI: PRV.")
+    "Provider's specialty information (taxonomy). EDI: PRV."
+    additional_ids: list[ReviewProviderReference] = Field(default_factory=list, description='Other identifications. EDI: REF.')
+    'Other identifications. EDI: REF.'
+    request_validations: list[RequestValidation] = Field(default_factory=list, description='Request validations.')
+    'Request validations.'
 class Tpa(Party):
     'Loop: 1100C, 1000C.'
     account_number: str | None = Field(default=None, description='Account number. EDI: ACT01.')
@@ -2561,6 +3004,22 @@ class Member(PersonWithDemographic):
     "Language info. Deprecated: Use 'languages' instead. EDI: LUI."
     languages: list[LanguageInfo] = Field(default_factory=list, description='Languages. Since: v2.14.8. EDI: LUI.')
     'Languages. Since: v2.14.8. EDI: LUI.'
+class OtherReviewOrganization(Party):
+    'OpenAPI schema for OtherReviewOrganization.'
+    name_prefix: str | None = Field(default=None, description='Name prefix. Since: v2.14.10. EDI: NM106.')
+    'Name prefix. Since: v2.14.10. EDI: NM106.'
+    birth_date: dt.date | None = Field(default=None, description='Birth date. EDI: DMG02.')
+    'Birth date. EDI: DMG02.'
+    gender: GenderType | None = Field(default=None, description='Gender. EDI: DMG03.')
+    'Gender. EDI: DMG03.'
+    provider_taxonomy: Code | None = Field(default=None, description="Provider's specialty information (taxonomy). EDI: PRV.")
+    "Provider's specialty information (taxonomy). EDI: PRV."
+    additional_ids: list[ReviewProviderReference] = Field(default_factory=list, description='Other identifications. EDI: REF.')
+    'Other identifications. EDI: REF.'
+    denial_reason_code: str | None = Field(default=None, description='Denial reason code. EDI: REF02.')
+    'Denial reason code. EDI: REF02.'
+    denial_date: dt.date | None = Field(default=None, description='Denial date. EDI: DTP03.')
+    'Denial date. EDI: DTP03.'
 
 Address.model_rebuild()
 Adjudication.model_rebuild()
@@ -2573,6 +3032,7 @@ AwsInOutKey.model_rebuild()
 AwsRequest.model_rebuild()
 BatchStatus.model_rebuild()
 ChangeReason.model_rebuild()
+ClaimRepricing.model_rebuild()
 ClaimStatus.model_rebuild()
 Code.model_rebuild()
 CodeAndAmount.model_rebuild()
@@ -2593,11 +3053,14 @@ EdiGenClaimRequest.model_rebuild()
 EdiGenPaymentRequest.model_rebuild()
 EdiSegment.model_rebuild()
 ErrorInfo.model_rebuild()
+EventTrackingNumber.model_rebuild()
 FileInfo.model_rebuild()
 FormQuestionResponse.model_rebuild()
 FormResponse.model_rebuild()
 FunctionalGroup.model_rebuild()
 HealthCoverage.model_rebuild()
+HealthcareReview.model_rebuild()
+HealthcareServiceDelivery.model_rebuild()
 IdCard.model_rebuild()
 InpatientAdjudication.model_rebuild()
 InstClaim.model_rebuild()
@@ -2608,6 +3071,7 @@ InstLineCsv.model_rebuild()
 InterchangeControl.model_rebuild()
 LanguageInfo.model_rebuild()
 LicenseInfo.model_rebuild()
+LineRepricing.model_rebuild()
 Measurement.model_rebuild()
 MemberCoverage.model_rebuild()
 MemberCoverageCsv.model_rebuild()
@@ -2617,6 +3081,8 @@ OtherSubscriber.model_rebuild()
 OutpatientAdjudication.model_rebuild()
 PartyIdName.model_rebuild()
 Patient.model_rebuild()
+PatientEvent.model_rebuild()
+PatientReview.model_rebuild()
 PatientSubscriber835.model_rebuild()
 Payment.model_rebuild()
 PaymentCsv.model_rebuild()
@@ -2628,6 +3094,7 @@ ProfClaimCsv.model_rebuild()
 ProfLine.model_rebuild()
 ProfLineCsv.model_rebuild()
 ProviderAdjustment.model_rebuild()
+ProviderAdjustmentCsv.model_rebuild()
 ProviderAdjustmentReasonAmount.model_rebuild()
 ProviderStatus.model_rebuild()
 Quantity.model_rebuild()
@@ -2636,7 +3103,13 @@ Reference.model_rebuild()
 RelatedCauseInfo.model_rebuild()
 RemittanceDeliveryMethod.model_rebuild()
 ReportingCategory.model_rebuild()
+RequestValidation.model_rebuild()
+ReviewDetermination.model_rebuild()
+ReviewMember.model_rebuild()
+ReviewProviderReference.model_rebuild()
 ServiceLineStatus.model_rebuild()
+ServiceReview.model_rebuild()
+ServiceReviewInformation.model_rebuild()
 SourceLocation.model_rebuild()
 SpinalManipulationInfo.model_rebuild()
 StatusCodeInfo.model_rebuild()
@@ -2645,16 +3118,20 @@ Subscriber.model_rebuild()
 ToothInfo.model_rebuild()
 ToothStatus.model_rebuild()
 Transaction277.model_rebuild()
+Transaction278.model_rebuild()
 Transaction834.model_rebuild()
 Transaction835.model_rebuild()
+Transaction835Csv.model_rebuild()
 Transaction837.model_rebuild()
 ValidationIssue.model_rebuild()
 Party.model_rebuild()
 PersonWithDemographic.model_rebuild()
 Provider.model_rebuild()
 ProviderWithChangeReason.model_rebuild()
+ReviewParty.model_rebuild()
 Tpa.model_rebuild()
 Member.model_rebuild()
+OtherReviewOrganization.model_rebuild()
 
 __all__ = [
     'EdiConverterModel',
@@ -2706,6 +3183,7 @@ __all__ = [
     'AwsRequest',
     'BatchStatus',
     'ChangeReason',
+    'ClaimRepricing',
     'ClaimStatus',
     'Code',
     'CodeAndAmount',
@@ -2726,11 +3204,14 @@ __all__ = [
     'EdiGenPaymentRequest',
     'EdiSegment',
     'ErrorInfo',
+    'EventTrackingNumber',
     'FileInfo',
     'FormQuestionResponse',
     'FormResponse',
     'FunctionalGroup',
     'HealthCoverage',
+    'HealthcareReview',
+    'HealthcareServiceDelivery',
     'IdCard',
     'InpatientAdjudication',
     'InstClaim',
@@ -2741,6 +3222,7 @@ __all__ = [
     'InterchangeControl',
     'LanguageInfo',
     'LicenseInfo',
+    'LineRepricing',
     'Measurement',
     'MemberCoverage',
     'MemberCoverageCsv',
@@ -2750,6 +3232,8 @@ __all__ = [
     'OutpatientAdjudication',
     'PartyIdName',
     'Patient',
+    'PatientEvent',
+    'PatientReview',
     'PatientSubscriber835',
     'Payment',
     'PaymentCsv',
@@ -2761,6 +3245,7 @@ __all__ = [
     'ProfLine',
     'ProfLineCsv',
     'ProviderAdjustment',
+    'ProviderAdjustmentCsv',
     'ProviderAdjustmentReasonAmount',
     'ProviderStatus',
     'Quantity',
@@ -2769,7 +3254,13 @@ __all__ = [
     'RelatedCauseInfo',
     'RemittanceDeliveryMethod',
     'ReportingCategory',
+    'RequestValidation',
+    'ReviewDetermination',
+    'ReviewMember',
+    'ReviewProviderReference',
     'ServiceLineStatus',
+    'ServiceReview',
+    'ServiceReviewInformation',
     'SourceLocation',
     'SpinalManipulationInfo',
     'StatusCodeInfo',
@@ -2778,14 +3269,18 @@ __all__ = [
     'ToothInfo',
     'ToothStatus',
     'Transaction277',
+    'Transaction278',
     'Transaction834',
     'Transaction835',
+    'Transaction835Csv',
     'Transaction837',
     'ValidationIssue',
     'Party',
     'PersonWithDemographic',
     'Provider',
     'ProviderWithChangeReason',
+    'ReviewParty',
     'Tpa',
     'Member',
+    'OtherReviewOrganization',
 ]

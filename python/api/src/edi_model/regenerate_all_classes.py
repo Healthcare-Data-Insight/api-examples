@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3] / "openapi" / "components" / "schemas" / "model"
+ROOT = Path(__file__).resolve().parents[4] / "openapi" / "components" / "schemas" / "model"
 OUT = Path(__file__).resolve().parent / "all_classes.py"
 ENUMS_PY = Path(__file__).resolve().parent / "enums.py"
 
@@ -149,6 +149,8 @@ def main() -> None:
         path.stem: yaml.safe_load(path.read_text())
         for path in sorted(ROOT.glob("*.yaml"))
     }
+    if not schemas:
+        raise FileNotFoundError(f"No model schemas found in {ROOT}")
     existing_enums = load_existing_enums()
     merged_schemas = {name: merge_schema(schema) for name, schema in schemas.items()}
     ordered = resolve_order(merged_schemas)

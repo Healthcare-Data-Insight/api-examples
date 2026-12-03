@@ -69,6 +69,9 @@ class DateType(EdiEnum):
     ESTIMATED = "139"
     START = "196"
     COMPLETION = "198"
+    ESTIMATED_BIRTH = "ABC"
+    EVENT = "AAH"
+    CERTIFICATION_ISSUE = "102"
 
 
 class ReferenceType(EdiEnum):
@@ -156,6 +159,11 @@ class ReferenceType(EdiEnum):
     GEOGRAPHIC_KEY = "YY"
     PAYER_CLAIM_NUMBER = "1K"
     BILL_TYPE = "BLT"
+    SIGNAL_CODE = "T4"
+    ADMINISTRATIVE_REFERENCE_NUMBER = "NT"
+    PROVIDER_PLAN_NETWORK_IDENTIFICATION_NUMBER = "N5"
+    FACILITY_NETWORK_IDENTIFICATION_NUMBER = "N7"
+    CARRIER_ASSIGNED_REFERENCE_NUMBER = "ZH"
 
 
 class DrugIdentificationType(EdiEnum):
@@ -248,6 +256,9 @@ class QuantityType(EdiEnum):
     REJECTED = "QC"
     UNACKNOWLEDGED = "AA"
     ACKNOWLEDGED = "90"
+    DAYS = "DY"
+    HOURS = "HS"
+    MONTHS = "MN"
 
 
 class UnitType(EdiEnum):
@@ -262,6 +273,8 @@ class UnitType(EdiEnum):
     MILLIGRAM = "ME"
     MILLILITER = "ML"
     BUNDLE = "BD"
+    WEEKS = "WK"
+    ACTUAL_POUNDS = "01"
 
 
 class ClaimOrEncounterIdentifierType(EdiEnum):
@@ -407,6 +420,10 @@ class ConditionsIndicatorCategory(EdiEnum):
     FUNCTIONAL_LIMITATIONS = "75"
     HOSPICE = "75"
     EPSDT_MUTUALLY_DEFINED = "ZZ"
+    CHIROPRACTIC_CERTIFICATION = "08"
+    OXYGEN_THERAPY_CERTIFICATION = "11"
+    ACTIVITIES_PERMITTED = "76"
+    MENTAL_STATUS = "77"
 
 
 class DmeBillingFrequency(EdiEnum):
@@ -538,6 +555,14 @@ class EntityRole(EdiEnum):
     CONTRACTED_SERVICE_PROVIDER = "13"
     INDEPENDENT_PHYSICIANS_ASSOCIATION = "I3"
     PARTY_TO_RECEIVE_REPORTS = "ZD"
+    ALTERNATE_INSURER = "00"
+    CARRIER = "CA"
+    INTERMEDIARY = "GG"
+    CONTACT = "L5"
+    GROUP_PRACTICE = "QV"
+    FINAL_SCHEDULED_DESTINATION = "FS"
+    NEXT_DESTINATION = "ND"
+    NEXT_SCHEDULED_DESTINATION = "R3"
 
 
 class EntityType(EdiEnum):
@@ -648,6 +673,10 @@ class InsurancePlanType(EdiEnum):
     FEDERAL_EMPLOYEE_PROGRAM = "FI"
     WORKERS_COMPENSATION = "WC"
     OTHER_FEDERAL = "OF"
+    DENTAL_MAINTENANCE_ORGANIZATION = "17"
+    DISABILITY = "DS"
+    LIABILITY_MEDICAL = "LM"
+    TITLE_V = "TV"
 
 
 class PaymentAdjustmentReason(EdiEnum):
@@ -723,6 +752,7 @@ class TransactionType(EdiEnum):
     CLAIM_ACK = "214"
     ALL = "ALL"
     UNKNOWN = "UNKNOWN"
+    HEALTHCARE_REVIEW_REQUEST_RESPONSE = "217"
 
 
 class ObjectType(EdiEnum):
@@ -740,6 +770,7 @@ class ObjectType(EdiEnum):
     ERROR = "ERROR"
     WARNING = "WARNING"
     VALIDATION = "VALIDATION"
+    HEALTHCARE_REVIEW = "HEALTHCARE_REVIEW"
 
 
 class PlaceOfServiceType(EdiEnum):
