@@ -1,0 +1,50 @@
+---
+allOf:
+- $ref: "./Party.yaml"
+- type: "object"
+  properties:
+    namePrefix:
+      description: "Name prefix. Since: v2.14.10. EDI: NM106."
+      type: "string"
+      x-edi-elt-designators:
+      - "NM106"
+      x-since: "2.14.10"
+    birthDate:
+      description: "Birth date. EDI: DMG02."
+      type: "string"
+      format: "date"
+      x-edi-elt-designators:
+      - "DMG02"
+    gender:
+      description: "Gender. EDI: DMG03."
+      type: "string"
+      enum:
+      - "FEMALE"
+      - "MALE"
+      - "UNKNOWN"
+      x-edi-elt-designators:
+      - "DMG03"
+      x-enum-name: "GenderType"
+    providerTaxonomy:
+      description: "Provider's specialty information (taxonomy). EDI: PRV."
+      $ref: "./Code.yaml"
+      x-edi-seg-ids:
+      - "PRV"
+    additionalIds:
+      description: "Other identifications. EDI: REF."
+      type: "array"
+      items:
+        $ref: "./ReviewProviderReference.yaml"
+      x-edi-seg-ids:
+      - "REF"
+    denialReasonCode:
+      description: "Denial reason code. EDI: REF02."
+      type: "string"
+      x-edi-elt-designators:
+      - "REF02"
+    denialDate:
+      description: "Denial date. EDI: DTP03."
+      type: "string"
+      format: "date"
+      x-edi-elt-designators:
+      - "DTP03"

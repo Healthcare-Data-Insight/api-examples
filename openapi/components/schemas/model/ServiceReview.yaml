@@ -1,0 +1,215 @@
+---
+type: "object"
+properties:
+  sourceLineId:
+    description: "Line item control number. EDI: REF02*6R."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "6R"
+  epsdtIndicator:
+    description: "Epsdt indicator. EDI: SV111."
+    type: "string"
+    x-edi-elt-designators:
+    - "SV111"
+  oralCavityDesignationCodes:
+    description: "Oral cavity designation codes. EDI: SV304."
+    type: "array"
+    items:
+      type: "string"
+    x-edi-elt-designators:
+    - "SV304"
+  prosthesisCrownOrInlayCode:
+    description: "Prosthesis crown or inlay code. EDI: SV305."
+    type: "string"
+    x-edi-elt-designators:
+    - "SV305"
+  repricedReferenceNumber:
+    description: "Repriced reference number. EDI: REF02*9B."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "9B"
+  adjustedRepricedReferenceNumber:
+    description: "Adjusted repriced reference number. EDI: REF02*9D."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "9D"
+  chargeAmount:
+    description: "Charge amount."
+    type: "number"
+    format: "float"
+  serviceDateFrom:
+    description: "Service date from. EDI: DTP03*472."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "472"
+  serviceDateTo:
+    description: "Service date to. EDI: DTP03*472, DTP03*472, DTP03*472, DTP03*151."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "472"
+    - "151"
+  unitType:
+    description: "Unit type. EDI: SV103, SV204."
+    type: "string"
+    x-edi-elt-designators:
+    - "SV103"
+    - "SV204"
+    x-enum-name: "UnitType"
+  unitCount:
+    description: "Unit count."
+    type: "number"
+    format: "float"
+  drug:
+    description: "Drug code (NDC). EDI: SV101, SV202."
+    $ref: "./Code.yaml"
+    x-edi-elt-designators:
+    - "SV101"
+    - "SV202"
+  prescriptionNumberType:
+    description: "Prescription number type. Since: v2.14.10."
+    type: "string"
+    enum:
+    - "PHARMACY_PRESCRIPTION_NUMBER"
+    - "LINK_SEQUENCE_NUMBER"
+    x-since: "2.14.10"
+    x-enum-name: "ReferenceType"
+  procedure:
+    description: "Procedure."
+    $ref: "./Procedure.yaml"
+  revenueCode:
+    description: "Revenue code. EDI: SV201*NU."
+    $ref: "./Code.yaml"
+    x-edi-elt-designators:
+    - "SV201"
+    x-edi-qualifiers:
+    - "NU"
+  attachments:
+    description: "Attachments. EDI: PWK."
+    type: "array"
+    items:
+      $ref: "./Attachment.yaml"
+    x-edi-seg-ids:
+    - "PWK"
+  adjustments:
+    description: "Adjustments. EDI: CAS."
+    type: "array"
+    items:
+      $ref: "./Adjustment.yaml"
+    x-edi-seg-ids:
+    - "CAS"
+  toothInfos:
+    description: "Tooth infos."
+    type: "array"
+    items:
+      $ref: "./ToothInfo.yaml"
+  serviceReviewInformation:
+    description: "Service review information."
+    $ref: "./ServiceReviewInformation.yaml"
+  reviewDetermination:
+    description: "Review determination."
+    $ref: "./ReviewDetermination.yaml"
+  serviceDelivery:
+    description: "Service delivery."
+    $ref: "./HealthcareServiceDelivery.yaml"
+  trackingNumbers:
+    description: "Tracking numbers."
+    type: "array"
+    items:
+      $ref: "./EventTrackingNumber.yaml"
+  requestValidations:
+    description: "Request validations."
+    type: "array"
+    items:
+      $ref: "./RequestValidation.yaml"
+  message:
+    description: "Message. EDI: MSG01."
+    type: "string"
+    x-edi-elt-designators:
+    - "MSG01"
+  administrativeReferenceNumber:
+    description: "Administrative reference number. EDI: REF02*NT."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "NT"
+  previousReviewAuthorizationNumber:
+    description: "Previous review authorization number. EDI: REF02*BB."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "BB"
+  certificationIssueDate:
+    description: "Certification issue date. EDI: DTP03*102."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "102"
+  certificationExpirationDate:
+    description: "Certification expiration date. EDI: DTP03*036."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "036"
+  certificationEffectiveDateFrom:
+    description: "Certification effective date from. EDI: DTP03*007."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "007"
+  certificationEffectiveDateTo:
+    description: "Certification effective date to. EDI: DTP03*007."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "007"
+  providers:
+    description: "Providers."
+    type: "array"
+    items:
+      $ref: "./ReviewParty.yaml"
+  additionalInformationContact:
+    description: "Additional information contact."
+    $ref: "./Party.yaml"
+  procedureCodeEnd:
+    description: "Procedure code end. EDI: SV101-8, SV202-8, SV301-8."
+    type: "string"
+    x-edi-elt-designators:
+    - "SV101-8"
+    - "SV202-8"
+    - "SV301-8"
+  nursingHomeLevelOfCareCode:
+    description: "Nursing home level of care code. EDI: SV120, SV210."
+    type: "string"
+    x-edi-elt-designators:
+    - "SV120"
+    - "SV210"
+  serviceLineRate:
+    description: "Service line rate. EDI: SV206."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "SV206"
+required:
+- "chargeAmount"

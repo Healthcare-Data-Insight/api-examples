@@ -8,6 +8,12 @@ properties:
     format: "float"
     x-edi-elt-designators:
     - "CR102"
+  transportCode:
+    description: "Transport code; only used for 278 transactions. Since: v2.16.1. EDI: CR103."
+    type: "string"
+    x-edi-elt-designators:
+    - "CR103"
+    x-since: "2.16.1"
   reasonCode:
     description: "Reason code. EDI: CR104."
     type: "string"

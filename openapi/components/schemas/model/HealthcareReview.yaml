@@ -1,0 +1,34 @@
+---
+type: "object"
+properties:
+  id:
+    description: "Unique object identifier assigned by the converter."
+    type: "string"
+  objectType:
+    description: "Type of this object, always set to 'HEALTHCARE_REVIEW'."
+    type: "string"
+    x-enum-name: "ObjectType"
+  transactionId:
+    description: "ID of the parent transaction. Populated only if the transaction is converted into a top-level object ('transactionTopLevel=true')."
+    type: "string"
+  requestValidations:
+    description: "Request validations."
+    type: "array"
+    items:
+      $ref: "./RequestValidation.yaml"
+  reviewer:
+    description: "Reviewer."
+    $ref: "./ReviewParty.yaml"
+  requester:
+    description: "Requester."
+    $ref: "./ReviewParty.yaml"
+  patientReviews:
+    description: "Patient reviews."
+    type: "array"
+    items:
+      $ref: "./PatientReview.yaml"
+  transaction:
+    description: "Parent EDI transaction for this object. EDI: ST."
+    $ref: "./Transaction278.yaml"
+    x-edi-seg-ids:
+    - "ST"

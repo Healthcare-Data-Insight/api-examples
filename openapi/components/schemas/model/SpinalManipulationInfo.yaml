@@ -2,11 +2,42 @@
 type: "object"
 description: "Spinal manipulation service info. Required on chiropractic claims involving spinal manipulation when the information is known to impact the payer’s adjudication process. Segment: CR2."
 properties:
+  treatmentSeriesNumber:
+    description: "Treatment series number; only used for 278 transactions. Since: v2.16.1. EDI: CR201."
+    type: "integer"
+    x-edi-elt-designators:
+    - "CR201"
+    x-since: "2.16.1"
+  treatmentCount:
+    description: "Treatment count; only used for 278 transactions. Since: v2.16.1. EDI: CR202."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "CR202"
+    x-since: "2.16.1"
+  subluxationLevelCode:
+    description: "Subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR203."
+    type: "string"
+    x-edi-elt-designators:
+    - "CR203"
+    x-since: "2.16.1"
+  endingSubluxationLevelCode:
+    description: "Ending subluxation level code; only used for 278 transactions. Since: v2.16.1. EDI: CR204."
+    type: "string"
+    x-edi-elt-designators:
+    - "CR204"
+    x-since: "2.16.1"
   conditionCode:
     description: "Condition code. EDI: CR208."
     type: "string"
     x-edi-elt-designators:
     - "CR208"
+  patientConditionIndicator:
+    description: "Patient condition indicator; only used for 278 transactions. Since: v2.16.1. EDI: CR209."
+    type: "string"
+    x-edi-elt-designators:
+    - "CR209"
+    x-since: "2.16.1"
   description:
     description: "Description of the patient’s condition. EDI: CR210."
     type: "string"

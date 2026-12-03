@@ -193,6 +193,7 @@ post:
                 - $ref: "../components/schemas/model/DentClaim.yaml"
                 - $ref: "../components/schemas/model/ClaimStatus.yaml"
                 - $ref: "../components/schemas/model/MemberCoverage.yaml"
+                - $ref: "../components/schemas/model/HealthcareReview.yaml"
                 - $ref: "../components/schemas/model/InterchangeControl.yaml"
                 - $ref: "../components/schemas/model/FunctionalGroup.yaml"
                 - $ref: "../components/schemas/model/ValidationIssue.yaml"

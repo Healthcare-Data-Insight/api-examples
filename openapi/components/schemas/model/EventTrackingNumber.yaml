@@ -1,0 +1,23 @@
+---
+type: "object"
+properties:
+  traceTypeCode:
+    description: "Trace type code. EDI: TRN01."
+    type: "string"
+    x-edi-elt-designators:
+    - "TRN01"
+  traceNumber:
+    description: "Trace number. EDI: TRN02."
+    type: "string"
+    x-edi-elt-designators:
+    - "TRN02"
+  originatingCompanyId:
+    description: "Originating company id. EDI: TRN03."
+    type: "string"
+    x-edi-elt-designators:
+    - "TRN03"
+  originatingCompanyAdditionalId:
+    description: "Originating company additional id. EDI: TRN04."
+    type: "string"
+    x-edi-elt-designators:
+    - "TRN04"

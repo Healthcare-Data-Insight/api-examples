@@ -1,0 +1,49 @@
+---
+type: "object"
+properties:
+  requestCategoryCode:
+    description: "Request category code. EDI: UM01."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM01"
+  certificationTypeCode:
+    description: "Certification type code. EDI: UM02."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM02"
+  serviceTypeCode:
+    description: "Service type code. EDI: UM03."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM03"
+  levelOfServiceCode:
+    description: "Level of service code. EDI: UM06."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM06"
+  relatedCauseInfo:
+    description: "Related cause info."
+    $ref: "./RelatedCauseInfo.yaml"
+  currentHealthConditionCode:
+    description: "Current health condition code. EDI: UM07."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM07"
+  prognosisCode:
+    description: "Prognosis code. EDI: UM08."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM08"
+  releaseOfInformationCode:
+    description: "Release of information code. EDI: UM09."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM09"
+  delayReasonCode:
+    description: "Delay reason code. EDI: UM10."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM10"
+  serviceLocation:
+    description: "Service location."
+    $ref: "./Code.yaml"

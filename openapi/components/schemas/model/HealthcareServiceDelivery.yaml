@@ -1,0 +1,47 @@
+---
+type: "object"
+properties:
+  quantityType:
+    description: "Quantity type. EDI: HSD01."
+    type: "string"
+    x-edi-elt-designators:
+    - "HSD01"
+    x-enum-name: "QuantityType"
+  quantity:
+    description: "Quantity. EDI: HSD02."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HSD02"
+  unitType:
+    description: "Unit type. EDI: HSD03."
+    type: "string"
+    x-edi-elt-designators:
+    - "HSD03"
+    x-enum-name: "UnitType"
+  sampleSelectionModulus:
+    description: "Sample selection modulus. EDI: HSD04."
+    type: "number"
+    format: "float"
+    x-edi-elt-designators:
+    - "HSD04"
+  timePeriodQualifier:
+    description: "Time period qualifier. EDI: HSD05."
+    type: "string"
+    x-edi-elt-designators:
+    - "HSD05"
+  periodCount:
+    description: "Period count. EDI: HSD06."
+    type: "integer"
+    x-edi-elt-designators:
+    - "HSD06"
+  deliveryFrequencyCode:
+    description: "Delivery frequency code. EDI: HSD07."
+    type: "string"
+    x-edi-elt-designators:
+    - "HSD07"
+  deliveryPatternTimeCode:
+    description: "Delivery pattern time code. EDI: HSD08."
+    type: "string"
+    x-edi-elt-designators:
+    - "HSD08"

@@ -1,0 +1,18 @@
+---
+type: "object"
+properties:
+  validRequestIndicator:
+    description: "Valid request indicator. EDI: AAA01."
+    type: "string"
+    x-edi-elt-designators:
+    - "AAA01"
+  rejectReasonCode:
+    description: "Reject reason code. EDI: AAA03."
+    type: "string"
+    x-edi-elt-designators:
+    - "AAA03"
+  followUpActionCode:
+    description: "Follow up action code. EDI: AAA04."
+    type: "string"
+    x-edi-elt-designators:
+    - "AAA04"

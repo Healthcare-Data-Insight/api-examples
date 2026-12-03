@@ -1,0 +1,25 @@
+---
+type: "object"
+properties:
+  actionCode:
+    description: "Action code. EDI: HCR01."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCR01"
+  reviewIdentificationNumber:
+    description: "Review identification number. EDI: HCR02."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCR02"
+  decisionReasonCodes:
+    description: "Decision reason codes. EDI: HCR03."
+    type: "array"
+    items:
+      type: "string"
+    x-edi-elt-designators:
+    - "HCR03"
+  secondSurgicalOpinionIndicator:
+    description: "Second surgical opinion indicator. EDI: HCR04."
+    type: "string"
+    x-edi-elt-designators:
+    - "HCR04"

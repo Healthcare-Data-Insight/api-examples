@@ -1,0 +1,204 @@
+---
+type: "object"
+properties:
+  trackingNumbers:
+    description: "Tracking numbers."
+    type: "array"
+    items:
+      $ref: "./EventTrackingNumber.yaml"
+  requestValidations:
+    description: "Request validations."
+    type: "array"
+    items:
+      $ref: "./RequestValidation.yaml"
+  serviceReviewInformation:
+    description: "Service review information."
+    $ref: "./ServiceReviewInformation.yaml"
+  reviewDetermination:
+    description: "Review determination."
+    $ref: "./ReviewDetermination.yaml"
+  administrativeReferenceNumber:
+    description: "Administrative reference number. EDI: REF02*NT."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "NT"
+  previousReviewAuthorizationNumber:
+    description: "Previous review authorization number. EDI: REF02*BB."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "BB"
+  accidentDate:
+    description: "Accident date. EDI: DTP03*439."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "439"
+  lastMenstrualPeriodDate:
+    description: "Last menstrual period date. EDI: DTP03*484."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "484"
+  estimatedBirthDate:
+    description: "Estimated birth date. EDI: DTP03*ABC."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "ABC"
+  onsetOfCurrentIllnessOrInjuryDate:
+    description: "Onset of current illness or injury date. EDI: DTP03*431."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "431"
+  eventDateFrom:
+    description: "Event date from. EDI: DTP03*AAH."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "AAH"
+  eventDateTo:
+    description: "Event date to. EDI: DTP03*AAH."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "AAH"
+  admissionDateFrom:
+    description: "Admission date from. EDI: DTP03*435."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "435"
+  admissionDateTo:
+    description: "Admission date to. EDI: DTP03*435."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "435"
+  dischargeDate:
+    description: "Discharge date. EDI: DTP03*096."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "096"
+  certificationIssueDate:
+    description: "Certification issue date. EDI: DTP03*102."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "102"
+  certificationExpirationDate:
+    description: "Certification expiration date. EDI: DTP03*036."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "036"
+  certificationEffectiveDateFrom:
+    description: "Certification effective date from. EDI: DTP03*007."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "007"
+  certificationEffectiveDateTo:
+    description: "Certification effective date to. EDI: DTP03*007."
+    type: "string"
+    format: "date"
+    x-edi-elt-designators:
+    - "DTP03"
+    x-edi-qualifiers:
+    - "007"
+  ambulanceTransportInfo:
+    description: "Ambulance transport info."
+    $ref: "./AmbulanceTransportInfo.yaml"
+  spinalManipulationInfo:
+    description: "Spinal manipulation info."
+    $ref: "./SpinalManipulationInfo.yaml"
+  diags:
+    description: "Diags."
+    type: "array"
+    items:
+      $ref: "./Code.yaml"
+  serviceDelivery:
+    description: "Service delivery."
+    $ref: "./HealthcareServiceDelivery.yaml"
+  admissionTypeCode:
+    description: "Admission type code. EDI: CL101."
+    type: "string"
+    x-edi-elt-designators:
+    - "CL101"
+  admissionSourceCode:
+    description: "Admission source code. EDI: CL102."
+    type: "string"
+    x-edi-elt-designators:
+    - "CL102"
+  patientStatusCode:
+    description: "Patient status code. EDI: CL103."
+    type: "string"
+    x-edi-elt-designators:
+    - "CL103"
+  conditionsIndicators:
+    description: "Conditions indicators."
+    type: "array"
+    items:
+      $ref: "./ConditionsIndicator.yaml"
+  otherReviewOrganizations:
+    description: "Other review organizations."
+    type: "array"
+    items:
+      $ref: "./OtherReviewOrganization.yaml"
+  serviceReviews:
+    description: "Service reviews."
+    type: "array"
+    items:
+      $ref: "./ServiceReview.yaml"
+  attachments:
+    description: "Attachments."
+    type: "array"
+    items:
+      $ref: "./Attachment.yaml"
+  message:
+    description: "Message. EDI: MSG01."
+    type: "string"
+    x-edi-elt-designators:
+    - "MSG01"
+  providers:
+    description: "Providers."
+    type: "array"
+    items:
+      $ref: "./ReviewParty.yaml"
+  additionalInformationContact:
+    description: "Additional information contact."
+    $ref: "./Party.yaml"
+  transportLocations:
+    description: "Transport locations."
+    type: "array"
+    items:
+      $ref: "./ReviewParty.yaml"

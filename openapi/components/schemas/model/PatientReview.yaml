@@ -1,0 +1,14 @@
+---
+type: "object"
+properties:
+  subscriber:
+    description: "Subscriber."
+    $ref: "./ReviewMember.yaml"
+  dependent:
+    description: "Dependent."
+    $ref: "./ReviewMember.yaml"
+  patientEvents:
+    description: "Patient events."
+    type: "array"
+    items:
+      $ref: "./PatientEvent.yaml"

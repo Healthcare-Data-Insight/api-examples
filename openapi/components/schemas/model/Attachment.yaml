@@ -42,6 +42,12 @@ properties:
     type: "string"
     x-edi-elt-designators:
     - "PWK06"
+  description:
+    description: "Attachment description; only used for 278 transactions. Since: v2.16.1. EDI: PWK07."
+    type: "string"
+    x-edi-elt-designators:
+    - "PWK07"
+    x-since: "2.16.1"
 required:
 - "reportTypeCode"
 - "reportTransmissionCode"

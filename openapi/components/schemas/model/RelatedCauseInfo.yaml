@@ -33,6 +33,12 @@ properties:
     - "CLM11-2"
     x-since: "2.15.0"
     x-enum-name: "RelatedCauseType"
+  relatedCauseCode3:
+    description: "Related cause code 3; only used for 278 transactions. Since: v2.16.1. EDI: UM05-3."
+    type: "string"
+    x-edi-elt-designators:
+    - "UM05-3"
+    x-since: "2.16.1"
   stateCode:
     description: "State code. EDI: CLM11-4."
     type: "string"

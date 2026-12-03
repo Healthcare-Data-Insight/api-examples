@@ -1,0 +1,27 @@
+---
+type: "object"
+properties:
+  qualifierCode:
+    description: "Code qualifying the reference identification. EDI: REF01."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF01"
+  type:
+    description: "Type of reference; qualifier code as a string constant (enum). EDI: REF01."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF01"
+    x-enum-name: "ReferenceType"
+  identification:
+    description: "Reference identification. EDI: REF02."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+  licenseStateCode:
+    description: "License state code. EDI: REF03."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF03"
+required:
+- "qualifierCode"
+- "identification"

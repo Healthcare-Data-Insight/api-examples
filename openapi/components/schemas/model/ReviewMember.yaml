@@ -1,0 +1,32 @@
+---
+type: "object"
+properties:
+  person:
+    description: "Person."
+    $ref: "./ReviewParty.yaml"
+  memberIndicator:
+    description: "Member indicator. EDI: INS01."
+    type: "string"
+    x-edi-elt-designators:
+    - "INS01"
+  relationshipCode:
+    description: "Relationship code. EDI: INS02."
+    type: "string"
+    x-edi-elt-designators:
+    - "INS02"
+  relationshipType:
+    description: "Relationship type. EDI: INS02."
+    type: "string"
+    x-edi-elt-designators:
+    - "INS02"
+    x-enum-name: "RelationshipType"
+  employmentStatusCode:
+    description: "Employment status code. EDI: INS08."
+    type: "string"
+    x-edi-elt-designators:
+    - "INS08"
+  birthSequenceNumber:
+    description: "Birth sequence number. EDI: INS17."
+    type: "integer"
+    x-edi-elt-designators:
+    - "INS17"
