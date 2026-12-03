@@ -1,8 +1,6 @@
-import json
-
 import env
 from edi_model.enums import ObjectType
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 """
 This example does not use the object model, it relies on the raw JSON response and Python dictionaries.
@@ -28,14 +26,7 @@ print(*files_to_convert)
 client = EdiConverterClient(base_url=env.api_url)
 response = client.conversion.to_json_files(files_to_convert, ndjson=True, validate=True)
 cur_transaction_id = None
-for response_line_str in response.iter_lines():
-    # each line is an object
-    # Object types: PAYMENT (paid claim), PROVIDER_ADJUSTMENT (provider-level adjustment), VALIDATION
-    obj = json.loads(response_line_str)
-    object_type = ObjectType(obj['objectType'])
-    if object_type in {ObjectType.ERROR, ObjectType.VALIDATION}:
-        handle_warning_error(obj)
-        continue
+for object_type, obj in iter_conversion_objects(response):
     # All objects contain transaction info
     # Converter assigns unique id to each transaction
     transaction = obj['transaction']

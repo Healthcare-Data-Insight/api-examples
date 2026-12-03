@@ -62,11 +62,10 @@ Model attributes use Python `snake_case` names, while aliases map them to the AP
 Conversion streams can contain different business-object types as well as warnings, errors, and validation issues. Inspect `objectType` before selecting the model class:
 
 ```python
-import json
 
 from edi_model.all_classes import Payment, ProviderAdjustment
 from edi_model.enums import ObjectType
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 
 with EdiConverterClient("http://localhost:5080/api") as client:
@@ -76,14 +75,7 @@ with EdiConverterClient("http://localhost:5080/api") as client:
         validate=True,
     )
 
-    for line in response.iter_lines():
-        data = json.loads(line)
-
-        # Handle ERROR, WARNING, and VALIDATION objects before business objects.
-        if handle_warning_error(data):
-            continue
-
-        object_type = ObjectType(data["objectType"])
+    for object_type, data in iter_conversion_objects(response):
         if object_type is ObjectType.PAYMENT:
             payment = Payment.model_validate(data)
             print(payment.patient_control_number, payment.payment_amount)

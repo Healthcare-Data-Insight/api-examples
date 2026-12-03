@@ -1,9 +1,7 @@
-import json
-
 import env
 from edi_model.all_classes import Payment, Code, ProviderAdjustment
 from edi_model.enums import ObjectType
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 """
 Converts 835 files using multipart request.
@@ -26,13 +24,7 @@ print(*files_to_convert)
 client = EdiConverterClient(base_url=env.api_url)
 response = client.conversion.to_json_files(files_to_convert, ndjson=True, validate=True)
 cur_transaction_id = None
-for response_line_str in response.iter_lines():
-    # each line is an object
-    # Object types: PAYMENT (paid claim), PROVIDER_ADJUSTMENT (provider-level adjustment), VALIDATION (EDI Validation issue)
-    obj = json.loads(response_line_str)
-    if handle_warning_error(obj):
-        continue
-    object_type = ObjectType(obj['objectType'])
+for object_type, obj in iter_conversion_objects(response):
     if object_type == ObjectType.PAYMENT:
         paid_claim = Payment.model_validate(obj)
         # print validation issues for this claim

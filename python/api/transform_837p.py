@@ -1,7 +1,7 @@
 import env
 from edi_model.all_classes import ProfClaim, InterchangeControl, FunctionalGroup, EdiGenClaimRequest
 from edi_model.enums import TransactionType
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, resolve_conversion_type
 
 """
 Example of an 837 claim transformation.
@@ -31,7 +31,7 @@ client = EdiConverterClient(base_url=env.api_url)
 response = client.conversion.to_json_file(file_to_convert, validate=False)
 claims = response.json()
 for claim_json in claims:
-    if handle_warning_error(claim_json):
+    if resolve_conversion_type(claim_json) is None:
         continue
     # Get the claim object
     claim = ProfClaim.model_validate(claim_json)

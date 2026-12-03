@@ -1,7 +1,5 @@
-import json
-
 import env
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 """
 This example does not use the object model, it relies on the raw JSON response and Python dictionaries.
@@ -29,11 +27,7 @@ print('** Converting files:')
 print(*files_to_convert)
 client = EdiConverterClient(base_url=env.api_url)
 response = client.conversion.to_json_files(files_to_convert, ndjson=True, validate=True)
-for claim_str in response.iter_lines():
-    # each line is a claim object or could be an error/warning
-    claim = json.loads(claim_str)
-    if handle_warning_error(claim):
-        continue
+for _, claim in iter_conversion_objects(response):
     # is this an institutional claim?
     is_inst = claim['transaction']['transactionType'] == 'INST'
     file_name = claim['transaction']['fileInfo']['name']

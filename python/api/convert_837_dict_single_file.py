@@ -1,5 +1,5 @@
 import env
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, resolve_conversion_type
 
 """
 This example does not use the object model, it relies on the raw JSON response and Python dictionaries.
@@ -25,7 +25,7 @@ response = client.conversion.to_json_file(file_to_convert, ndjson=False, validat
 # Note: this requires large memory size for large files; consider a streaming parser instead
 claims = response.json()
 for claim in claims:
-    if handle_warning_error(claim):
+    if resolve_conversion_type(claim) is None:
         continue
     pcn = claim['patientControlNumber']
     charge = claim['chargeAmount']

@@ -6,6 +6,7 @@ for conversion, generation, validation, and application-information endpoints.
 
 from __future__ import annotations
 
+import json
 import os
 from contextlib import contextmanager
 from pathlib import Path
@@ -923,8 +924,8 @@ class AboutClient:
         return AppInfo.model_validate(self._client.get("/about").json())
 
 
-def handle_warning_error(obj: dict[str, Any]) -> bool | None:
-    """Handle a warning, validation issue, or parsing error response object.
+def resolve_conversion_type(obj: dict[str, Any]) -> ObjectType | None:
+    """Return a decoded conversion record's business object type.
 
     This helper is intended for objects read from JSON or NDJSON conversion
     streams. Warnings and validation issues are printed and marked as handled;
@@ -934,8 +935,7 @@ def handle_warning_error(obj: dict[str, Any]) -> bool | None:
         obj: Decoded conversion object containing an ``objectType`` field.
 
     Returns:
-        ``True`` when a warning or validation issue was handled, otherwise
-        ``None`` for a normal business object.
+        The object type, or ``None`` after printing a warning or validation issue.
 
     Raises:
         EdiConverterError: If ``objectType`` is ``ERROR``.
@@ -949,11 +949,31 @@ def handle_warning_error(obj: dict[str, Any]) -> bool | None:
         file_name = obj["fileName"]
         message = obj["message"]
         print(f"Encountered parsing issue with file {file_name}. Warning: {message}")
-        return True
+        return None
     if object_type == ObjectType.VALIDATION:
         print(obj)
-        return True
-    return None
+        return None
+    return object_type
+
+
+def iter_conversion_objects(response: Response) -> Iterator[tuple[ObjectType, dict[str, Any]]]:
+    """Yield (object type, decoded record) pairs from an NDJSON conversion response.
+
+    Request the response with ``ndjson=True``. Blank lines are skipped. Warnings
+    and validation issues are printed and skipped. ERROR records raise
+    EdiConverterError. The caller owns the response and should close it.
+    """
+    for line in response.iter_lines():
+        if line.strip():
+            obj = json.loads(line)
+            object_type = resolve_conversion_type(obj)
+            if object_type is not None:
+                yield object_type, obj
+
+
+def handle_warning_error(obj: dict[str, Any]) -> bool | None:
+    """Return True for handled diagnostics, None for business records, and raise on ERROR."""
+    return True if resolve_conversion_type(obj) is None else None
 
 
 def _base_url_already_points_to_api(base_url: str) -> bool:

@@ -1,6 +1,6 @@
 import env
 from edi_model.all_classes import ProfClaim
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, resolve_conversion_type
 """
 Converts an 837 file by posting the file's content and deserializing the response into a ProfClaim object.
 API documentation:
@@ -20,7 +20,7 @@ response = client.conversion.to_json_file(file_to_convert, validate=True)
 # Note: this requires large memory size for large files; consider a streaming parser instead
 claims = response.json()
 for claim_json in claims:
-    if handle_warning_error(claim_json):
+    if resolve_conversion_type(claim_json) is None:
         continue
     # Create a ProfClaim object from the JSON
     claim = ProfClaim.model_validate(claim_json)

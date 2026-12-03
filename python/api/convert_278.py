@@ -1,21 +1,17 @@
 """Convert 278 request and response files and walk their healthcare reviews."""
 
-import json
 from pathlib import Path
 
 import env
 from edi_model.all_classes import HealthcareReview
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 sample_dir = Path(__file__).resolve().parents[2] / "edi_files" / "278"
 files = [sample_dir / "X217-request-all-fields.edi", sample_dir / "X217-response-all-fields.edi"]
 
 with EdiConverterClient(base_url=env.api_url) as client:
     with client.conversion.to_json_files(files, ndjson=True, validate=True) as response:
-        for line in response.iter_lines():
-            obj = json.loads(line)
-            if handle_warning_error(obj):
-                continue
+        for _, obj in iter_conversion_objects(response):
             review = HealthcareReview.model_validate(obj)
             if review.reviewer:
                 print(f"Reviewer: {review.reviewer.last_name_or_org_name}")

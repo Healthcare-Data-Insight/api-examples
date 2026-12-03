@@ -5,6 +5,8 @@ from .client import (
     EdiConverterError,
     EdiGenerationValidationError,
     handle_warning_error,
+    iter_conversion_objects,
+    resolve_conversion_type,
 )
 
 __all__ = [
@@ -14,4 +16,6 @@ __all__ = [
     "EdiConverterError",
     "EdiGenerationValidationError",
     "handle_warning_error",
+    "iter_conversion_objects",
+    "resolve_conversion_type",
 ]

@@ -1,7 +1,5 @@
-import json
-
 import env
-from ediconvert_sdk import EdiConverterClient, handle_warning_error
+from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
 
 """
 This example does not use the object model, it relies on the raw JSON response and Python dictionaries.
@@ -25,10 +23,7 @@ file_to_convert = edi_834_dir + '/834-all-fields.edi'
 
 client = EdiConverterClient(base_url=env.api_url)
 response = client.conversion.to_json_file(file_to_convert, ndjson=True, validate=True)
-for member_coverage_str in response.iter_lines():
-    obj = json.loads(member_coverage_str)
-    if handle_warning_error(obj):
-        continue
+for _, obj in iter_conversion_objects(response):
     # each line is a member coverage object
     member_coverage = obj
     member_id = member_coverage['identifier']
