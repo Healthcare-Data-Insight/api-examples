@@ -1,8 +1,13 @@
-# Generate Python EDI Enums
+# Python EDI Enums
 
-Generate Python EDI Enums from Java enum.
-For each Java enum that extends EdiQualifier, create a corresponding Python enum inheriting from  EdiEnum in the edi_model.base module.
+Python EDI Enums are generated from Java enum.
+For each Java enum that extends EdiQualifier, there is a corresponding Python enum inheriting from EdiEnum in the edi_model.base module.
 The value of the enum is the EDI code.
+
+We ignore descriptions in the Java enum, and transfer only the ediValue.
+We do not create a Python enum for the NONE enum.
+
+Java code base: ~/myarchdev/healthcaredata/claiminsight/clinsight/src
 
 Enums that do not extend EdiQualifier: user string values, unless stated otherwise for the specific enum.
 
@@ -34,14 +39,8 @@ public enum MeasurementType implements EdiQualifier {
     final String desc;
 ```
 
-Take each Java enum and create a corresponding Python enum in the edi_model.enums module.
 
-Ignore descriptions in the Java enum, transfer only the ediValue.
-Do not create a Python enum for the NONE enum.
-
-Java code base: ~/myarchdev/healthcaredata/claiminsight/clinsight/src
-
-## List of enums to generate
+## List of enums
 
 Each section is a package in the Java code base.
 
@@ -119,7 +118,3 @@ TransactionType: use subTypeCode as value, if null, use enum name.
 ### hdi.model
 ObjectType
 PlaceOfServiceType
-
-## Acceptance Criteria
-
-Run py_compile for all generated/updated files.
