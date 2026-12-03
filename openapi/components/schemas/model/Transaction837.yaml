@@ -68,7 +68,7 @@ properties:
     $ref: "./FileInfo.yaml"
   sender:
     description: "Submitter or sender of this transaction."
-    $ref: "./PartyIdName.yaml"
+    $ref: "./Party.yaml"
   receiver:
     description: "Receiver of this transaction."
     $ref: "./PartyIdName.yaml"

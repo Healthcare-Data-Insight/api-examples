@@ -2882,7 +2882,7 @@ class Transaction837(EdiConverterModel):
     'Implementation convention reference. EDI: ST03.'
     file_info: FileInfo | None = Field(default=None, description='File info.')
     'File info.'
-    sender: PartyIdName | None = Field(default=None, description='Submitter or sender of this transaction.')
+    sender: Party | None = Field(default=None, description='Submitter or sender of this transaction.')
     'Submitter or sender of this transaction.'
     receiver: PartyIdName | None = Field(default=None, description='Receiver of this transaction.')
     'Receiver of this transaction.'
