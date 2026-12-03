@@ -500,12 +500,20 @@ class ConversionClient:
             )
 
 
+ClaimGenerationRequest = EdiGenClaimRequest | dict[str, Any]
+
+
+PaymentGenerationRequest = EdiGenPaymentRequest | dict[str, Any]
+
+
 class GenerationClient:
     """835 and 837 EDI generation operations.
 
     Instances are available through ``EdiConverterClient.generation``.
     Request bodies may be SDK Pydantic models or dictionaries that match the
-    corresponding API request schema.
+    corresponding API request schema. In a request list, supply interchangeControl,
+    functionalGroup, or transaction before the claims or payments to start a new
+    ISA, GS, or ST envelope. Omit a control to continue its open envelope.
     """
 
     def __init__(self, client: EdiConverterClient):
@@ -513,7 +521,7 @@ class GenerationClient:
 
     def generate_837(
         self,
-        request: EdiGenClaimRequest | dict[str, Any],
+        request: ClaimGenerationRequest | list[ClaimGenerationRequest],
         *,
         fail_on_validation_errors: bool | None = None,
         file_name: str | None = None,
@@ -522,7 +530,7 @@ class GenerationClient:
 
         Args:
             request: Claim-generation request as an ``EdiGenClaimRequest`` or a
-                dictionary matching that model.
+                matching dictionary, or an ordered list of either.
             fail_on_validation_errors: Ask the API to return HTTP 417 instead of
                 EDI when validation issues are found.
             file_name: Logical file name used in validation issues and errors.
@@ -547,7 +555,7 @@ class GenerationClient:
 
     def generate_837_response(
         self,
-        request: EdiGenClaimRequest | dict[str, Any],
+        request: ClaimGenerationRequest | list[ClaimGenerationRequest],
         *,
         fail_on_validation_errors: bool | None = None,
         file_name: str | None = None,
@@ -560,7 +568,7 @@ class GenerationClient:
 
         Args:
             request: Claim-generation request as an ``EdiGenClaimRequest`` or a
-                dictionary matching that model.
+                matching dictionary, or an ordered list of either.
             fail_on_validation_errors: Ask the API to return HTTP 417 instead of
                 EDI when validation issues are found.
             file_name: Logical file name used in validation issues and errors.
@@ -586,7 +594,7 @@ class GenerationClient:
 
     def validate_837(
         self,
-        request: EdiGenClaimRequest | dict[str, Any],
+        request: ClaimGenerationRequest | list[ClaimGenerationRequest],
         *,
         file_name: str | None = None,
     ) -> list[ValidationIssue]:
@@ -594,7 +602,7 @@ class GenerationClient:
 
         Args:
             request: Claim-generation request as an ``EdiGenClaimRequest`` or a
-                dictionary matching that model.
+                matching dictionary, or an ordered list of either.
             file_name: Logical file name used in validation issues and errors.
 
         Returns:
@@ -615,7 +623,7 @@ class GenerationClient:
 
     def generate_835(
         self,
-        request: EdiGenPaymentRequest | dict[str, Any],
+        request: PaymentGenerationRequest | list[PaymentGenerationRequest],
         *,
         fail_on_validation_errors: bool | None = None,
         file_name: str | None = None,
@@ -624,7 +632,7 @@ class GenerationClient:
 
         Args:
             request: Payment-generation request as an
-                ``EdiGenPaymentRequest`` or a dictionary matching that model.
+                ``EdiGenPaymentRequest`` or a matching dictionary, or an ordered list of either.
             fail_on_validation_errors: Ask the API to return HTTP 417 instead of
                 EDI when validation issues are found.
             file_name: Logical file name used in validation issues and errors.
@@ -649,7 +657,7 @@ class GenerationClient:
 
     def generate_835_response(
         self,
-        request: EdiGenPaymentRequest | dict[str, Any],
+        request: PaymentGenerationRequest | list[PaymentGenerationRequest],
         *,
         fail_on_validation_errors: bool | None = None,
         file_name: str | None = None,
@@ -662,7 +670,7 @@ class GenerationClient:
 
         Args:
             request: Payment-generation request as an
-                ``EdiGenPaymentRequest`` or a dictionary matching that model.
+                ``EdiGenPaymentRequest`` or a matching dictionary, or an ordered list of either.
             fail_on_validation_errors: Ask the API to return HTTP 417 instead of
                 EDI when validation issues are found.
             file_name: Logical file name used in validation issues and errors.
@@ -688,7 +696,7 @@ class GenerationClient:
 
     def validate_835(
         self,
-        request: EdiGenPaymentRequest | dict[str, Any],
+        request: PaymentGenerationRequest | list[PaymentGenerationRequest],
         *,
         file_name: str | None = None,
     ) -> list[ValidationIssue]:
@@ -696,7 +704,7 @@ class GenerationClient:
 
         Args:
             request: Payment-generation request as an
-                ``EdiGenPaymentRequest`` or a dictionary matching that model.
+                ``EdiGenPaymentRequest`` or a matching dictionary, or an ordered list of either.
             file_name: Logical file name used in validation issues and errors.
 
         Returns:
@@ -995,6 +1003,8 @@ def _clean_params(params: dict[str, Any] | None) -> dict[str, Any] | None:
 
 
 def _request_json(request: Any) -> Any:
+    if isinstance(request, list):
+        return [_request_json(item) for item in request]
     if hasattr(request, "model_dump"):
         return request.model_dump(by_alias=True, exclude_none=True, mode="json")
     return request

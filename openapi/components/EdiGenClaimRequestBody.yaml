@@ -1,0 +1,12 @@
+description: >-
+  The canonical format is an array of request objects processed in order.
+  A single request object is also supported. In each object, put any control
+  fields before the claims array. Supply interchangeControl, functionalGroup,
+  or transaction to start a new ISA, GS, or ST envelope, respectively.
+  Omit controls when continuing within the corresponding open envelope.
+oneOf:
+  - title: Array of claim requests
+    type: array
+    items:
+      $ref: ./schemas/model/EdiGenClaimRequest.yaml
+  - $ref: ./schemas/model/EdiGenClaimRequest.yaml
