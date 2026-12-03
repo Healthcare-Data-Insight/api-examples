@@ -1,4 +1,4 @@
-"""Convert a 277CA claim acknowledgment and inspect batch, claim, and service-line statuses."""
+"""Convert a 277X214 (277CA) claim acknowledgment and inspect batch, claim, and service-line statuses."""
 
 from pathlib import Path
 

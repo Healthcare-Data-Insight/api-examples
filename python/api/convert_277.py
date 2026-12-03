@@ -1,8 +1,9 @@
 import requests
+
 import env
 
 """
-Parses a 277 EDI file. The response contains EDI segment hierarchy matching the X12 spec.
+Parses a 277X212 EDI file. The response contains EDI segment hierarchy matching the X12 spec.
 Each segment has a unique name, which is a key in the json dict
 Most loops are lists.
 """
