@@ -141,7 +141,7 @@ These scripts use `/edi/csv` and demonstrate:
 ### Raw Parse Examples
 
 - `convert_271.py`: parses a 271 eligibility response into hierarchical segment JSON.
-- `convert_277.py`: parses a 277 claim status response and walks payer/provider/patient status loops.
+- `convert_277X212.py`: parses a 277 claim status response and walks payer/provider/patient status loops.
 - `parse_in_mem_837.py`: calls the deprecated `/edi/parse` endpoint for a small 837 file.
 - `parse_edi_277_from_users.py`: older `/edi/parse` example against a user-supplied 277 sample.
 
