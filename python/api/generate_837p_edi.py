@@ -119,7 +119,7 @@ def main() -> None:
     request = build_request()
     client = EdiConverterClient(base_url=env.api_url)
     try:
-        edi_text = client.generation.generate_837(request)
+        edi_text = client.generation.generate_837(request, fail_on_validation_errors=True)
     except EdiGenerationValidationError as exc:
         print("Validation issues:")
         for issue in exc.validation_issues:
