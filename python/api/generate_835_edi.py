@@ -133,17 +133,12 @@ def main() -> None:
     request = build_request()
     client = EdiConverterClient(base_url=env.api_url)
     try:
-        edi_text = client.generation.generate_835(request)
+        edi_text = client.generation.generate_835(request, fail_on_validation_errors=True)
     except EdiGenerationValidationError as exc:
         print("Validation issues:")
         for issue in exc.validation_issues:
             print(issue)
         return
-
-    if not edi_text.startswith("ISA*00*"):
-        raise RuntimeError(
-            'Unexpected response body: generated EDI did not start with "ISA*00*".'
-        )
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(edi_text)

@@ -126,13 +126,9 @@ def main() -> None:
             print(issue)
         return
 
-    if not edi_text.startswith("ISA*00*"):
-        raise RuntimeError(
-            'Unexpected response body: generated EDI did not start with "ISA*00*".'
-        )
-
     print("Generated EDI:")
     print(edi_text)
+
 
 if __name__ == "__main__":
     main()
