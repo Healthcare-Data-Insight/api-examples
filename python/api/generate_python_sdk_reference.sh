@@ -26,11 +26,12 @@ mkdir -p "$(dirname "$OUTPUT_FILE")"
 {
     cat <<'EOF'
 ---
-title: "Python SDK API Reference (2.15)"
-description: "Python API reference for version 2.15 of the EDI Converter SDK, including client configuration, conversion, generation, validation, application information, and error handling."
+title: "Python SDK API Reference (2.16)"
+description: "Python API reference for version 2.16 of the EDI Converter SDK, including client configuration, conversion, generation, validation, application information, and error handling."
 keywords: [edi converter python sdk, python edi api, x12 python sdk, edi conversion python, edi generation python, edi validation python]
 slug: python-sdk
 aliases:
+  - /docs/ediconvert-api/python-sdk-2.16/
   - /docs/ediconvert-api/python-sdk-2.15/
 menu:
   docs:
@@ -51,6 +52,16 @@ pip install --upgrade ediconvert-sdk
 
 The `EdiConverterClient` provides grouped clients for EDI conversion, generation, validation, and application information. See the [EDI Converter API reference](/docs/ediconvert-api/reference/) for the underlying HTTP endpoints and schemas.
 
+### Runnable Examples
+
+Browse the [Python SDK examples on GitHub](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api) or start with a transaction below.
+
+| Task | Python examples |
+| --- | --- |
+| Convert EDI to typed models | Read [837 claims](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/convert_837.py), inspect [835 payments and provider adjustments](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/convert_835.py), or follow [277CA acknowledgments](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/convert_277CA.py) down to individual service lines. |
+| Generate EDI from Python models | Build an [835 payment](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/generate_835_edi.py) or an [837P claim](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/generate_837p_edi.py), validate the request, and save the generated EDI. |
+| Generate multiple transactions in one file | Build [two 837P transactions](https://github.com/Healthcare-Data-Insight/api-examples/tree/main/python/api/generate_837p_multi_tran.py) in one functional group by passing an ordered list of requests to `generate_837()`. |
+
 ## Python Object Model
 
 The SDK includes the generated `edi_model` package. Its Pydantic models represent claims, payments, member coverage, validation issues, EDI generation requests, and the supporting objects nested within them. The models are generated from the same OpenAPI schemas used by the API, so this reference does not duplicate every model class and field. See the [JSON schema documentation](/docs/schemas/) for field definitions, descriptions, examples, and mappings to X12 EDI segments and elements.
@@ -59,10 +70,9 @@ Model attributes use Python `snake_case` names, while aliases map them to the AP
 
 ### General Usage Pattern
 
-Conversion streams can contain different business-object types as well as warnings, errors, and validation issues. Inspect `objectType` before selecting the model class:
+Use `iter_conversion_objects()` for NDJSON responses. It yields each business object's type and decoded data, prints warnings and validation issues, and raises `EdiConverterError` for an error record. For an already decoded dictionary, use `resolve_conversion_type()`.
 
 ```python
-
 from edi_model.all_classes import Payment, ProviderAdjustment
 from edi_model.enums import ObjectType
 from ediconvert_sdk import EdiConverterClient, iter_conversion_objects
