@@ -129,24 +129,24 @@ def build_request() -> EdiGenPaymentRequest:
     )
 
 
-def main() -> None:
+def main() -> int:
     request = build_request()
-    client = EdiConverterClient(base_url=env.api_url)
-    try:
-        edi_text = client.generation.generate_835(request, fail_on_validation_errors=True)
-    except EdiGenerationValidationError as exc:
-        print("Validation issues:")
-        for issue in exc.validation_issues:
-            print(issue)
-        return
+    with EdiConverterClient(base_url=env.api_url) as client:
+        try:
+            edi_text = client.generation.generate_835(request, fail_on_validation_errors=True)
+        except EdiGenerationValidationError as exc:
+            print("Validation issues:")
+            for issue in exc.validation_issues:
+                print(issue)
+            return 1
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(edi_text)
-
+    OUTPUT_FILE.write_text(edi_text, encoding="utf-8")
     print("Generated EDI:")
     print(edi_text)
     print(f"Saved generated EDI to {OUTPUT_FILE}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

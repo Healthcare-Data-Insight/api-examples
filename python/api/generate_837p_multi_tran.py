@@ -1,6 +1,7 @@
 """Build three professional claims and generate two transactions in one 837P file."""
 
 from datetime import date
+from pathlib import Path
 
 import env
 from edi_model.all_classes import (
@@ -9,7 +10,9 @@ from edi_model.all_classes import (
     Provider, Subscriber, Transaction837,
 )
 from edi_model.enums import ContactType, TransactionType
-from ediconvert_sdk import EdiConverterClient
+from ediconvert_sdk import EdiConverterClient, EdiGenerationValidationError
+
+OUTPUT_FILE = Path(__file__).parent / "out" / "837p-multi-tran-generated.edi"
 
 
 def build_transaction(identifier: str, created: date) -> Transaction837:
@@ -131,6 +134,24 @@ def build_requests() -> list[EdiGenClaimRequest]:
     return [first, second]
 
 
-if __name__ == "__main__":
+def main() -> int:
+    requests = build_requests()
     with EdiConverterClient(base_url=env.api_url) as client:
-        print(client.generation.generate_837(build_requests(), fail_on_validation_errors=True))
+        try:
+            edi_text = client.generation.generate_837(requests, fail_on_validation_errors=True)
+        except EdiGenerationValidationError as exc:
+            print("Validation issues:")
+            for issue in exc.validation_issues:
+                print(issue)
+            return 1
+
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(edi_text, encoding="utf-8")
+    print("Generated EDI:")
+    print(edi_text)
+    print(f"Saved generated EDI to {OUTPUT_FILE}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
