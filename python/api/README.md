@@ -1,6 +1,6 @@
 # Python API Examples
 
-This directory contains Python examples for working with the EDI Converter API through the published `ediconvert-sdk` package, plus Viewer-style search/upload examples for a local API instance.
+These examples use the EDI Converter Python SDK 2.16.1. See the [Python SDK reference](https://datainsight.health/docs/ediconvert-api/python-sdk/) for client configuration, method signatures, and response handling. The `viewer/` directory also contains search and upload examples for a local API instance.
 
 The scripts are intentionally simple. They show how to:
 
@@ -19,7 +19,7 @@ The scripts are intentionally simple. They show how to:
 - `convert_*.py`: object model examples for converting or parsing EDI files.
 - `convert_*_dict.py`: raw JSON dictionary versions of selected conversion examples.
 - `src/edi_model/`: generated Pydantic object model classes used by the model-based examples.
-- `out/`: output directory used by CSV streaming examples.
+- `out/`: output directory for streamed CSV and generated EDI files.
 
 ## Installation
 
@@ -104,7 +104,8 @@ Use the object model examples first. Use the `_dict` examples only when you spec
 - `convert_837_single_file.py`: converts one 837 file and validates the response as a `ProfClaim` object.
 - `convert_835.py`: converts 835 files to NDJSON and validates claim payments and provider-level adjustments as object model classes.
 - `convert_834.py`: converts 834 enrollment files and validates member coverage objects.
-- `generate_837p_edi.py`: builds an `EdiGenClaimRequest` with object model classes and generates 837P EDI.
+- [convert_277CA.py](convert_277CA.py) reads a 277CA claim acknowledgment and walks batch, claim, and service-line statuses.
+- [convert_278.py](convert_278.py) converts a 278 request and response into `HealthcareReview` objects and follows patient events to procedures and review decisions.
 - `validate_835.py`: validates an 835 file with known issues and prints both JSON-model and text reports.
 - `transform_837p.py`: converts an existing 837P claim into an object model request and posts it back to the generator endpoint.
 
@@ -112,10 +113,18 @@ These scripts use `/edi/json`, `/edi/gen/837`, `/edi/gen/835`, `/edi/validate`, 
 
 - multipart upload for multiple files
 - direct streaming of a single file
-- NDJSON processing with `response.iter_lines()`
+- NDJSON processing with `iter_conversion_objects(response)`, which yields object types and decoded records
 - object model validation with generated Pydantic classes
-- parser warning/error handling via `objectType`
+- diagnostic handling with `resolve_conversion_type(obj)` for already decoded records
 - validation issue handling through `ValidationIssue` objects and text output
+
+### EDI Generation
+
+- [generate_835_edi.py](generate_835_edi.py) builds a payment and generates an 835.
+- [generate_837p_edi.py](generate_837p_edi.py) builds a professional claim and generates an 837P.
+- [generate_837p_multi_tran.py](generate_837p_multi_tran.py) builds three claims in Python and passes two `EdiGenClaimRequest` objects to `generate_837()`. The second request opens a new transaction within the same interchange and functional group.
+
+All three scripts request validation, print any validation issues, and save successful output under `out/`.
 
 ### Raw JSON Dictionary Conversion
 
@@ -169,6 +178,8 @@ Run a conversion example:
 python convert_837.py
 python convert_835.py
 python convert_834.py
+python convert_277CA.py
+python convert_278.py
 ```
 
 Run a CSV example:
@@ -188,6 +199,7 @@ Generate 837P EDI from object model classes:
 
 ```bash
 python generate_837p_edi.py
+python generate_837p_multi_tran.py
 ```
 
 Build, install, and test the SDK locally:
