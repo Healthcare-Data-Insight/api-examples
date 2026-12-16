@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac751fd84853fa5df7d0b",
+  "id" : "6b22e3e70b557aa2e3ed6477",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
@@ -104,6 +104,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -115,7 +116,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7ce8",
+    "id" : "6b22e3e70b557aa2e3ed6454",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",

@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6a46b4715a4983f985c8f8fb",
+  "id" : "6b22e3cae6c53514250acf6c",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26403774",
   "chargeAmount" : 150.00,
@@ -104,6 +104,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -113,6 +114,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -122,6 +124,7 @@
       },
       "amount" : 15.00
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "26",
       "reason" : {
@@ -138,9 +141,11 @@
     "assignmentCertificationIndicator" : "Y",
     "patientSignatureSourceCode" : "P",
     "releaseOfInformationCode" : "Y",
+    "paymentDate" : "2019-03-10",
     "payerPriorAuthorizationNumber" : "OtherPayerPriorAuthNum",
     "payerReferralNumber" : "OtherPayerReferralNum",
     "payerPredeterminationOfBenefitsIdentifier" : "OtherPayerPredeterminationOfBenefitsID",
+    "payerClaimAdjustmentIndicator" : "Y",
     "payerClaimControlNumber" : "OtherPayerClaimControlNum",
     "payer" : {
       "entityRole" : "PAYER",
@@ -475,24 +480,12 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 2,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "ADA",
         "code" : "D0330",
-        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE",
-        "fullDesc" : "panoramic radiographic image",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "I",
-          "desc" : "Imaging"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "IS",
-          "desc" : "Standard X-ray"
-        } ]
+        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -502,6 +495,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -511,6 +505,7 @@
         },
         "amount" : 15.00
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "26",
         "reason" : {
@@ -521,6 +516,7 @@
         "amount" : 55.00,
         "quantity" : 1
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "90",
         "reason" : {
@@ -538,24 +534,12 @@
       "unitCount" : 1.00,
       "bundledOrUnbundledLineNumber" : 1,
       "procedure" : {
-        "type" : "PROCEDURE",
         "subType" : "ADA",
         "code" : "D0330",
-        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE",
-        "fullDesc" : "panoramic radiographic image",
-        "categories" : [ {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_CATEGORY",
-          "code" : "I",
-          "desc" : "Imaging"
-        }, {
-          "type" : "RBCS_TAXONOMY",
-          "subType" : "RBCS_SUB_CATEGORY",
-          "code" : "IS",
-          "desc" : "Standard X-ray"
-        } ]
+        "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -565,6 +549,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -607,7 +592,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6a46b4715a4983f985c8f863",
+    "id" : "6b22e3cae6c53514250aced4",
     "controlNumber" : "3456",
     "transactionType" : "DENTAL",
     "hierarchicalStructureCode" : "0019",
@@ -621,7 +606,7 @@
     "fileInfo" : {
       "name" : "837D-all-fields.dat",
       "url" : "file:/edi-samples/edi_files/837/837D-all-fields.dat",
-      "lastModifiedDateTime" : "2026-07-02T12:39:02.592-04:00"
+      "lastModifiedDateTime" : "2026-08-24T09:55:04.098-04:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",

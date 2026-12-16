@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b0f0a792fbf89c16652b6de",
+  "id" : "6b22e36215044f8b6750bbc2",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -171,7 +171,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a792fbf89c16652b6ae",
+    "id" : "6b22e36215044f8b6750bb92",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

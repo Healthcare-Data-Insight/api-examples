@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac751fd84853fa5df7cae",
+  "id" : "6b22e3e70b557aa2e3ed641a",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "7722337",
   "chargeAmount" : 226.00,
@@ -126,6 +126,7 @@
     } ]
   },
   "adjustments" : [ {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "197",
     "reason" : {
@@ -136,6 +137,7 @@
     "amount" : 2000.00,
     "quantity" : 1
   }, {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "45",
     "reason" : {
@@ -145,6 +147,7 @@
     },
     "amount" : 30000.00
   }, {
+    "groupCode" : "PR",
     "group" : "PATIENT_RESPONSIBILITY",
     "reasonCode" : "132",
     "reason" : {
@@ -229,6 +232,7 @@
       } ]
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -285,6 +289,7 @@
       "desc" : "INTRAORAL - PERIAPICAL FIRST RADIOGRAPHIC IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -309,6 +314,7 @@
       "desc" : "INTRAORAL - PERIAPICAL EACH ADD RADIOGRAPH IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -333,6 +339,7 @@
       "desc" : "BITEWINGS - FOUR RADIOGRAPHIC IMAGES"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -362,6 +369,7 @@
       "desc" : "PROPHYLAXIS - ADULT"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -371,6 +379,7 @@
       },
       "amount" : 24.00
     }, {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "3",
       "reason" : {
@@ -380,6 +389,7 @@
       },
       "amount" : 25.00
     }, {
+      "groupCode" : "OA",
       "group" : "OTHER",
       "reasonCode" : "131",
       "reason" : {
@@ -391,7 +401,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7c5b",
+    "id" : "6b22e3e70b557aa2e3ed63c7",
     "controlNumber" : "35681",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",

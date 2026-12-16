@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b0f0a792fbf89c16652b9bf",
+  "id" : "6b22e36215044f8b6750bea3",
   "objectType" : "CLAIM",
   "patientControlNumber" : "36463774",
   "chargeAmount" : 100.00,
@@ -109,6 +109,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "26",
       "reason" : {
@@ -119,6 +120,7 @@
       "amount" : 55.00,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "90",
       "reason" : {
@@ -129,6 +131,7 @@
       "amount" : 65.55,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "70",
       "reason" : {
@@ -139,6 +142,7 @@
       "amount" : 73.03,
       "quantity" : 2
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "20",
       "reason" : {
@@ -149,6 +153,7 @@
       "amount" : 85.15,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "102",
       "reason" : {
@@ -159,6 +164,7 @@
       "amount" : 99.99,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "4",
       "reason" : {
@@ -169,6 +175,7 @@
       "amount" : 102.22,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -179,6 +186,7 @@
       "amount" : 25.00,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "3",
       "reason" : {
@@ -189,6 +197,7 @@
       "amount" : 25.55,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -199,6 +208,7 @@
       "amount" : 33.03,
       "quantity" : 2
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "75",
       "reason" : {
@@ -209,6 +219,7 @@
       "amount" : 45.15,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "22",
       "reason" : {
@@ -219,6 +230,7 @@
       "amount" : 59.99,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -229,6 +241,7 @@
       "amount" : 62.22,
       "quantity" : 1
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -238,6 +251,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -807,6 +821,7 @@
         "desc" : "Uric acid; blood"
       },
       "adjustments" : [ {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "26",
         "reason" : {
@@ -817,6 +832,7 @@
         "amount" : 55.00,
         "quantity" : 1
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "90",
         "reason" : {
@@ -826,6 +842,7 @@
         },
         "amount" : 65.55
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -835,6 +852,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -856,7 +874,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a792fbf89c16652b8fe",
+    "id" : "6b22e36215044f8b6750bde2",
     "controlNumber" : "0031",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

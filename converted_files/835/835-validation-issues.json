@@ -26,7 +26,7 @@
   "message" : "Required segment PER (payer_technical_contact_information) is missing in loop 1000A"
 }
 , {
-  "id" : "6a32cb6097613a0e499049cc",
+  "id" : "6b22e42a3ff2d9fcc28cf107",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 700.00,
@@ -111,6 +111,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "XX",
       "reason" : {
@@ -193,7 +194,7 @@
     "message" : "Unknown segment 'XX' for the transaction set 835"
   } ],
   "transaction" : {
-    "id" : "6a32cb6097613a0e499049ab",
+    "id" : "6b22e42a3ff2d9fcc28cf0e6",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -208,8 +209,7 @@
     "fileInfo" : {
       "name" : "835-validation-issues.edi",
       "url" : "file:/edi-samples/edi_files/835/835-validation-issues.edi",
-      "lastModifiedDateTime" : "2026-05-17T10:06:32.63-04:00",
-      "fileType" : "EDI"
+      "lastModifiedDateTime" : "2026-08-24T09:55:04.098-04:00"
     }
   }
 }

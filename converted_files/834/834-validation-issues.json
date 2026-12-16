@@ -15,7 +15,7 @@
   "message" : "Required element is missing"
 }
 , {
-  "id" : "6a32cb6097613a0e49904a2a",
+  "id" : "6b22e42a3ff2d9fcc28cf165",
   "objectType" : "MEMBER_COVERAGE",
   "masterPolicyNumber" : "ABCD012354",
   "sponsor" : {
@@ -84,7 +84,7 @@
     "message" : "Required segment REF (subscriber_identifier) is missing in loop 2000"
   } ],
   "transaction" : {
-    "id" : "6a32cb6097613a0e49904a22",
+    "id" : "6b22e42a3ff2d9fcc28cf15d",
     "controlNumber" : "12345",
     "transactionType" : "MEMBER_COVERAGE",
     "purposeCode" : "00",
@@ -96,8 +96,7 @@
     "fileInfo" : {
       "name" : "834-validation-issues.edi",
       "url" : "file:/edi-samples/edi_files/834/834-validation-issues.edi",
-      "lastModifiedDateTime" : "2026-05-13T14:35:50.542-04:00",
-      "fileType" : "EDI"
+      "lastModifiedDateTime" : "2026-08-24T09:55:04.096-04:00"
     },
     "creationDateTime" : "2002-06-01T12:00:00"
   }

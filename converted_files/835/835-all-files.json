@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac750fd84853fa5df7044",
+  "id" : "6b22e3e50b557aa2e3ed57b0",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 700.00,
@@ -85,6 +85,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "XX",
       "reason" : {
@@ -95,7 +96,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df7024",
+    "id" : "6b22e3e50b557aa2e3ed5790",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -115,7 +116,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df705e",
+  "id" : "6b22e3e50b557aa2e3ed57ca",
   "objectType" : "PROVIDER_ADJUSTMENT",
   "providerIdentifier" : "PAYEE_ID1",
   "fiscalPeriodDate" : "2024-12-31",
@@ -192,7 +193,7 @@
     } ]
   },
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df704b",
+    "id" : "6b22e3e50b557aa2e3ed57b7",
     "controlNumber" : "0001",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -214,7 +215,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df7065",
+  "id" : "6b22e3e50b557aa2e3ed57d1",
   "objectType" : "PROVIDER_ADJUSTMENT",
   "providerIdentifier" : "PAYEE_ID99",
   "fiscalPeriodDate" : "2024-12-31",
@@ -291,7 +292,7 @@
     } ]
   },
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df704b",
+    "id" : "6b22e3e50b557aa2e3ed57b7",
     "controlNumber" : "0001",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -313,7 +314,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df70ae",
+  "id" : "6b22e3e50b557aa2e3ed581a",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
@@ -417,6 +418,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -428,7 +430,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df706b",
+    "id" : "6b22e3e50b557aa2e3ed57d7",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -455,7 +457,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df708c",
+  "id" : "6b22e3e50b557aa2e3ed57f8",
   "objectType" : "PROVIDER_ADJUSTMENT",
   "providerIdentifier" : "PAYEE_ID2",
   "fiscalPeriodDate" : "2023-12-31",
@@ -524,7 +526,7 @@
     } ]
   },
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df706b",
+    "id" : "6b22e3e50b557aa2e3ed57d7",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -551,7 +553,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df70a5",
+  "id" : "6b22e3e50b557aa2e3ed5811",
   "objectType" : "PROVIDER_ADJUSTMENT",
   "providerIdentifier" : "PAYEE_ID3",
   "fiscalPeriodDate" : "2022-12-31",
@@ -620,7 +622,7 @@
     } ]
   },
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df7092",
+    "id" : "6b22e3e50b557aa2e3ed57fe",
     "controlNumber" : "0003",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -642,7 +644,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df70e1",
+  "id" : "6b22e3e50b557aa2e3ed584d",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "PATACCT",
   "chargeAmount" : 400.00,
@@ -762,6 +764,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "45",
       "reason" : {
@@ -781,6 +784,7 @@
       "code" : "85003"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "204",
       "reason" : {
@@ -801,6 +805,7 @@
       "desc" : "Collection of venous blood by venipuncture"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "97",
       "reason" : {
@@ -812,7 +817,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df70b5",
+    "id" : "6b22e3e50b557aa2e3ed5821",
     "controlNumber" : "10060875",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-08-27",
@@ -833,7 +838,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df710f",
+  "id" : "6b22e3e50b557aa2e3ed587b",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "PATACCT",
   "chargeAmount" : 40000.00,
@@ -934,6 +939,7 @@
     }
   },
   "adjustments" : [ {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "197",
     "reason" : {
@@ -944,6 +950,7 @@
     "amount" : 2000.00,
     "quantity" : 1
   }, {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "45",
     "reason" : {
@@ -965,7 +972,7 @@
   } ],
   "serviceLines" : [ ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df70e8",
+    "id" : "6b22e3e50b557aa2e3ed5854",
     "controlNumber" : "10060875",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-08-27",
@@ -986,7 +993,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df7169",
+  "id" : "6b22e3e50b557aa2e3ed58d5",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "7722337",
   "chargeAmount" : 226.00,
@@ -1112,6 +1119,7 @@
     } ]
   },
   "adjustments" : [ {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "197",
     "reason" : {
@@ -1122,6 +1130,7 @@
     "amount" : 2000.00,
     "quantity" : 1
   }, {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "45",
     "reason" : {
@@ -1131,6 +1140,7 @@
     },
     "amount" : 30000.00
   }, {
+    "groupCode" : "PR",
     "group" : "PATIENT_RESPONSIBILITY",
     "reasonCode" : "132",
     "reason" : {
@@ -1215,6 +1225,7 @@
       } ]
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -1271,6 +1282,7 @@
       "desc" : "INTRAORAL - PERIAPICAL FIRST RADIOGRAPHIC IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -1295,6 +1307,7 @@
       "desc" : "INTRAORAL - PERIAPICAL EACH ADD RADIOGRAPH IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -1319,6 +1332,7 @@
       "desc" : "BITEWINGS - FOUR RADIOGRAPHIC IMAGES"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -1348,6 +1362,7 @@
       "desc" : "PROPHYLAXIS - ADULT"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -1357,6 +1372,7 @@
       },
       "amount" : 24.00
     }, {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "3",
       "reason" : {
@@ -1366,6 +1382,7 @@
       },
       "amount" : 25.00
     }, {
+      "groupCode" : "OA",
       "group" : "OTHER",
       "reasonCode" : "131",
       "reason" : {
@@ -1377,7 +1394,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df7116",
+    "id" : "6b22e3e50b557aa2e3ed5882",
     "controlNumber" : "35681",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",
@@ -1405,7 +1422,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df719b",
+  "id" : "6b22e3e50b557aa2e3ed5907",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
@@ -1492,6 +1509,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -1503,7 +1521,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df7170",
+    "id" : "6b22e3e50b557aa2e3ed58dc",
     "controlNumber" : "112233",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",
@@ -1529,7 +1547,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df719c",
+  "id" : "6b22e3e50b557aa2e3ed5908",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "8765432112",
   "chargeAmount" : 1200.00,
@@ -1615,6 +1633,7 @@
       "code" : "93555"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -1626,7 +1645,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df7170",
+    "id" : "6b22e3e50b557aa2e3ed58dc",
     "controlNumber" : "112233",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",
@@ -1652,7 +1671,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df71c6",
+  "id" : "6b22e3e50b557aa2e3ed5932",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
@@ -1756,6 +1775,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -1767,7 +1787,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df71a3",
+    "id" : "6b22e3e50b557aa2e3ed590f",
     "controlNumber" : "0002",
     "transactionType" : "PAYMENT",
     "productionDate" : "2024-12-23",
@@ -1789,7 +1809,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df71f5",
+  "id" : "6b22e3e50b557aa2e3ed5961",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "PATACCT",
   "chargeAmount" : 150.00,
@@ -1905,6 +1925,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
     },
     "adjustments" : [ {
+      "groupCode" : "OA",
       "group" : "OTHER",
       "reasonCode" : "252",
       "reason" : {
@@ -1927,7 +1948,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df71cd",
+    "id" : "6b22e3e50b557aa2e3ed5939",
     "controlNumber" : "10060875",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-08-27",
@@ -1948,7 +1969,7 @@
   }
 }
 , {
-  "id" : "6aaac750fd84853fa5df7257",
+  "id" : "6b22e3e50b557aa2e3ed59c3",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "7722337",
   "chargeAmount" : 384.00,
@@ -2104,6 +2125,7 @@
     } ]
   },
   "adjustments" : [ {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "197",
     "reason" : {
@@ -2114,6 +2136,7 @@
     "amount" : 2000.00,
     "quantity" : 1
   }, {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "45",
     "reason" : {
@@ -2123,6 +2146,7 @@
     },
     "amount" : 30000.00
   }, {
+    "groupCode" : "PR",
     "group" : "PATIENT_RESPONSIBILITY",
     "reasonCode" : "132",
     "reason" : {
@@ -2221,6 +2245,7 @@
       } ]
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -2277,6 +2302,7 @@
       "desc" : "INTRAORAL - PERIAPICAL FIRST RADIOGRAPHIC IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -2301,6 +2327,7 @@
       "desc" : "INTRAORAL - PERIAPICAL EACH ADD RADIOGRAPH IMAGE"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -2325,6 +2352,7 @@
       "desc" : "BITEWINGS - FOUR RADIOGRAPHIC IMAGES"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -2370,6 +2398,7 @@
       "desc" : "PROPHYLAXIS - ADULT"
     },
     "adjustments" : [ {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "131",
       "reason" : {
@@ -2379,6 +2408,7 @@
       },
       "amount" : 24.00
     }, {
+      "groupCode" : "CO",
       "group" : "CONTRACTUAL",
       "reasonCode" : "3",
       "reason" : {
@@ -2388,6 +2418,7 @@
       },
       "amount" : 25.00
     }, {
+      "groupCode" : "OA",
       "group" : "OTHER",
       "reasonCode" : "131",
       "reason" : {
@@ -2417,7 +2448,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6aaac750fd84853fa5df71fc",
+    "id" : "6b22e3e50b557aa2e3ed5968",
     "controlNumber" : "35681",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",

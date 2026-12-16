@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac751fd84853fa5df7ce0",
+  "id" : "6b22e3e70b557aa2e3ed644c",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
@@ -87,6 +87,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -98,7 +99,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7cb5",
+    "id" : "6b22e3e70b557aa2e3ed6421",
     "controlNumber" : "112233",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",
@@ -124,7 +125,7 @@
   }
 }
 , {
-  "id" : "6aaac751fd84853fa5df7ce1",
+  "id" : "6b22e3e70b557aa2e3ed644d",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "8765432112",
   "chargeAmount" : 1200.00,
@@ -210,6 +211,7 @@
       "code" : "93555"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -221,7 +223,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7cb5",
+    "id" : "6b22e3e70b557aa2e3ed6421",
     "controlNumber" : "112233",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-03-14",

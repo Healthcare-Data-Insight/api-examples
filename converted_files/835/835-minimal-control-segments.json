@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6a41a2f8eeb7b2414b3a30c7",
+  "id" : "6b22e3bd854264be3c279fd7",
   "objectType" : "INTERCHANGE_CONTROL",
   "elementSeparator" : "*",
   "segmentTerminator" : "~",
@@ -23,11 +23,11 @@
   "fileInfo" : {
     "name" : "835-minimal.dat",
     "url" : "file:/edi-samples/edi_files/835/835-minimal.dat",
-    "lastModifiedDateTime" : "2026-06-27T09:24:51.832-04:00"
+    "lastModifiedDateTime" : "2026-08-24T09:55:04.097-04:00"
   }
 }
 , {
-  "id" : "6a41a2f8eeb7b2414b3a30c9",
+  "id" : "6b22e3bd854264be3c279fd9",
   "objectType" : "FUNCTIONAL_GROUP",
   "functionalIdentifierCode" : "HP",
   "senderCode" : "SENDER CODE",
@@ -39,9 +39,9 @@
   "version" : "005010X221A1"
 }
 , {
-  "id" : "6a41a2f8eeb7b2414b3a30cb",
+  "id" : "6b22e3bd854264be3c279fdb",
   "objectType" : "TRANSACTION",
-  "functionalGroupId" : "6a41a2f8eeb7b2414b3a30c9",
+  "functionalGroupId" : "6b22e3bd854264be3c279fd9",
   "controlNumber" : "0002",
   "transactionType" : "PAYMENT",
   "productionDate" : "2024-12-23",
@@ -58,7 +58,7 @@
   "fileInfo" : {
     "name" : "835-minimal.dat",
     "url" : "file:/edi-samples/edi_files/835/835-minimal.dat",
-    "lastModifiedDateTime" : "2026-06-27T09:24:51.832-04:00"
+    "lastModifiedDateTime" : "2026-08-24T09:55:04.097-04:00"
   },
   "sender" : {
     "entityRole" : "PAYER",
@@ -117,9 +117,9 @@
   }
 }
 , {
-  "id" : "6a41a2f8eeb7b2414b3a30ee",
+  "id" : "6b22e3bd854264be3c279ffe",
   "objectType" : "PAYMENT",
-  "transactionId" : "6a41a2f8eeb7b2414b3a30cb",
+  "transactionId" : "6b22e3bd854264be3c279fdb",
   "patientControlNumber" : "5554555444",
   "chargeAmount" : 800.00,
   "paymentAmount" : 500.00,
@@ -222,6 +222,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient that may not require the presence of a physician or other qualified health care professional"
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {

@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac751fd84853fa5df7d3a",
+  "id" : "6b22e3e70b557aa2e3ed64a6",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "PATACCT",
   "chargeAmount" : 150.00,
@@ -116,6 +116,7 @@
       "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
     },
     "adjustments" : [ {
+      "groupCode" : "OA",
       "group" : "OTHER",
       "reasonCode" : "252",
       "reason" : {
@@ -138,7 +139,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7d12",
+    "id" : "6b22e3e70b557aa2e3ed647e",
     "controlNumber" : "10060875",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-08-27",

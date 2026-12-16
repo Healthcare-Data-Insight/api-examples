@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6aaac751fd84853fa5df7c54",
+  "id" : "6b22e3e70b557aa2e3ed63c0",
   "objectType" : "PAYMENT",
   "patientControlNumber" : "PATACCT",
   "chargeAmount" : 40000.00,
@@ -101,6 +101,7 @@
     }
   },
   "adjustments" : [ {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "197",
     "reason" : {
@@ -111,6 +112,7 @@
     "amount" : 2000.00,
     "quantity" : 1
   }, {
+    "groupCode" : "CO",
     "group" : "CONTRACTUAL",
     "reasonCode" : "45",
     "reason" : {
@@ -132,7 +134,7 @@
   } ],
   "serviceLines" : [ ],
   "transaction" : {
-    "id" : "6aaac751fd84853fa5df7c2d",
+    "id" : "6b22e3e70b557aa2e3ed6399",
     "controlNumber" : "10060875",
     "transactionType" : "PAYMENT",
     "productionDate" : "2019-08-27",

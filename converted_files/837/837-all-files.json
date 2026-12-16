@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b0f0a782fbf89c16652a833",
+  "id" : "6b22e35f15044f8b67509c08",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26403774",
   "chargeAmount" : 150.00,
@@ -104,6 +104,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -113,6 +114,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -122,6 +124,7 @@
       },
       "amount" : 15.00
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "26",
       "reason" : {
@@ -482,6 +485,7 @@
         "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -491,6 +495,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -500,6 +505,7 @@
         },
         "amount" : 15.00
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "26",
         "reason" : {
@@ -510,6 +516,7 @@
         "amount" : 55.00,
         "quantity" : 1
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "90",
         "reason" : {
@@ -532,6 +539,7 @@
         "desc" : "PANORAMIC RADIOGRAPHIC IMAGE"
       },
       "adjustments" : [ {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -541,6 +549,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -583,7 +592,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a79b",
+    "id" : "6b22e35f15044f8b67509b70",
     "controlNumber" : "3456",
     "transactionType" : "DENTAL",
     "hierarchicalStructureCode" : "0019",
@@ -625,7 +634,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a87d",
+  "id" : "6b22e35f15044f8b67509c52",
   "objectType" : "CLAIM",
   "patientControlNumber" : "051068",
   "chargeAmount" : 766.50,
@@ -938,7 +947,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a83a",
+    "id" : "6b22e35f15044f8b67509c0f",
     "controlNumber" : "000017712",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -980,7 +989,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a8ae",
+  "id" : "6b22e35f15044f8b67509c83",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26462967",
   "chargeAmount" : 100.00,
@@ -1157,7 +1166,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a882",
+    "id" : "6b22e35f15044f8b67509c57",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -1202,7 +1211,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a94f",
+  "id" : "6b22e35f15044f8b67509d24",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC0002",
   "chargeAmount" : 259.96,
@@ -1311,6 +1320,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "26",
       "reason" : {
@@ -1321,6 +1331,7 @@
       "amount" : 55.00,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "90",
       "reason" : {
@@ -1331,6 +1342,7 @@
       "amount" : 65.55,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "70",
       "reason" : {
@@ -1341,6 +1353,7 @@
       "amount" : 73.03,
       "quantity" : 2
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "20",
       "reason" : {
@@ -1351,6 +1364,7 @@
       "amount" : 85.15,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "102",
       "reason" : {
@@ -1361,6 +1375,7 @@
       "amount" : 99.99,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "4",
       "reason" : {
@@ -1371,6 +1386,7 @@
       "amount" : 102.22,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -1381,6 +1397,7 @@
       "amount" : 25.00,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "3",
       "reason" : {
@@ -1391,6 +1408,7 @@
       "amount" : 25.55,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -1401,6 +1419,7 @@
       "amount" : 33.03,
       "quantity" : 2
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "75",
       "reason" : {
@@ -1411,6 +1430,7 @@
       "amount" : 45.15,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "22",
       "reason" : {
@@ -1421,6 +1441,7 @@
       "amount" : 59.99,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -2214,6 +2235,7 @@
         } ]
       },
       "adjustments" : [ {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "12",
         "reason" : {
@@ -2224,6 +2246,7 @@
         "amount" : 18.00,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "2",
         "reason" : {
@@ -2234,6 +2257,7 @@
         "amount" : 65.55,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "91",
         "reason" : {
@@ -2244,6 +2268,7 @@
         "amount" : 33.03,
         "quantity" : 2
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "3",
         "reason" : {
@@ -2254,6 +2279,7 @@
         "amount" : 55.15,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "161",
         "reason" : {
@@ -2264,6 +2290,7 @@
         "amount" : 99.99,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "130",
         "reason" : {
@@ -2274,6 +2301,7 @@
         "amount" : 82.22,
         "quantity" : 1
       }, {
+        "groupCode" : "PI",
         "group" : "PAYOR_INITIATED",
         "reasonCode" : "1",
         "reason" : {
@@ -2284,6 +2312,7 @@
         "amount" : 6600.00,
         "quantity" : 1
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -2403,6 +2432,7 @@
         } ]
       },
       "adjustments" : [ {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "136",
         "reason" : {
@@ -2413,6 +2443,7 @@
         "amount" : 15.00,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "B4",
         "reason" : {
@@ -2423,6 +2454,7 @@
         "amount" : 95.55,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "186",
         "reason" : {
@@ -2433,6 +2465,7 @@
         "amount" : 73.03,
         "quantity" : 2
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "235",
         "reason" : {
@@ -2443,6 +2476,7 @@
         "amount" : 15.15,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "P29",
         "reason" : {
@@ -2453,6 +2487,7 @@
         "amount" : 39.99,
         "quantity" : 1
       }, {
+        "groupCode" : "OA",
         "group" : "OTHER",
         "reasonCode" : "A0",
         "reason" : {
@@ -2463,6 +2498,7 @@
         "amount" : 92.22,
         "quantity" : 1
       }, {
+        "groupCode" : "PI",
         "group" : "PAYOR_INITIATED",
         "reasonCode" : "1",
         "reason" : {
@@ -2473,6 +2509,7 @@
         "amount" : 3600.00,
         "quantity" : 1
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -2488,7 +2525,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a8b5",
+    "id" : "6b22e35f15044f8b67509c8a",
     "controlNumber" : "00000024",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -2530,7 +2567,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a97b",
+  "id" : "6b22e35f15044f8b67509d50",
   "objectType" : "CLAIM",
   "patientControlNumber" : "125WILL",
   "chargeAmount" : 145.50,
@@ -2644,7 +2681,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a956",
+    "id" : "6b22e35f15044f8b67509d2b",
     "controlNumber" : "3701",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -2686,7 +2723,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a9c3",
+  "id" : "6b22e35f15044f8b67509d98",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -2771,6 +2808,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -2780,6 +2818,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -2924,6 +2963,7 @@
         "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
+        "groupCode" : "CO",
         "group" : "CONTRACTUAL",
         "reasonCode" : "42",
         "reason" : {
@@ -3021,7 +3061,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a97e",
+    "id" : "6b22e35f15044f8b67509d53",
     "controlNumber" : "0024",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3063,7 +3103,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652a9fa",
+  "id" : "6b22e35f15044f8b67509dcf",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -3239,6 +3279,7 @@
         "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
+        "groupCode" : "CO",
         "group" : "CONTRACTUAL",
         "reasonCode" : "45",
         "reason" : {
@@ -3259,7 +3300,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652a9c6",
+    "id" : "6b22e35f15044f8b67509d9b",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3304,7 +3345,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652aa32",
+  "id" : "6b22e35f15044f8b67509e07",
   "objectType" : "CLAIM",
   "patientControlNumber" : "756048Q",
   "chargeAmount" : 89.93,
@@ -3509,7 +3550,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aa01",
+    "id" : "6b22e35f15044f8b67509dd6",
     "controlNumber" : "0021",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -3551,7 +3592,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652aa69",
+  "id" : "6b22e35f15044f8b67509e3e",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -3722,7 +3763,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aa39",
+    "id" : "6b22e35f15044f8b67509e0e",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3767,7 +3808,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652aadd",
+  "id" : "6b22e35f15044f8b67509eb2",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26462967",
   "chargeAmount" : 100.00,
@@ -3944,7 +3985,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aa6c",
+    "id" : "6b22e35f15044f8b67509e41",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -3989,7 +4030,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652aade",
+  "id" : "6b22e35f15044f8b67509eb3",
   "objectType" : "CLAIM",
   "patientControlNumber" : "125WILL",
   "chargeAmount" : 145.50,
@@ -4098,7 +4139,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aa99",
+    "id" : "6b22e35f15044f8b67509e6e",
     "controlNumber" : "3701",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4140,7 +4181,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652aadf",
+  "id" : "6b22e35f15044f8b67509eb4",
   "objectType" : "CLAIM",
   "patientControlNumber" : "153829140",
   "chargeAmount" : 827.00,
@@ -4304,7 +4345,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aaba",
+    "id" : "6b22e35f15044f8b67509e8f",
     "controlNumber" : "0001",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4349,7 +4390,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ab0f",
+  "id" : "6b22e35f15044f8b67509ee4",
   "objectType" : "CLAIM",
   "patientControlNumber" : "756048Q",
   "chargeAmount" : 89.93,
@@ -4554,7 +4595,7 @@
     }
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652aae2",
+    "id" : "6b22e35f15044f8b67509eb7",
     "controlNumber" : "987654",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",
@@ -4596,7 +4637,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ab41",
+  "id" : "6b22e35f15044f8b67509f16",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -4774,7 +4815,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ab12",
+    "id" : "6b22e35f15044f8b67509ee7",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -4819,7 +4860,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ab70",
+  "id" : "6b22e35f15044f8b67509f45",
   "objectType" : "CLAIM",
   "patientControlNumber" : "153829140",
   "chargeAmount" : 1654.00,
@@ -4988,7 +5029,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ab48",
+    "id" : "6b22e35f15044f8b67509f1d",
     "controlNumber" : "0001",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5033,7 +5074,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652abad",
+  "id" : "6b22e35f15044f8b67509f82",
   "objectType" : "CLAIM",
   "patientControlNumber" : "SMI123",
   "chargeAmount" : 75.00,
@@ -5263,7 +5304,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ab77",
+    "id" : "6b22e35f15044f8b67509f4c",
     "controlNumber" : "112233",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5305,7 +5346,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652abdc",
+  "id" : "6b22e35f15044f8b67509fb1",
   "objectType" : "CLAIM",
   "patientControlNumber" : "ABC123-RI",
   "chargeAmount" : 28.75,
@@ -5499,7 +5540,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652abb0",
+    "id" : "6b22e35f15044f8b67509f85",
     "controlNumber" : "1002",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5541,7 +5582,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ac16",
+  "id" : "6b22e35f15044f8b67509feb",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -5794,7 +5835,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652abdf",
+    "id" : "6b22e35f15044f8b67509fb4",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5836,7 +5877,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ac3b",
+  "id" : "6b22e36015044f8b6750a010",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -5935,7 +5976,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ac1d",
+    "id" : "6b22e35f15044f8b67509ff2",
     "controlNumber" : "0021",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -5980,7 +6021,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ac82",
+  "id" : "6b22e36015044f8b6750a057",
   "objectType" : "CLAIM",
   "patientControlNumber" : "CLMNO12345",
   "chargeAmount" : 2232.93,
@@ -6286,7 +6327,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ac3e",
+    "id" : "6b22e36015044f8b6750a013",
     "controlNumber" : "0711",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -6328,7 +6369,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ad4a",
+  "id" : "6b22e36015044f8b6750a11f",
   "objectType" : "CLAIM",
   "patientControlNumber" : "36463774",
   "chargeAmount" : 100.00,
@@ -6437,6 +6478,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "26",
       "reason" : {
@@ -6447,6 +6489,7 @@
       "amount" : 55.00,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "90",
       "reason" : {
@@ -6457,6 +6500,7 @@
       "amount" : 65.55,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "70",
       "reason" : {
@@ -6467,6 +6511,7 @@
       "amount" : 73.03,
       "quantity" : 2
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "20",
       "reason" : {
@@ -6477,6 +6522,7 @@
       "amount" : 85.15,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "102",
       "reason" : {
@@ -6487,6 +6533,7 @@
       "amount" : 99.99,
       "quantity" : 1
     }, {
+      "groupCode" : "CR",
       "group" : "CORRECTION",
       "reasonCode" : "4",
       "reason" : {
@@ -6497,6 +6544,7 @@
       "amount" : 102.22,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -6507,6 +6555,7 @@
       "amount" : 25.00,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "3",
       "reason" : {
@@ -6517,6 +6566,7 @@
       "amount" : 25.55,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -6527,6 +6577,7 @@
       "amount" : 33.03,
       "quantity" : 2
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "75",
       "reason" : {
@@ -6537,6 +6588,7 @@
       "amount" : 45.15,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "22",
       "reason" : {
@@ -6547,6 +6599,7 @@
       "amount" : 59.99,
       "quantity" : 1
     }, {
+      "groupCode" : "PI",
       "group" : "PAYOR_INITIATED",
       "reasonCode" : "2",
       "reason" : {
@@ -6557,6 +6610,7 @@
       "amount" : 62.22,
       "quantity" : 1
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -6566,6 +6620,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -7135,6 +7190,7 @@
         "desc" : "Uric acid; blood"
       },
       "adjustments" : [ {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "26",
         "reason" : {
@@ -7145,6 +7201,7 @@
         "amount" : 55.00,
         "quantity" : 1
       }, {
+        "groupCode" : "CR",
         "group" : "CORRECTION",
         "reasonCode" : "90",
         "reason" : {
@@ -7154,6 +7211,7 @@
         },
         "amount" : 65.55
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "1",
         "reason" : {
@@ -7163,6 +7221,7 @@
         },
         "amount" : 21.89
       }, {
+        "groupCode" : "PR",
         "group" : "PATIENT_RESPONSIBILITY",
         "reasonCode" : "2",
         "reason" : {
@@ -7184,7 +7243,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ac89",
+    "id" : "6b22e36015044f8b6750a05e",
     "controlNumber" : "0031",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -7229,7 +7288,7 @@
   }
 }
 , {
-  "id" : "6b0f0a782fbf89c16652ad85",
+  "id" : "6b22e36015044f8b6750a15a",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -7419,6 +7478,7 @@
         "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
+        "groupCode" : "CO",
         "group" : "CONTRACTUAL",
         "reasonCode" : "45",
         "reason" : {
@@ -7432,7 +7492,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a782fbf89c16652ad4d",
+    "id" : "6b22e36015044f8b6750a122",
     "controlNumber" : "0021",
     "transactionType" : "INST",
     "hierarchicalStructureCode" : "0019",

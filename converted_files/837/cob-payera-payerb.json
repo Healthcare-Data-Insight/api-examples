@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6b0f0a792fbf89c16652b66f",
+  "id" : "6b22e36215044f8b6750bb53",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26407789",
   "chargeAmount" : 79.04,
@@ -85,6 +85,7 @@
       }
     },
     "adjustments" : [ {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "1",
       "reason" : {
@@ -94,6 +95,7 @@
       },
       "amount" : 21.89
     }, {
+      "groupCode" : "PR",
       "group" : "PATIENT_RESPONSIBILITY",
       "reasonCode" : "2",
       "reason" : {
@@ -238,6 +240,7 @@
         "desc" : "Office or other outpatient visit for the evaluation and management of an established patient, which requires a medically appropriate history and/or examination and low level of medical decision making. When using total time on the date of the encounter for code selection, 20 minutes must be met or exceeded."
       },
       "adjustments" : [ {
+        "groupCode" : "CO",
         "group" : "CONTRACTUAL",
         "reasonCode" : "42",
         "reason" : {
@@ -335,7 +338,7 @@
     } ]
   } ],
   "transaction" : {
-    "id" : "6b0f0a792fbf89c16652b62a",
+    "id" : "6b22e36215044f8b6750bb0e",
     "controlNumber" : "0024",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",

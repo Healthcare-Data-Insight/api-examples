@@ -1,6 +1,6 @@
 [
  {
-  "id" : "6a41a47aa5f0afda93bd7d3f",
+  "id" : "6b22e42a3ff2d9fcc28cf1cc",
   "objectType" : "CLAIM",
   "patientControlNumber" : "26463774",
   "chargeAmount" : 100.00,
@@ -272,7 +272,7 @@
     "message" : "HCPCS Procedure JXXXX is not a valid code"
   } ],
   "transaction" : {
-    "id" : "6a41a47aa5f0afda93bd7d1b",
+    "id" : "6b22e42a3ff2d9fcc28cf1a8",
     "controlNumber" : "   1",
     "transactionType" : "PROF",
     "hierarchicalStructureCode" : "0019",
@@ -286,7 +286,7 @@
     "fileInfo" : {
       "name" : "837P-validation-issues.edi",
       "url" : "file:/edi-samples/edi_files/837/837P-validation-issues.edi",
-      "lastModifiedDateTime" : "2026-06-27T09:24:51.834-04:00"
+      "lastModifiedDateTime" : "2026-08-24T09:55:04.1-04:00"
     },
     "sender" : {
       "entityRole" : "SUBMITTER",
