@@ -1,8 +1,19 @@
 # Converted EDI Files
 
-This directory contains converted examples for the EDI source files in [`../edi_files`](../edi_files/). Each transaction set section links the original EDI input to the generated JSON output. When tabular conversion examples are available, the `CSV Format` column links the CSV outputs and the matching Excel workbook. Some CSV conversions produce multiple files, such as claim-level and line-level extracts, so those links are grouped in the same table cell.
+This directory contains converted examples for the EDI source files in [`../edi_files`](../edi_files/). The tables below link EDI inputs to their converted outputs. [PDF examples](#pdf-examples) are available for 835 payments and 837P and 837I claims. When tabular conversion examples are available, the `CSV Format` column links the CSV outputs and the matching Excel workbook. Some CSV conversions produce multiple files, such as claim-level and line-level extracts, so those links are grouped in the same table cell.
 
 Rows labeled `All files` point to batch conversion output files with the `-all-files` suffix. Batch JSON output may include both regular JSON and newline-delimited JSON (`.jsonl`) variants. Validation examples are listed in their own subsection, with links to both the full JSON conversion and the validation-only JSON output.
+
+## PDF Examples
+
+| Transaction | EDI File | PDF Format |
+| --- | --- | --- |
+| 835 | [835-all-fields.dat](../edi_files/835/835-all-fields.dat) | [Payment-7722337-1-835-all-fields.dat.pdf](835/Payment-7722337-1-835-all-fields.dat.pdf) |
+| 835 | [835-minimal.dat](../edi_files/835/835-minimal.dat) | [Payment-5554555444-1-835-minimal.dat.pdf](835/Payment-5554555444-1-835-minimal.dat.pdf) |
+| 837P | [837P-all-fields.dat](../edi_files/837/837P-all-fields.dat) | [Claim-36463774-1-837P-all-fields.dat.pdf](837/Claim-36463774-1-837P-all-fields.dat.pdf) |
+| 837P | [837P-minimal.dat](../edi_files/837/837P-minimal.dat) | [Claim-26463774-1-837P-minimal.dat.pdf](837/Claim-26463774-1-837P-minimal.dat.pdf) |
+| 837I | [837I-all-fields.dat](../edi_files/837/837I-all-fields.dat) | [Claim-ABC0002-1-837I-all-fields.dat.pdf](837/Claim-ABC0002-1-837I-all-fields.dat.pdf) |
+| 837I | [837I-minimal.dat](../edi_files/837/837I-minimal.dat) | [Claim-756048Q-1-837I-minimal.dat.pdf](837/Claim-756048Q-1-837I-minimal.dat.pdf) |
 
 ## 271
 
@@ -33,6 +44,24 @@ Rows labeled `All files` point to batch conversion output files with the `-all-f
 | [X212-277-provider-response.edi](../edi_files/277/X212-277-provider-response.edi) | [X212-277-provider-response.json](277/X212-277-provider-response.json) |
 | [X214-payer-response.edi](../edi_files/277/X214-payer-response.edi) | [X214-payer-response.json](277/X214-payer-response.json) |
 | [X214-payer-response-multiple-responders.edi](../edi_files/277/X214-payer-response-multiple-responders.edi) | [X214-payer-response-multiple-responders.json](277/X214-payer-response-multiple-responders.json) |
+
+## 278
+
+| EDI File | JSON Format |
+| --- | --- |
+| [X217-admission-request-for-review.edi](../edi_files/278/X217-admission-request-for-review.edi) | [X217-admission-request-for-review.json](278/X217-admission-request-for-review.json) |
+| [X217-admission-response-to-request-for-review.edi](../edi_files/278/X217-admission-response-to-request-for-review.edi) | [X217-admission-response-to-request-for-review.json](278/X217-admission-response-to-request-for-review.json) |
+| [X217-emergency-admission-request-for-review.edi](../edi_files/278/X217-emergency-admission-request-for-review.edi) | [X217-emergency-admission-request-for-review.json](278/X217-emergency-admission-request-for-review.json) |
+| [X217-emergency-admission-response-to-request-for-review.edi](../edi_files/278/X217-emergency-admission-response-to-request-for-review.edi) | [X217-emergency-admission-response-to-request-for-review.json](278/X217-emergency-admission-response-to-request-for-review.json) |
+| [X217-referral-request-for-review.edi](../edi_files/278/X217-referral-request-for-review.edi) | [X217-referral-request-for-review.json](278/X217-referral-request-for-review.json) |
+| [X217-referral-response-to-request-for-review.edi](../edi_files/278/X217-referral-response-to-request-for-review.edi) | [X217-referral-response-to-request-for-review.json](278/X217-referral-response-to-request-for-review.json) |
+| [X217-request-all-fields.edi](../edi_files/278/X217-request-all-fields.edi) | [X217-request-all-fields.json](278/X217-request-all-fields.json) |
+| [X217-request-for-home-health-care.edi](../edi_files/278/X217-request-for-home-health-care.edi) | [X217-request-for-home-health-care.json](278/X217-request-for-home-health-care.json) |
+| [X217-request-for-medical-services-reservation.edi](../edi_files/278/X217-request-for-medical-services-reservation.edi) | [X217-request-for-medical-services-reservation.json](278/X217-request-for-medical-services-reservation.json) |
+| [X217-request-for-non-emergency-transportation.edi](../edi_files/278/X217-request-for-non-emergency-transportation.edi) | [X217-request-for-non-emergency-transportation.json](278/X217-request-for-non-emergency-transportation.json) |
+| [X217-response-all-fields.edi](../edi_files/278/X217-response-all-fields.edi) | [X217-response-all-fields.json](278/X217-response-all-fields.json) |
+| [X217-response-to-medical-services-reservation.edi](../edi_files/278/X217-response-to-medical-services-reservation.edi) | [X217-response-to-medical-services-reservation.json](278/X217-response-to-medical-services-reservation.json) |
+| [X217-response-to-non-emergency-transportation.edi](../edi_files/278/X217-response-to-non-emergency-transportation.edi) | [X217-response-to-non-emergency-transportation.json](278/X217-response-to-non-emergency-transportation.json) |
 
 ## 834
 
