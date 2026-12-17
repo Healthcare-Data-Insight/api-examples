@@ -153,6 +153,8 @@
   excludedFields:
     - "*Id*QualifierCode"
     - "*AddressCountryCode"
+    - "InpatientAdjudication*Amount"
+    - "InpatientAdjudication*Count"
   listSchemas:
     - names: [ Main ]
       # Repeat these fields on the first line for child lists
@@ -160,8 +162,6 @@
       # Repeat these fields from the repeatFields on every row for child lists
       repeatEachRow: [ "*" ]
       excelSheetName: "Claims"
-
-      #fileSuffix: "-Payments"
 
     # Schema for the line list
     - names: [ Lines ]
@@ -183,14 +183,24 @@
       # Repeat these fields from the repeatFields on every row for child lists
       repeatEachRow: [ "*" ]
       strategy: ROWS
-      excludedFields: [ "RemittanceDelivery*" ]
+      excludedFields:
+        - "RemittanceDelivery*"
+        - PaymentFormatCode
+        - SenderBankRoutingNumber
+        - SenderAccountNumber
+        - OriginatingCompanyId
+        - OriginatingCompanySupplementalCode
+        - ReceiverBankRoutingNumber
+        - "{Payer,Payee}Address*"
+        - "{Payer,Payee}Contact*"
+        - "{Payer,Payee}AdditionalId*"
 
 
     - names: [ ProviderAdjustments ]
       strategy: ROWS
       excelSheetName: "Provider Adjustments"
 
-    - names: [ LineAdjs, Adjs, LineRemarkCodes ]
+    - names: [ LineAdjs, Adjs, LineRemarkCodes, OutpatientAdjudicationRemarks, InpatientAdjudicationRemarks ]
       numberOfColumnRepeats: 5
 
     - names:
@@ -293,6 +303,8 @@
     - PayerIdentifier
     - PayerName
     - CoverageAmount
+    - OutpatientAdjudicationRemark*
+    - InpatientAdjudicationRemark*
     - PatientIdentifier
     - PatientLastName
     - PatientFirstName
