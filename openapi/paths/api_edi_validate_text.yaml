@@ -1,12 +1,21 @@
 post:
   tags:
-    - EDI-to-JSON
+    - Validate EDI
   summary: Validate EDI and return validation messages as text
   description: |-
-    Validates EDI and returns the entire EDI file with validation messages below each segment.
-    Validation messages are denoted by the prefix `!!` in the EDI file.
+    Returns each segment with validation issues followed by its messages, prefixed with `!!` by default.
+    Each message includes the original segment and line numbers. If no issues are found, the default response is empty.
   operationId: validate-edi-text
   parameters:
+    - name: issuesOnly
+      in: query
+      description: >-
+        By default (true), return only segments with issues and include the original segment
+        and line numbers in each message. Set to false to return the entire file with messages
+        below affected segments and omit those numbers.
+      schema:
+        type: boolean
+        default: true
     - name: issueStringPrefix
       in: query
       description: >-
@@ -48,14 +57,19 @@ post:
           schema:
             type: string
           examples:
+            issuesOnly:
+              summary: Example segment with a validation issue
+              value: |
+                XX*B6*800~
+                !!Seg. number:23, Line:24, Loop:2110, Segment:XX | Unknown segment 'XX' for the transaction set 835
             validation835:
-              summary: Response for 835
+              summary: Full 835 response with issuesOnly=false
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/835/835-validation-issues.txt"
             validation837P:
-              summary: Response for 837P
+              summary: Full 837P response with issuesOnly=false
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/837/837P-validation-issues.txt"
             validation834:
-              summary: Response for 834
+              summary: Full 834 response with issuesOnly=false
               externalValue: "https://raw.githubusercontent.com/Healthcare-Data-Insight/api-examples/refs/heads/release/2.16.1/converted_files/834/834-validation-issues.txt"
 
     '400':

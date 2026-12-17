@@ -1,6 +1,6 @@
 post:
   tags:
-    - EDI-to-JSON
+    - Validate EDI
   summary: Validate EDI
   description: |-
     Validates EDI and returns validation issues. See the [EDI validation documentation](https://datainsight.health/docs/ediconvert-api/edi-validation/) for more details.

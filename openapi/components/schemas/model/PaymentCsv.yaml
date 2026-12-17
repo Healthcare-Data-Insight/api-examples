@@ -271,6 +271,18 @@ properties:
       $ref: "./Quantity.yaml"
     x-edi-seg-ids:
     - "QTY"
+  outpatientAdjudication:
+    description: "Outpatient adjudication. Since: v2.16.1. EDI: MOA."
+    $ref: "./OutpatientAdjudication.yaml"
+    x-edi-seg-ids:
+    - "MOA"
+    x-since: "2.16.1"
+  inpatientAdjudication:
+    description: "Inpatient adjudication. Since: v2.16.1. EDI: MIA."
+    $ref: "./InpatientAdjudication.yaml"
+    x-edi-seg-ids:
+    - "MIA"
+    x-since: "2.16.1"
   lines:
     description: "Service payment information. EDI: Loop: 2110."
     type: "array"

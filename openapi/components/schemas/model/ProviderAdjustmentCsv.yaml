@@ -18,6 +18,13 @@ properties:
     type: "string"
     x-edi-elt-designators:
     - "ST02"
+  transactionHandlingType:
+    description: "Transaction handling type. Since: v2.16.1. EDI: BPR01."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR01"
+    x-since: "2.16.1"
+    x-enum-name: "TransactionHandlingType"
   totalPaymentAmount:
     description: "Total payment amount. EDI: BPR02."
     type: "number"
@@ -78,12 +85,6 @@ properties:
     - "N1"
     x-edi-qualifiers:
     - "PE"
-  remittanceDeliveryMethod:
-    description: "Remittance delivery method. Since: v2.15.0. EDI: RDM."
-    $ref: "./RemittanceDeliveryMethod.yaml"
-    x-edi-seg-ids:
-    - "RDM"
-    x-since: "2.15.0"
   providerIdentifier:
     description: "Provider identifier. EDI: PLB01."
     type: "string"

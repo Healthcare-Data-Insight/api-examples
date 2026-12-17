@@ -26,6 +26,7 @@ properties:
     - "EXCEL"
     - "JSON"
     - "JSONL"
+    - "PDF"
   isValidate:
     description: "Perform full EDI validation. Validation messages are written to the output as 'VALIDATION' objects. You can also set the 'EDI_VALIDATE' environment variable and set its value to 'true'. Since: v2.15.0."
     type: "boolean"

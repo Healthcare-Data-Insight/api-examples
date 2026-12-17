@@ -40,6 +40,11 @@ tags:
       
       Output examples for all formats are available in the [api-examples repository](https://github.com/Healthcare-Data-Insight/api-examples/tree/release/2.16.1/converted_files).
 
+  - name: Validate EDI
+    description: |-
+      Validate inbound X12 EDI files before conversion and receive issues as JSON or annotated EDI text.
+      See the [EDI validation guide](https://datainsight.health/docs/ediconvert-api/edi-validation/).
+
   - name: NCPDP-to-JSON
     description: |-
       Parses text in [NCPDP Telecom format](https://datainsight.health/ncpdp/intro/) and returns JSON with an array of NCPDP transactions.
@@ -63,7 +68,7 @@ tags:
 
   - name: Generate EDI
     description: |-
-      Generates EDI from JSON claim and payment objects.  
+      Validate JSON generation requests and generate 837 claims or 835 payments from JSON.
       [User Guide](https://datainsight.health/docs/ediconvert-api/edi-generation/)  
       
 

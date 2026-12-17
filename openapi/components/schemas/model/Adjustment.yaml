@@ -2,10 +2,16 @@
 type: "object"
 description: "Segment: CAS."
 properties:
+  groupCode:
+    description: "Adjustment group code, including non-standard values. EDI: CAS01."
+    type: "string"
+    x-edi-elt-designators:
+    - "CAS01"
   group:
-    description: "Claim adjustment group code as a string constant. EDI: CAS01."
+    description: "Adjustment group code as a string constant. EDI: CAS01."
     type: "string"
     enum:
+    - "AX"
     - "CONTRACTUAL"
     - "CORRECTION"
     - "OTHER"
@@ -15,12 +21,12 @@ properties:
     - "CAS01"
     x-enum-name: "AdjustmentGroup"
   reasonCode:
-    description: "Claim adjustment reason code. EDI: CAS02."
+    description: "Adjustment reason code. EDI: CAS02."
     type: "string"
     x-edi-elt-designators:
     - "CAS02"
   reason:
-    description: "Claim adjustment reason code as an object with the code subtype and optional description. EDI: CAS02."
+    description: "Adjustment reason code as an object with the code subtype and optional description. EDI: CAS02."
     $ref: "./Code.yaml"
     x-edi-elt-designators:
     - "CAS02"
@@ -37,7 +43,7 @@ properties:
     x-edi-elt-designators:
     - "CAS04"
 required:
-- "group"
+- "groupCode"
 - "reasonCode"
 - "reason"
 - "amount"

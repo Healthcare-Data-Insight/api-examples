@@ -15,7 +15,10 @@ allOf:
       enum:
       - "FEMALE"
       - "MALE"
+      - "NONBINARY"
+      - "TRANSGENDER"
       - "UNKNOWN"
+      - "UNSEXABLE"
       x-edi-elt-designators:
       - "DMG03"
       x-enum-name: "GenderType"

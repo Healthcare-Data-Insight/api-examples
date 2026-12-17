@@ -181,6 +181,14 @@ properties:
     - "REF02"
     x-edi-qualifiers:
     - "9C"
+  investigationalDeviceExemptionNumber:
+    description: "Investigational device exemption number. Since: v2.14.10. EDI: REF02*LX."
+    type: "string"
+    x-edi-elt-designators:
+    - "REF02"
+    x-edi-qualifiers:
+    - "LX"
+    x-since: "2.14.10"
   clearinghouseTraceNumber:
     description: "Clearinghouse trace number. EDI: REF02*D9."
     type: "string"

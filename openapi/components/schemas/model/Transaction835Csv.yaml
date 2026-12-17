@@ -18,6 +18,13 @@ properties:
     type: "string"
     x-edi-elt-designators:
     - "ST02"
+  transactionHandlingType:
+    description: "Transaction handling type. Since: v2.16.1. EDI: BPR01."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR01"
+    x-since: "2.16.1"
+    x-enum-name: "TransactionHandlingType"
   totalPaymentAmount:
     description: "Total payment amount. EDI: BPR02."
     type: "number"
@@ -35,6 +42,43 @@ properties:
     x-edi-elt-designators:
     - "BPR04"
     x-enum-name: "PaymentMethodType"
+  paymentFormatCode:
+    description: "Payment format code. Since: v2.16.1. EDI: BPR05."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR05"
+    x-since: "2.16.1"
+  senderBankRoutingNumber:
+    description: "Sender bank routing number. Since: v2.16.1. EDI: BPR07."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR07"
+    x-since: "2.16.1"
+  senderAccountNumber:
+    description: "Sender account number. Since: v2.16.1. EDI: BPR09."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR09"
+    x-since: "2.16.1"
+  originatingCompanyId:
+    description: "Originating company id. Since: v2.16.1. EDI: BPR10."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR10"
+    x-since: "2.16.1"
+  originatingCompanySupplementalCode:
+    description: "Originating company supplemental code. Since: v2.16.1. EDI: BPR11, TRN04."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR11"
+    - "TRN04"
+    x-since: "2.16.1"
+  receiverBankRoutingNumber:
+    description: "Receiver bank routing number. Since: v2.16.1. EDI: BPR13."
+    type: "string"
+    x-edi-elt-designators:
+    - "BPR13"
+    x-since: "2.16.1"
   receiverAccountNumber:
     description: "Receiver account number. EDI: BPR15."
     type: "string"

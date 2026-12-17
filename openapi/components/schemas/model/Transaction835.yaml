@@ -29,8 +29,16 @@ properties:
     x-edi-qualifiers:
     - "405"
   transactionHandlingType:
-    description: "Transaction handling type. EDI: BPR01."
+    description: "Advice Type. EDI: BPR01."
     type: "string"
+    enum:
+    - "INFORMATION_ONLY"
+    - "NOTIFICATION_ONLY"
+    - "PAYMENT_AND_ADVICE"
+    - "PAYMENT_ONLY"
+    - "PRENOTIFICATION"
+    - "SPLIT"
+    - "SPLIT_OR_PAYMENT_AND_ADVICE"
     x-edi-elt-designators:
     - "BPR01"
     x-enum-name: "TransactionHandlingType"
