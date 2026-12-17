@@ -169,9 +169,9 @@ function _picocli_ediconvert() {
   local prev_word=${COMP_WORDS[COMP_CWORD-1]}
 
   local commands=""
-  local flag_opts="'-r' '--recurse' '--validate' '-q' '--quiet' '--suppress-progress' '--format-json' '--transaction-top-level' '--out-control-segments' '--out-segments' '--single-csv' '-h' '--help' '-V' '--version'"
+  local flag_opts="'-r' '--recurse' '--validate' '--save-issue-reports' '--validate-out-edi' '--validate-out-edi-issues' '-q' '--quiet' '--suppress-progress' '--format-json' '--transaction-top-level' '--out-control-segments' '--out-segments' '--single-csv' '-h' '--help' '-V' '--version'"
   local arg_opts="'-p' '--patterns' '-o' '--out' '-m' '--mode' '--chunk-size' '--progress-chunk-size' '--csv-schema-name' '--csv-config' '--csv-schema-file' '--tran-type'"
-  local outputFormat_option_args=("CSV" "EXCEL" "JSON" "JSONL") # --mode values
+  local outputFormat_option_args=("PDF" "CSV" "EXCEL" "JSON" "JSONL") # --mode values
   local transactionTypeFilter_option_args=("835" "837P" "837I" "837D" "834") # --tran-type values
 
   type compopt &>/dev/null && compopt +o default
