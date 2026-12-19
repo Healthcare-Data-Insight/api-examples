@@ -49,6 +49,23 @@ properties:
   unitType:
     description: "Unit type. EDI: HCP11."
     type: "string"
+    enum:
+    - "ACTUAL_POUNDS"
+    - "BUNDLE"
+    - "DAYS"
+    - "GRAM"
+    - "INTERNATIONAL_UNIT"
+    - "MICROGRAM"
+    - "MILES"
+    - "MILLIGRAM"
+    - "MILLILITER"
+    - "MINUTES"
+    - "MONTH"
+    - "POUND"
+    - "TENTH_HOURS"
+    - "TENTH_MINUTE"
+    - "UNIT"
+    - "WEEKS"
     x-edi-elt-designators:
     - "HCP11"
     x-enum-name: "UnitType"
